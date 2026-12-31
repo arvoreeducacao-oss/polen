@@ -1,0 +1,444 @@
+.ph-item-room {
+  --bg: var(--ph-page);
+  --surface: var(--ph-page);
+  --well: var(--ph-page);
+  --side: var(--ph-tile);
+  --hover: var(--ph-tile);
+  --text: var(--ph-ink);
+  --muted: var(--ph-ink2);
+  --faint: var(--ph-ink3);
+  --line: var(--ph-line);
+  --line2: var(--ph-hair);
+  --ph-item-top: calc(var(--ph-head, calc(env(safe-area-inset-top) + 68px)) + 4px);
+  --ph-item-end: calc(var(--ph-dock, env(safe-area-inset-bottom)) + 20px);
+}
+
+.ph-item-room > .ph-room-scroll {
+  overflow: hidden;
+  padding: 0;
+}
+
+.ph-item-room .ph-room-head {
+  background: linear-gradient(var(--ph-page) 30%, rgb(var(--ph-page-rgb) / 0));
+}
+
+.ph-item-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ph-item-body > * {
+  min-height: 0;
+}
+
+.ph-local {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.ph-item-body[data-flow="fit"] {
+  padding: var(--ph-item-top) 0 var(--ph-item-end);
+}
+
+.ph-item-body[data-flow="under"] > :is(.artifact-doc, .artifact-code, .scroll),
+.ph-item-body[data-flow="under"] .drive-editable-preview.kind-document .editable-editor,
+.ph-item-body[data-flow="under"] > .drive-paper-skeleton {
+  padding-top: var(--ph-item-top);
+  padding-bottom: var(--ph-item-end);
+  scroll-padding: var(--ph-item-top) 0 var(--ph-item-end);
+}
+
+.ph-item-body > .ph-blank {
+  padding-top: calc(var(--ph-item-top) + min(14vh, 110px));
+}
+
+.ph-item-body .drive-editable-preview.kind-document .editable-editor {
+  align-items: stretch;
+  scrollbar-gutter: auto;
+}
+
+.ph-item-body .drive-editable-preview.kind-document .document-editor,
+.ph-item-body .drive-editable-preview.kind-document .editable-editor > .artifact-skeleton,
+.ph-item-body > .drive-paper-skeleton > .artifact-skeleton {
+  width: 100%;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ph-item-body .drive-editable-preview.kind-document .document-view {
+  padding: 0;
+}
+
+.ph-item-body .document-view .bn-editor {
+  padding-inline: var(--ph-gutter);
+  font-size: 16px;
+}
+
+.ph-item-body .document-editor .bn-root[data-color-scheme] {
+  --bn-colors-editor-background: transparent;
+}
+
+.ph-item-body .drive-paper-skeleton .sk-doc,
+.ph-item-body .drive-editable-preview.kind-document .editable-editor > .artifact-skeleton .sk-doc {
+  padding: 16px var(--ph-gutter) 0;
+}
+
+.ph-item-body .artifact-doc .prose {
+  overflow-wrap: break-word;
+  padding: 0 var(--ph-gutter);
+  font-size: 16px;
+}
+
+.ph-item-body .artifact-code pre {
+  padding: 4px var(--ph-gutter);
+}
+
+.ph-item-body .artifact-stage {
+  padding: 0;
+}
+
+.ph-item-body .artifact-image {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ph-item-body .drive-app {
+  padding: 0;
+  background: none;
+}
+
+.ph-item-body .drive-app-bar {
+  margin: 0;
+  padding: 0 var(--ph-gutter) 4px;
+  font-size: 14px;
+}
+
+.ph-screen .ph-item-body .drive-app-bar button.btn {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  background: var(--ph-tile);
+  font-size: 14px;
+}
+
+.ph-item-body .drive-app .artifact-frame {
+  border-radius: 0;
+  box-shadow: 0 -1px 0 var(--ph-line);
+}
+
+.ph-item-body .drive-chat {
+  padding: 0 var(--ph-gutter);
+}
+
+.ph-item-lead {
+  flex: none;
+  padding: 4px var(--ph-gutter) 14px;
+}
+
+.ph-screen .ph-item-lead h1 {
+  padding-bottom: 12px;
+  font-size: 28px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 34px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ph-item-by {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  color: var(--ph-ink2);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.ph-item-by .av {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+.ph-state {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+}
+
+.ph-pill-line .ph-state {
+  gap: 5px;
+}
+
+.ph-state-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ph-ink3);
+}
+
+.ph-state-dot.in-review {
+  background: var(--ph-warning);
+}
+
+.ph-state-dot.decided {
+  background: var(--ph-ok);
+}
+
+.ph-state-dot.delivered {
+  background: var(--ph-info);
+}
+
+.ph-state-dot.closed {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ph-ink3);
+}
+
+.ph-pill-line .ph-state-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.ph-line-wrong {
+  color: var(--ph-error-ink);
+}
+
+.ph-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(env(safe-area-inset-top) + 8px) 10px 10px;
+}
+
+.ph-item-top > *,
+.ph-item-tabs,
+.ph-item-room .ph-room-head > .ph-notice {
+  pointer-events: auto;
+}
+
+.ph-item-top > .ph-room-title:has(> .ph-pill-late[data-visible="false"]) {
+  pointer-events: none;
+}
+
+.ph-item-top .room-presence {
+  flex: none;
+  height: 48px;
+  padding: 0;
+}
+
+.ph-item-top .room-face:nth-child(n + 3) {
+  display: none;
+}
+
+.ph-item-tabs {
+  overflow: auto hidden;
+  margin-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.ph-item-tabs .ph-seg {
+  width: max-content;
+  min-width: calc(100% - 2 * var(--ph-gutter));
+}
+
+.ph-item-pill-loading .skeleton {
+  width: 120px;
+  height: 14px;
+}
+
+.ph-screen button.ph-item-ask {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 56px;
+  padding: 0 20px 0 10px;
+  border-radius: 28px;
+  background: var(--ph-bar);
+  color: var(--ph-ink2);
+  font-size: 16px;
+}
+
+.ph-item-ask[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.ph-item-ask:active {
+  transform: scale(0.985);
+}
+
+.ph-item-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ph-screen .ph-item-acts .ph-bt {
+  min-width: 0;
+  height: 56px;
+  border-radius: 28px;
+}
+
+.ph-screen .ph-item-acts .ph-bt.ph-glass {
+  background: var(--ph-bar);
+}
+
+.ph-screen .ph-item-acts .ph-bt.round {
+  width: 56px;
+}
+
+:root[data-keyboard="open"] .ph-item-room > .ph-room-dock {
+  display: none;
+}
+
+.ph-plain-file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: auto;
+  padding: var(--ph-item-top) 28px var(--ph-item-end);
+  text-align: center;
+}
+
+.ph-plain-file .ph-item-title {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ph-plain-file .ph-group {
+  width: 100%;
+  max-width: 340px;
+  margin: 20px 0 0;
+  text-align: left;
+}
+
+.ph-screen .ph-ask-role {
+  width: 100%;
+  margin: 10px 0 0;
+  text-align: left;
+}
+
+.ph-item-held {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 6px !important;
+  padding: 12px 14px !important;
+  border-radius: 20px;
+  background: var(--ph-fill2);
+  color: var(--ph-ink2);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ph-item-held svg {
+  flex: none;
+  color: var(--ph-ink);
+}
+
+.ph-item-held strong {
+  color: var(--ph-ink);
+  font-weight: 650;
+}
+
+.ph-version {
+  flex: none;
+  background: var(--ph-fill);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ph-version-row {
+  position: relative;
+}
+
+.ph-version-row + .ph-version-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 48px;
+  height: 1px;
+  background: var(--ph-soft);
+}
+
+.ph-versions {
+  --ph-in: 48px;
+}
+
+.ph-version-row .drive-version-frames {
+  padding: 0 0 10px 48px;
+}
+
+.ph-layer .ph-version-row button.drive-version-frame {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.ph-states {
+  --ph-in: 20px;
+}
+
+.ph-state-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ph-state-history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 8px 0;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.ph-item-facts {
+  margin: 0;
+}
+
+.ph-item-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+}
+
+.ph-item-facts > div + div {
+  box-shadow: inset 0 1px 0 var(--ph-soft);
+}
+
+.ph-item-facts dt {
+  flex: none;
+  color: var(--ph-ink3);
+  font-size: 15px;
+}
+
+.ph-item-facts dd {
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.ph-item-pair {
+  padding-top: 0;
+}
+
+.ph-copy {
+  color: var(--ph-ink);
+  font-size: 15px;
+  line-height: 21px;
+}

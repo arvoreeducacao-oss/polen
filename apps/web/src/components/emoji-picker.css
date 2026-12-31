@@ -1,0 +1,156 @@
+.emoji-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.emoji-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  flex: none;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--well);
+  color: var(--muted);
+}
+
+.emoji-search:focus-within {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.emoji-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+}
+
+.emoji-scroll {
+  height: 212px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.emoji-group {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+.emoji-group-title {
+  margin: 0;
+  padding: 8px 4px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.emoji-cell,
+.emoji-tone,
+.pa-emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.emoji-cell {
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.emoji-cell:hover {
+  background: var(--hover);
+}
+
+.emoji-cell.on {
+  background: var(--accent-soft);
+}
+
+.emoji-cell:focus-visible,
+.emoji-tone:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+
+.emoji-empty {
+  height: 212px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.emoji-tones {
+  display: flex;
+  gap: 2px;
+  flex: none;
+  border-top: 1px solid var(--line2);
+  padding-top: 6px;
+}
+
+.emoji-tone {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.emoji-tone.on {
+  background: var(--accent-soft);
+}
+
+@media (max-width: 760px) {
+  .emoji-search {
+    height: 44px;
+  }
+
+  .emoji-search input {
+    font-size: 16px;
+  }
+
+  .emoji-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .emoji-cell {
+    height: 46px;
+    font-size: 27px;
+  }
+
+  .emoji-tone {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,20 @@
+packages:
+  - apps/*
+  - packages/*
+
+minimumReleaseAge: 20160
+minimumReleaseAgeExclude:
+  - "@arvoretech/canopy"
+
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+  - node-pty
+
+overrides:
+  "@huggingface/transformers>onnxruntime-node": "-"
+  "@huggingface/transformers>sharp": "-"
+  "image-size@<2.0.3": "^2.0.3"
+  "lodash-es@<4.18.0": "^4.18.1"
+  "nanoid@<3.3.18": "^3.3.20"
+  "nanoid@4": "^5.1.16"

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-text="name">Pólen</title>
+    <link rel="icon" href="icons/icon-32.png" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="confirm.css" />
+  </head>
+  <body>
+    <img src="icons/icon-48.png" srcset="icons/icon-48.png 1x, icons/icon-128.png 2x" alt="" />
+    <h1 id="title" tabindex="-1"></h1>
+    <ul id="points"></ul>
+    <p id="refused" class="state" data-tone="error" role="alert" hidden></p>
+    <div class="actions">
+      <button id="deny" class="button" data-text="confirm_deny">Not now</button>
+      <button id="allow" class="button main" disabled></button>
+    </div>
+    <script src="page-text.js"></script>
+    <script src="confirm.js"></script>
+  </body>
+</html>

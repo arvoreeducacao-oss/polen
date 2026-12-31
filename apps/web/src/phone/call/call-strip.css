@@ -1,0 +1,95 @@
+.ph-call-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  padding: 0 8px 0 10px;
+  border-radius: 30px;
+  color: var(--ph-ink);
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.ph-room-dock .ph-call-strip {
+  margin-bottom: 8px;
+}
+
+.ph-call-strip a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  -webkit-touch-callout: none;
+}
+
+.ph-call-strip-name {
+  font-size: 15px;
+  font-weight: 620;
+  line-height: 20px;
+}
+
+.ph-call-strip-line {
+  color: var(--ph-ink2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ph-call-strip button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ph-on);
+  color: var(--ph-on-ink);
+}
+
+.ph-call-strip button[aria-pressed="true"] {
+  background: var(--ph-pin);
+  color: var(--ph-pin-ink);
+}
+
+.ph-call-strip button.end {
+  background: #d13438;
+  color: #fff;
+}
+
+.ph-call-strip button:active {
+  transform: scale(0.94);
+}
+
+.ph-call-float {
+  position: fixed;
+  z-index: 23;
+  right: 12px;
+  bottom: var(--ph-foot);
+  left: 12px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.ph-call-float[data-bar="true"] {
+  bottom: calc(var(--ph-bar-top) + 12px);
+}
+
+:root[data-call-room] .ph-call-float,
+:root[data-keyboard="open"] .ph-call-float {
+  display: none;
+}
+
+:root[data-call] .main.ph-screen:not(.ph-room, .ph-call),
+:root[data-call] .ph-room-bar .ph-room-scroll {
+  padding-bottom: calc(var(--ph-bar-top) + 112px);
+}
+
+:root[data-call]:not([data-keyboard="open"]) .ph-toasts {
+  bottom: calc(var(--ph-bar-top) + 82px);
+}

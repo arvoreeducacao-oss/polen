@@ -1,0 +1,51 @@
+export const desktopReleaseEn = {
+  "desktopDownload.title": "{brand} on your computer",
+  "desktopDownload.help": "With the app, {brand} works in the folders and programs on your computer.",
+  "desktopDownload.for.mac": "{brand} for Mac",
+  "desktopDownload.for.windows": "{brand} for Windows",
+  "desktopDownload.for.linux": "{brand} for Linux",
+  "desktopDownload.version": "Version {version}",
+  "desktopDownload.needs.mac": "Mac with Apple silicon (M1 or newer)",
+  "desktopDownload.needs.windows": "Windows 10 or 11, 64-bit",
+  "desktopDownload.needs.linux": "64-bit (x86)",
+  "desktopDownload.button.mac": "Download for Mac",
+  "desktopDownload.button.windows": "Download for Windows",
+  "desktopDownload.button.appimage": "Download AppImage",
+  "desktopDownload.button.deb": ".deb",
+  "desktopDownload.step.macOpen": "Open the downloaded file and drag {brand} to the Applications folder.",
+  "desktopDownload.step.windowsOpen": "Open the downloaded file. {brand} installs itself and opens.",
+  "desktopDownload.step.windowsFirstRun":
+    "If Windows says it protected your computer, click More info and then {strong}.",
+  "desktopDownload.step.windowsFirstRunStrong": "Run anyway",
+  "desktopDownload.step.linuxOpen":
+    "The AppImage runs on any distribution: allow the file to run as a program and open it. On Ubuntu and Debian, the {strong} installs from the software center.",
+  "desktopDownload.step.linuxOpenStrong": ".deb",
+  "desktopDownload.step.signIn": "Open {brand}, choose {strong} and use the address {address}.",
+  "desktopDownload.otherSystem": "Another system?",
+  "desktopDownload.system.mac": "Mac",
+  "desktopDownload.system.windows": "Windows",
+  "desktopDownload.system.linux": "Linux",
+  "desktopDownload.allVersions": "All versions",
+  "desktopUpdate.title": "{brand} {version} is here",
+  "desktopUpdate.body": "You are on {version}. Install it over this one: your chats and settings stay.",
+  "desktopUpdate.download": "Download",
+  "desktopUpdate.dismiss": "Not now",
+  "desktopUpdate.downloadingTitle": "Downloading {version}",
+  "desktopUpdate.downloading.mac":
+    "When the download ends, quit {brand}, open the new file, drag {brand} to Applications and choose {strong}.",
+  "desktopUpdate.downloading.macStrong": "Replace",
+  "desktopUpdate.downloading.windows":
+    "When the download ends, quit {brand} and open the new file. It installs over this one.",
+  "desktopUpdate.downloading.linux": "When the download ends, quit {brand} and swap in the new file.",
+  "desktopUpdate.downloadAgain": "Download again",
+  "desktopUpdate.versionLabel": "{brand} version",
+  "desktopUpdate.versionAvailable": "{version} available",
+  "desktopUpdate.versionBehind":
+    "You are on {version}. {brand} looks for a new version when it opens and every 6 hours.",
+  "desktopUpdate.versionCurrent":
+    "You are on {version}, the newest. {brand} looks for a new version when it opens and every 6 hours.",
+  "desktopUpdate.versionUnknown": "You are on {version}.",
+  "desktopUpdate.versionFailed":
+    "You are on {version}. {brand} could not check for a new version and tries again later.",
+  "desktopUpdate.versionDownload": "Download {version}",
+} as const;

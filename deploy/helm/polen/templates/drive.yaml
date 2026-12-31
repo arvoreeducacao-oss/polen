@@ -1,0 +1,253 @@
+{{- if .Values.drive.enabled }}
+{{- if not .Values.drive.blobs.bucket }}
+{{- fail "drive.blobs.bucket is required when drive.enabled is true" }}
+{{- end }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "polen.driveName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+  {{- with .Values.drive.serviceAccount.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "polen.driveName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "polen.driveSelector" . | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.drive.port }}
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "polen.driveName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+    app.kubernetes.io/name: {{ $.Release.Name }}-drive
+spec:
+  replicas: {{ .Values.drive.replicas }}
+  selector:
+    matchLabels:
+      {{- include "polen.driveSelector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "polen.labels" . | nindent 8 }}
+        app.kubernetes.io/name: {{ $.Release.Name }}-drive
+    spec:
+      serviceAccountName: {{ include "polen.driveName" . }}
+      terminationGracePeriodSeconds: {{ .Values.drive.terminationGraceSeconds }}
+      enableServiceLinks: false
+      securityContext:
+        {{- include "polen.podSecurityContext" . | nindent 8 }}
+      {{- with .Values.images.pullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.drive.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.drive.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: drive
+          image: {{ include "polen.image" (dict "root" . "name" "drive") }}
+          imagePullPolicy: {{ .Values.images.drive.pullPolicy }}
+          env:
+            - name: POLEN_DRIVE_PORT
+              value: {{ .Values.drive.port | quote }}
+            - name: POLEN_DRIVE_GATEWAY_URL
+              value: {{ printf "http://%s.%s.svc:%v" (include "polen.name" .) .Release.Namespace .Values.service.port | quote }}
+            - name: POLEN_ALLOWED_DOMAINS
+              value: {{ required "allowedDomains is required" .Values.allowedDomains | join "," | quote }}
+            - name: POLEN_DRIVE_PUBLIC_URL
+              value: {{ required "publicOrigin is required" .Values.publicOrigin | quote }}
+            - name: POLEN_DRIVE_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ required "drive.existingSecret or gateway.existingSecret is required" (include "polen.driveSecret" .) }}
+                  key: {{ .Values.drive.secretKeys.databaseUrl }}
+            {{- if .Values.drive.databaseIamAuth }}
+            - name: POLEN_DRIVE_DATABASE_IAM_AUTH
+              value: "true"
+            {{- end }}
+            - name: POLEN_DRIVE_MASTER_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "polen.driveSecret" . }}
+                  key: {{ .Values.drive.secretKeys.driveMasterKey }}
+            {{- if .Values.org.enabled }}
+            {{- with .Values.org.agentsDomain }}
+            - name: POLEN_DRIVE_AGENTS_DOMAIN
+              value: {{ . | quote }}
+            {{- end }}
+            - name: POLEN_DRIVE_ORG_URL
+              value: {{ printf "http://%s.%s.svc:%v" (include "polen.orgName" .) .Release.Namespace .Values.org.port | quote }}
+            - name: POLEN_DRIVE_ORG_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "polen.driveSecret" . }}
+                  key: {{ .Values.drive.secretKeys.orgKey }}
+            {{- end }}
+            {{- if include "polen.renderEnabled" . }}
+            - name: POLEN_DRIVE_RENDER_URL
+              value: {{ printf "http://%s.%s.svc:%v" (include "polen.renderName" .) .Release.Namespace .Values.render.port | quote }}
+            {{- end }}
+            {{- if include "polen.roomsEnabled" . }}
+            - name: POLEN_DRIVE_ROOMS_URL
+              value: {{ printf "http://%s.%s.svc:%v" (include "polen.roomsName" .) .Release.Namespace .Values.rooms.port | quote }}
+            {{- end }}
+            {{- with .Values.drive.blobs.bucket }}
+            - name: POLEN_DRIVE_BLOB_BUCKET
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.drive.blobs.prefix }}
+            - name: POLEN_DRIVE_BLOB_PREFIX
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.drive.blobs.endpoint }}
+            - name: POLEN_DRIVE_BLOB_ENDPOINT
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.drive.blobs.region }}
+            - name: POLEN_DRIVE_BLOB_REGION
+              value: {{ . | quote }}
+            {{- end }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.drive.port }}
+          readinessProbe:
+            httpGet:
+              path: /drive/health
+              port: http
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", {{ .Values.drive.preStopSeconds | quote }}]
+          resources:
+            {{- toYaml .Values.drive.resources | nindent 12 }}
+          securityContext:
+            {{- include "polen.containerSecurityContext" . | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi
+{{- if .Values.networkPolicy.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "polen.driveName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "polen.driveSelector" . | nindent 6 }}
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ include "polen.computersNamespace" . }}
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ $.Release.Name }}-computer
+              app.kubernetes.io/instance: {{ .Release.Name }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.gatewaySelector" . | nindent 14 }}
+        {{- if .Values.org.enabled }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.orgSelector" . | nindent 14 }}
+        {{- end }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.drive.port }}
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              {{- toYaml .Values.networkPolicy.dnsNamespaceLabels | nindent 14 }}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.gatewaySelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: 8080
+    {{- if .Values.org.enabled }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.orgSelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.org.port }}
+    {{- end }}
+    {{- if include "polen.renderEnabled" . }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.renderSelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.render.port }}
+    {{- end }}
+    {{- if include "polen.roomsEnabled" . }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.roomsSelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.rooms.port }}
+    {{- end }}
+    {{- with .Values.drive.egress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+{{- end }}
+{{- end }}

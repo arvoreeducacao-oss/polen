@@ -1,0 +1,449 @@
+.ph-asks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 0 12px;
+}
+
+.ph-ask {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 16px;
+  border-radius: 26px;
+  background: var(--ph-card);
+  box-shadow: inset 0 0 0 0.5px var(--ph-hair);
+  color: var(--ph-ink);
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.ph-screen .ph-ask-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin-bottom: 4px;
+  color: var(--ph-ink2);
+  font-size: 14px;
+}
+
+.ph-ask h2 {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.ph-screen .ph-ask-what {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.ph-screen .ph-ask-text {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 8px;
+  color: var(--ph-ink2);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.ph-screen .ph-ask-text.code {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--ph-well);
+  color: var(--ph-ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.ph-ask-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 0;
+}
+
+.ph-ask-facts > div {
+  display: grid;
+  grid-template-columns: minmax(64px, 30%) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.ph-ask-facts dt {
+  color: var(--ph-ink3);
+  overflow-wrap: anywhere;
+}
+
+.ph-ask-facts dd {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ph-screen .ph-ask-note {
+  margin-top: 6px;
+  color: var(--ph-ink2);
+}
+
+.ph-screen .ph-ask-failed {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--ph-error-ink);
+}
+
+.ph-ask-failed svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.ph-ask-acts {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ph-ask-acts .ph-bt {
+  min-width: 0;
+  padding: 0 12px !important;
+}
+
+.ph-ask > .ph-bt.full {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.ph-ask > .ph-bt.full.go {
+  margin-top: 14px;
+}
+
+.ph-ask .ph-bt:disabled {
+  opacity: 0.6;
+}
+
+.ph-screen button.ph-ask-link {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  color: var(--ph-action-text);
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.ph-screen button.ph-ask-link.ph-ask-other {
+  justify-content: center;
+  width: 100%;
+  margin-bottom: -10px;
+  color: var(--ph-ink2);
+}
+
+.ph-ask-raw {
+  overflow: auto;
+  max-height: 60vh;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--ph-well);
+  color: var(--ph-ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ph-screen .ph-decided {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 0 10px;
+  color: var(--ph-ink2);
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.ph-decided svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.ph-decided[data-status="allowed"] svg {
+  color: var(--ph-ok);
+}
+
+.ph-asks :is(.approval-card, .ws-card) {
+  overflow: hidden;
+  padding: 16px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--ph-card);
+  box-shadow: inset 0 0 0 0.5px var(--ph-hair);
+  color: var(--ph-ink);
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.ph-asks :is(.approval-card-body, .choice-card-head, .choice-card .choice-card-body) {
+  padding: 0;
+}
+
+.ph-asks :is(.approval-card-title, .question-title, .ws-card-title) {
+  margin: 0;
+  color: var(--ph-ink);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 24px;
+  white-space: normal;
+}
+
+.ph-asks :is(.approval-card-icon, .ws-card-tile) {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--ph-tile);
+  color: var(--ph-ink);
+}
+
+.ph-asks .approval-card-head {
+  align-items: flex-start;
+}
+
+.ph-asks
+  :is(
+    .approval-card-what,
+    .approval-card-note,
+    .approval-card-reason,
+    .approval-card-points,
+    .choice-card-body,
+    .choice-card-note,
+    .question-relayed,
+    .question-hint-line,
+    .ws-card-text
+  ) {
+  margin: 8px 0 0;
+  padding: 0;
+  background: none;
+  color: var(--ph-ink2);
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.ph-asks .choice-card-body {
+  max-height: 46vh;
+}
+
+.ph-asks .help.err {
+  margin: 10px 0 0;
+  padding: 0;
+  color: var(--ph-error-ink);
+  font-size: 15px;
+}
+
+.ph-asks :is(.approval-card-actions, .question-actions) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+}
+
+.ph-asks .question-actions,
+.ph-asks :is(.choice-card, .secret-card) .approval-card-actions {
+  flex-direction: column-reverse;
+}
+
+.ph-asks .question-actions .sp,
+.ph-asks .secret-card-actions .sp {
+  display: none;
+}
+
+.ph-asks :is(.approval-card, .ws-card) .btn {
+  justify-content: center;
+  height: auto;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--ph-row);
+  color: var(--ph-ink);
+  font-size: 16px;
+  font-weight: 650;
+  white-space: normal;
+}
+
+.ph-asks :is(.approval-card, .ws-card) .btn.p {
+  background: var(--ph-action);
+  color: var(--ph-on-action);
+}
+
+.ph-asks .question-card .question-options {
+  gap: 0;
+  margin-top: 6px;
+}
+
+.ph-asks .question-card .question-option {
+  min-height: 56px;
+  padding: 9px 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ph-asks .question-card .question-option + .question-option {
+  box-shadow: inset 0 0.5px 0 var(--ph-line);
+}
+
+.ph-asks .question-mark {
+  width: 24px;
+  height: 24px;
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ph-ink3);
+}
+
+.ph-asks .question-option[data-picked="true"] .question-mark.radio {
+  box-shadow: inset 0 0 0 7px var(--ph-action);
+}
+
+.ph-asks .question-option[data-picked="true"] .question-mark.check {
+  background: var(--ph-action);
+  color: var(--ph-on-action);
+}
+
+.ph-asks .question-mark.check {
+  border-radius: 8px;
+}
+
+.ph-asks .question-option-label {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.ph-asks .question-option-description {
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ph-asks .question-recommended {
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 11px;
+  background: var(--ph-tile);
+  color: var(--ph-ink2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ph-asks .question-other svg {
+  width: 24px;
+  height: 20px;
+}
+
+.ph-asks :is(.question-other-label, .question-other-input) {
+  color: var(--ph-ink);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.ph-asks .question-key {
+  display: none;
+}
+
+.ph-asks .question-steps {
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ph-asks .question-step {
+  height: 32px;
+  border-radius: 16px;
+}
+
+.ph-asks .secret-card-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ph-asks .secret-card-field > * {
+  width: 100%;
+}
+
+.ph-asks .secret-card-refused {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.ph-asks .ws-card {
+  width: 100%;
+  padding: 6px 2px 8px;
+}
+
+.ph-asks .ws-card-head {
+  gap: 12px;
+  padding: 10px 14px 4px;
+}
+
+.ph-asks .ws-card-text {
+  padding: 0 14px 12px;
+}
+
+.ph-asks :is(.ws-card-source, .ws-card-traits li, .ws-card-example, .ws-check-draft, .ws-check-question) {
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.ph-asks
+  :is(
+    .ws-card-source-help,
+    .ws-card-trait-detail,
+    .ws-card-lock,
+    .ws-check-count,
+    .ws-check-context,
+    .ws-check-learn,
+    .ws-check-rewrite
+  ) {
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ph-asks :is(.ws-card-example, .ws-check-draft, .ws-check-rewrite textarea) {
+  border-radius: 18px;
+  font-size: 16px;
+}
+
+.ph-asks :is(.ws-check-reason, .ws-check-skip) {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.ph-asks .ws-card-actions {
+  width: 100%;
+  margin: 0;
+}
+
+.ph-asks :is(.ws-card-actions, .ws-check-foot) .btn {
+  flex: 1;
+}
+
+.ph-asks .secret-field {
+  height: 48px;
+  border-radius: 18px;
+}
+
+.ph-asks .secret-field input {
+  font-size: 16px;
+}

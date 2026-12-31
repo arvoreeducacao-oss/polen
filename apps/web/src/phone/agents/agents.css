@@ -1,0 +1,231 @@
+.ph-screen .ph-agent-list {
+  padding-top: 8px;
+  list-style: none;
+}
+
+.ph-agent-list .ag-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+}
+
+.ph-agent-state {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--ph-ink3);
+  font-size: 14px;
+}
+
+.ph-agent-state::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ph-empty);
+}
+
+.ph-agent-state[data-state="active"]::before {
+  background: var(--ph-ok);
+}
+
+.ph-screen .ph-agent-note {
+  padding: 0 var(--ph-gutter);
+  color: var(--ph-ink3);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ph-agent-part {
+  container-type: inline-size;
+}
+
+.ph-agent-part :is(.ag-pane, .ag-prompt) {
+  max-width: none;
+  padding: 0;
+}
+
+.ph-agent-part .ag-sec-head {
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 0;
+  padding-bottom: 12px;
+}
+
+.ph-agent-part .ag-sec-head .sp {
+  display: none;
+}
+
+.ph-agent-part .ag-sec-head .btn.g {
+  order: 1;
+}
+
+.ph-agent-part :is(.ag-sec-title, .ag-page-title) {
+  flex: 1 1 100%;
+  padding: 4px 0;
+  font-size: 32px;
+  font-weight: 680;
+  letter-spacing: -0.022em;
+  line-height: 40px;
+}
+
+.ph-agent-part .ag-page-head {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ph-agent-part .ag-page-titles {
+  flex: 1 1 100%;
+}
+
+.ph-agent-part .ag-page-sub {
+  margin: 0;
+}
+
+.ph-agent-part :is(.ag-line, .ag-api, .ag-addrow, .ag-person, .ag-groups, .ag-tool, .ag-prompt-foot, .ag-row) {
+  border-color: var(--ph-line);
+}
+
+.ph-agent-part :is(.ag-lines, .ag-table, .ag-group) {
+  border-radius: 26px;
+}
+
+.ph-agent-part .ag-addrow {
+  min-height: 52px;
+  border-radius: 0 0 26px 26px;
+  color: var(--ph-action-text);
+  font-size: 16px;
+}
+
+.ph-agent-part .ag-lines > .ag-addrow:first-child {
+  border-radius: 26px;
+}
+
+.ph-agent-part .ag-group-head {
+  flex-wrap: wrap;
+  min-height: 52px;
+  border-color: var(--ph-line);
+  border-radius: 26px 26px 0 0;
+  background: none;
+  font-size: 16px;
+}
+
+.ph-agent-part :is(.ag-line-title, .ag-person, .ag-tool, .ag-rule-title, .ag-groups) {
+  font-size: 16px;
+}
+
+.ph-agent-part :is(.ag-line-sub, .ag-api-label, .ag-can, .ag-rule-help, .ag-sec-meta, .co-small) {
+  color: var(--ph-ink3);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ph-agent-part .ag-line-icon {
+  background: var(--ph-tile);
+}
+
+.ph-agent-part .ag-line-trailing {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ph-agent-part .ag-line:has(.ag-line-trailing > :nth-child(2)) .ag-line-trailing,
+.ph-agent-part .ag-line-trailing:has(.select-menu, .field) {
+  grid-column: 2 / -1;
+  justify-content: flex-start;
+}
+
+.ph-agent-part .ag-line-link {
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+}
+
+.ph-agent-part .ag-line-link > .ag-tally {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+.ph-agent-part .ag-line-link > svg {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+}
+
+.ph-agent-part :is(.ag-inline-select, .ag-role-select) {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.ph-agent-part .ag-person {
+  min-height: 56px;
+}
+
+.ph-agent-part .ag-groups {
+  flex-wrap: wrap;
+  min-height: 52px;
+}
+
+.ph-agent-part :is(.ag-id, .ag-id-add, .ag-id-input) {
+  height: 44px;
+  border-radius: 22px;
+  font-size: 15px;
+}
+
+.ph-agent-part .ag-id {
+  padding: 0 4px 0 14px;
+  background: var(--ph-tile);
+}
+
+.ph-agent-part .ag-id-remove {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+}
+
+.ph-agent-part .ag-id-add {
+  padding: 0 16px;
+  box-shadow: none;
+  background: var(--ph-row);
+}
+
+.ph-agent-part .ag-id-input {
+  width: 100%;
+}
+
+.ph-agent-part .ag-code {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--ph-well);
+  font-size: 13px;
+}
+
+.ph-agent-part .ag-editor-bar {
+  min-height: 44px;
+  border-color: var(--ph-line);
+}
+
+.ph-agent-part .ag-editor-text {
+  field-sizing: content;
+  height: auto;
+  min-height: 50vh;
+  max-height: none;
+  padding: 14px;
+  resize: none;
+  line-height: 24px;
+}
+
+.ph-agent-part .ag-rules {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ph-agent-part .ag-writes-wrap {
+  align-items: stretch;
+}
+
+.ph-agent-part .co-two > span {
+  overflow: visible;
+  color: var(--ph-ink3);
+  font-size: 14px;
+  line-height: 19px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

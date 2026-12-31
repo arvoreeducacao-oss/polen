@@ -1,0 +1,170 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "polen.name" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+    app.kubernetes.io/name: {{ $.Release.Name }}-gateway
+spec:
+  replicas: {{ .Values.gateway.replicas }}
+  selector:
+    matchLabels:
+      {{- include "polen.gatewaySelector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "polen.labels" . | nindent 8 }}
+        app.kubernetes.io/name: {{ $.Release.Name }}-gateway
+      annotations:
+        checksum/computer-template: {{ include "polen.computerTemplate" . | sha256sum }}
+        checksum/computer-options: {{ include "polen.computerOptions" . | sha256sum }}
+    spec:
+      serviceAccountName: {{ include "polen.name" . }}
+      terminationGracePeriodSeconds: {{ .Values.gateway.terminationGraceSeconds }}
+      enableServiceLinks: false
+      securityContext:
+        {{- include "polen.podSecurityContext" . | nindent 8 }}
+      {{- with .Values.images.pullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.gateway.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.gateway.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.gateway.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: gateway
+          image: {{ include "polen.image" (dict "root" . "name" "gateway") }}
+          imagePullPolicy: {{ .Values.images.gateway.pullPolicy }}
+          env:
+            - name: POLEN_PUBLIC_ORIGIN
+              value: {{ required "publicOrigin is required" .Values.publicOrigin | quote }}
+            - name: POLEN_ALLOWED_DOMAINS
+              value: {{ required "allowedDomains needs at least one domain" (join "," .Values.allowedDomains | default "") | quote }}
+            - name: POLEN_OIDC_ISSUER
+              value: {{ .Values.oidc.issuer | quote }}
+            - name: POLEN_OIDC_CLIENT_ID
+              value: {{ required "oidc.clientId is required" .Values.oidc.clientId | quote }}
+            - name: POLEN_OIDC_REQUIRE_HOSTED_DOMAIN
+              value: {{ .Values.oidc.requireHostedDomain | quote }}
+            - name: POLEN_OIDC_PICTURE_HOSTS
+              value: {{ join "," (.Values.oidc.pictureHosts | default list) | quote }}
+            {{- with .Values.oidc.appClientIds }}
+            - name: POLEN_OIDC_APP_CLIENT_IDS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- with .Values.phoneApp.userAgent }}
+            - name: POLEN_PHONE_APP_USER_AGENT
+              value: {{ . | quote }}
+            {{- end }}
+            - name: POLEN_GATEWAY_SESSION_HOURS
+              value: {{ .Values.gateway.sessionHours | quote }}
+            - name: POLEN_COMPUTERS
+              value: kubernetes
+            - name: POLEN_COMPUTER_TEMPLATE
+              value: /etc/polen/computer.yaml
+            - name: POLEN_COMPUTER_OPTIONS
+              value: /etc/polen/computer-options.json
+            - name: POLEN_COMPUTER_PORT
+              value: {{ .Values.computers.port | quote }}
+            - name: POLEN_IDLE_MINUTES
+              value: {{ .Values.computers.idleMinutes | quote }}
+            - name: POLEN_KUBERNETES_NAMESPACE
+              value: {{ include "polen.computersNamespace" . | quote }}
+            {{- with .Values.computers.namePrefix }}
+            - name: POLEN_KUBERNETES_COMPUTER_PREFIX
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.computers.handover.people }}
+            - name: POLEN_HANDOVER_PEOPLE
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- if .Values.push.publicKey }}
+            - name: POLEN_VAPID_PUBLIC_KEY
+              value: {{ .Values.push.publicKey | quote }}
+            - name: POLEN_VAPID_SUBJECT
+              value: {{ required "push.subject is required when push.publicKey is set" .Values.push.subject | quote }}
+            - name: POLEN_VAPID_PRIVATE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.gateway.existingSecret }}
+                  key: {{ .Values.gateway.secretKeys.vapidPrivateKey }}
+            {{- end }}
+            - name: POLEN_OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ required "gateway.existingSecret is required" .Values.gateway.existingSecret }}
+                  key: {{ .Values.gateway.secretKeys.oidcClientSecret }}
+            - name: POLEN_GATEWAY_SESSION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.gateway.existingSecret }}
+                  key: {{ .Values.gateway.secretKeys.sessionKey }}
+            - name: POLEN_IDENTITY_MASTER_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.gateway.existingSecret }}
+                  key: {{ .Values.gateway.secretKeys.identityMasterKey }}
+            - name: POLEN_DRIVE_MASTER_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.gateway.existingSecret }}
+                  key: {{ .Values.gateway.secretKeys.driveMasterKey }}
+                  optional: true
+            {{- if .Values.org.enabled }}
+            - name: POLEN_ORG_MASTER_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "polen.orgSecret" . }}
+                  key: {{ .Values.org.secretKeys.orgMasterKey }}
+            - name: POLEN_GATEWAY_ORG_URL
+              value: {{ printf "http://%s.%s.svc:%v" (include "polen.orgName" .) .Release.Namespace .Values.org.port | quote }}
+            {{- end }}
+            {{- if .Values.drive.enabled }}
+            - name: POLEN_GATEWAY_DRIVE_URL
+              value: {{ printf "http://%s.%s.svc:%v" (include "polen.driveName" .) .Release.Namespace .Values.drive.port | quote }}
+            {{- end }}
+            {{- if include "polen.roomsEnabled" . }}
+            - name: POLEN_GATEWAY_ROOMS_URL
+              value: {{ printf "http://%s.%s.svc:%v" (include "polen.roomsName" .) .Release.Namespace .Values.rooms.port | quote }}
+            {{- end }}
+            {{- with .Values.gateway.extensionIds }}
+            - name: POLEN_GATEWAY_EXTENSION_IDS
+              value: {{ join "," . | quote }}
+            {{- end }}
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /gateway/health
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /gateway/health
+              port: http
+            periodSeconds: 20
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", {{ .Values.gateway.preStopSeconds | quote }}]
+          resources:
+            {{- toYaml .Values.gateway.resources | nindent 12 }}
+          securityContext:
+            {{- include "polen.containerSecurityContext" . | nindent 12 }}
+          volumeMounts:
+            - name: computer-template
+              mountPath: /etc/polen
+              readOnly: true
+      volumes:
+        - name: computer-template
+          configMap:
+            name: {{ include "polen.name" . }}-computer

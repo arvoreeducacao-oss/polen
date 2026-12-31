@@ -1,0 +1,59 @@
+.ph-share {
+  --ph-in: 52px;
+}
+
+.ph-share .av {
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
+}
+
+.ph-share .av svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ph-share .ph-item:disabled .ph-item-title {
+  color: inherit;
+}
+
+.ph-share .ph-chips-all {
+  padding-bottom: 4px;
+}
+
+.ph-share .ph-chip {
+  max-width: 100%;
+}
+
+.ph-share-roles {
+  --ph-in: 0px;
+}
+
+.ph-share-request .ph-pair {
+  padding: 0 0 10px 52px;
+}
+
+.ph-share-request button.ph-bt {
+  height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+
+.ph-share-foot {
+  padding-top: 0;
+}
+
+.ph-layer .ph-share-note {
+  padding: 0 4px 10px;
+  color: var(--ph-ink2);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ph-layer .ph-share-note:empty {
+  display: none;
+}
+
+.ph-layer .ph-save-moves {
+  padding-bottom: 14px !important;
+}

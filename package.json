@@ -1,0 +1,33 @@
+{
+  "name": "polen",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node scripts/local.mjs",
+    "local": "node scripts/local.mjs",
+    "local:cloud": "node scripts/local-cloud.mjs",
+    "desktop": "pnpm --filter @polen/web build && pnpm --filter @polen/desktop stage && pnpm --filter @polen/desktop start",
+    "typecheck": "pnpm -r --parallel run typecheck",
+    "lint": "eslint .",
+    "test": "pnpm -r run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "licenses:check": "node scripts/check-licenses.mjs",
+    "brand:images": "node scripts/update-brand-images.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.19.0",
+    "eslint": "^10.13.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.0",
+    "vitest": "^4.1.0"
+  }
+}

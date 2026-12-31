@@ -1,0 +1,61 @@
+.ph-picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ph-picture-strip {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.ph-picture-strip > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  opacity: 0;
+  transform-origin: 0 0;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.ph-picture-strip > img[data-ready="true"] {
+  opacity: 1;
+}
+
+.ph-picture[data-held="true"] :is(.ph-picture-strip, .ph-picture-strip > img) {
+  transition: none;
+}
+
+.ph-picture-beside {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.ph-picture-beside[data-side="before"] {
+  right: 100%;
+}
+
+.ph-picture-beside[data-side="after"] {
+  left: 100%;
+}
+
+.ph-picture-beside img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+:root[data-theme="dark"] .ph-item-room:has(.ph-picture) {
+  --ph-page: #000000;
+  --ph-page-rgb: 0 0 0;
+}

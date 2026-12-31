@@ -1,0 +1,18 @@
+export const liveViewEn = {
+  "liveView.building": "Building",
+  "liveView.frameTitle": "Live view: {title}",
+  "liveView.opening": "Opening the live view",
+  "liveView.failed": "The live view did not open",
+  "liveView.failedWithTable": "The numbers are below, in a table.",
+  "liveView.failedNoTable": "It came without a table to show instead.",
+  "liveView.openSheet": "Open as spreadsheet",
+  "liveView.openSheetShort": "Spreadsheet",
+  "liveView.openBeside": "Open beside",
+  "liveView.openBesideShort": "Open",
+  "liveView.save": "Save to Drive",
+  "liveView.saveShort": "Save",
+  "liveView.actionFailed": "That did not work. Try again.",
+  "liveView.busy": "Wait for the answer to finish, then try again.",
+  "liveView.onScreen": "On screen: {label}",
+  "liveView.clearState": "Do not send what is on screen",
+} as const;

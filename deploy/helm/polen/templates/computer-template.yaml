@@ -1,0 +1,237 @@
+{{- define "polen.engineContainer" -}}
+- name: {{ .name }}
+  image: {{ include "polen.image" (dict "root" .root "name" "computer") }}
+  imagePullPolicy: {{ .root.Values.images.computer.pullPolicy }}
+  {{- if .root.Values.computers.handover.enabled }}
+  args: ["node", "apps/engine/src/handover/main.ts"]
+  {{- end }}
+  env:
+    {{- if .root.Values.computers.handover.enabled }}
+    - name: POLEN_SLOT
+      value: {{ .slot | quote }}
+    - name: POLEN_PEER_PORT
+      value: {{ .peer | quote }}
+    {{- end }}
+    - name: POLEN_COMPUTER
+      value: __POLEN_COMPUTER__
+    - name: POLEN_OWNER
+      value: __POLEN_OWNER__
+    - name: POLEN_PUBLIC_ORIGIN
+      value: {{ required "publicOrigin is required" .root.Values.publicOrigin | quote }}
+    - name: POLEN_PORT
+      value: {{ .port | quote }}
+    - name: POLEN_GATEWAY_URL
+      value: {{ printf "http://%s.%s.svc:%v" (include "polen.name" .root) .root.Release.Namespace .root.Values.service.port | quote }}
+    {{- if .root.Values.drive.enabled }}
+    - name: POLEN_DRIVE_URL
+      value: {{ printf "http://%s.%s.svc:%v" (include "polen.driveName" .root) .root.Release.Namespace .root.Values.drive.port | quote }}
+    {{- end }}
+    {{- if include "polen.roomsEnabled" .root }}
+    - name: POLEN_DRIVE_ROOMS_URL
+      value: {{ printf "http://%s.%s.svc:%v" (include "polen.roomsName" .root) .root.Release.Namespace .root.Values.rooms.port | quote }}
+    {{- end }}
+    {{- if .root.Values.org.enabled }}
+    - name: POLEN_ORG_URL
+      value: {{ printf "http://%s.%s.svc:%v" (include "polen.orgName" .root) .root.Release.Namespace .root.Values.org.port | quote }}
+    - name: POLEN_WORKLOAD_IDENTITY_DIR
+      value: {{ include "polen.workloadIdentityDirectory" .root | quote }}
+    {{- end }}
+    {{- with .root.Values.computers.github.clientId }}
+    - name: POLEN_GITHUB_CLIENT_ID
+      value: {{ . | quote }}
+    {{- end }}
+    {{- if .root.Values.computers.internalHosts }}
+    - name: POLEN_INTERNAL_HOSTS
+      value: {{ include "polen.internalHosts" .root | quote }}
+    {{- end }}
+    - name: POLEN_WORKBENCH_SOCKET
+      value: /run/polen-workbench/workbench.sock
+  envFrom:
+    - secretRef:
+        name: __POLEN_SECRET__
+  ports:
+    - name: {{ ternary "http" "http-b" (eq .slot "a") }}
+      containerPort: {{ .port }}
+  readinessProbe:
+    tcpSocket:
+      port: {{ ternary "http" "http-b" (eq .slot "a") }}
+    periodSeconds: 3
+  resources:
+    {{- toYaml .resources | nindent 4 }}
+  securityContext:
+    {{- include "polen.containerSecurityContext" .root | nindent 4 }}
+    runAsGroup: {{ .root.Values.computers.socketGroup }}
+  volumeMounts:
+    - name: home
+      mountPath: /home/moss
+    - name: run
+      mountPath: /run/polen-workbench
+    - name: {{ .tmp }}
+      mountPath: /tmp
+    {{- if .root.Values.org.enabled }}
+    - name: identity
+      mountPath: {{ include "polen.workloadIdentityDirectory" .root }}
+    {{- end }}
+{{- end -}}
+{{- define "polen.computerTemplate" -}}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: __POLEN_COMPUTER__
+  labels:
+    app.kubernetes.io/name: {{ $.Release.Name }}-computer
+    app.kubernetes.io/part-of: {{ $.Release.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  replicas: 1
+  serviceName: __POLEN_COMPUTER__
+  persistentVolumeClaimRetentionPolicy:
+    whenScaled: Retain
+    whenDeleted: Retain
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ $.Release.Name }}-computer
+        app.kubernetes.io/part-of: {{ $.Release.Name }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        {{- include "polen.podSecurityContext" . | nindent 8 }}
+      {{- with .Values.images.pullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.computers.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.computers.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- if .Values.computers.preferWarmSlotNode }}
+      affinity:
+        podAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: {{ $.Release.Name }}-warm-slot
+                    app.kubernetes.io/instance: {{ .Release.Name }}
+      {{- end }}
+      containers:
+        {{- include "polen.engineContainer" (dict "root" . "name" "engine" "slot" "a" "port" .Values.computers.port "peer" .Values.computers.handover.port "tmp" "engine-tmp" "resources" .Values.computers.engine.resources) | nindent 8 }}
+        {{- if .Values.computers.handover.enabled }}
+        {{- include "polen.engineContainer" (dict "root" . "name" "engine-b" "slot" "b" "port" .Values.computers.handover.port "peer" .Values.computers.port "tmp" "engine-b-tmp" "resources" .Values.computers.handover.resources) | nindent 8 }}
+        {{- end }}
+        - name: workbench
+          image: {{ include "polen.image" (dict "root" . "name" "workbench") }}
+          imagePullPolicy: {{ .Values.images.workbench.pullPolicy }}
+          env:
+            - name: POLEN_AGENT_UID
+              value: {{ .Values.computers.agentUser.uid | quote }}
+            - name: POLEN_AGENT_GID
+              value: {{ .Values.computers.agentUser.gid | quote }}
+            - name: POLEN_SOCKET_GID
+              value: {{ .Values.computers.socketGroup | quote }}
+            - name: POLEN_WORKBENCH_SOCKET
+              value: /run/polen-workbench/workbench.sock
+          resources:
+            {{- toYaml .Values.computers.workbench.resources | nindent 12 }}
+          securityContext:
+            {{- include "polen.workbenchSecurityContext" . | nindent 12 }}
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: run
+              mountPath: /run/polen-workbench
+            - name: workbench-tmp
+              mountPath: /tmp
+            {{- if .Values.org.enabled }}
+            - name: identity
+              mountPath: {{ include "polen.workloadIdentityDirectory" . }}
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: run
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
+        - name: engine-tmp
+          emptyDir:
+            sizeLimit: 1Gi
+        {{- if .Values.computers.handover.enabled }}
+        - name: engine-b-tmp
+          emptyDir:
+            sizeLimit: 1Gi
+        {{- end }}
+        - name: workbench-tmp
+          emptyDir:
+            sizeLimit: 4Gi
+        {{- if .Values.org.enabled }}
+        - name: identity
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
+        {{- end }}
+  volumeClaimTemplates:
+    - metadata:
+        name: home
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        {{- with .Values.computers.storageClassName }}
+        storageClassName: {{ . }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ .Values.computers.homeSize }}
+    - metadata:
+        name: work
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        {{- with .Values.computers.storageClassName }}
+        storageClassName: {{ . }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ .Values.computers.workSize }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: __POLEN_COMPUTER__
+  labels:
+    app.kubernetes.io/name: {{ $.Release.Name }}-computer
+    app.kubernetes.io/part-of: {{ $.Release.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  type: ClusterIP
+  {{- if .Values.computers.handover.enabled }}
+  publishNotReadyAddresses: true
+  {{- end }}
+  ports:
+    - name: http
+      port: {{ .Values.computers.port }}
+      targetPort: http
+    {{- if .Values.computers.handover.enabled }}
+    - name: http-b
+      port: {{ .Values.computers.handover.port }}
+      targetPort: http-b
+    {{- end }}
+{{- end -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "polen.name" . }}-computer
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+data:
+  computer.yaml: |
+    {{- include "polen.computerTemplate" . | nindent 4 }}
+  computer-options.json: |
+    {{- include "polen.computerOptions" . | nindent 4 }}

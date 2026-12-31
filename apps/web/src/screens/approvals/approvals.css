@@ -1,0 +1,246 @@
+.approvals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.push-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin: 10px 0 16px;
+  flex-wrap: wrap;
+}
+
+.push-switch-text {
+  flex: 1;
+  min-width: 200px;
+  font-size: 13.5px;
+}
+
+.approvals-desktop {
+  margin-top: 20px;
+}
+
+.approvals-desktop-name {
+  margin: 0 0 10px;
+  font-weight: 500;
+}
+
+.relay-section {
+  margin-top: 32px;
+}
+
+.relay-section > .sub2 {
+  margin: 2px 0 12px;
+}
+
+.relay-form {
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.relay-token {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+.relay-code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--side);
+}
+
+.relay-link-code {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-align: center;
+  padding: 6px 0;
+}
+
+.relay-actions {
+  gap: 8px;
+}
+
+.relay-history {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: 260px;
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.relay-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .relay-form .field {
+    flex-basis: 100%;
+  }
+
+  .relay-history {
+    max-width: 150px;
+  }
+
+  .relay-form .btn,
+  .relay-token .btn {
+    width: 100%;
+    height: 44px;
+    font-size: 15px;
+    justify-content: center;
+  }
+
+  .relay-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .relay-actions .sp {
+    display: none;
+  }
+
+  .push-switch .btn {
+    width: 100%;
+    height: 44px;
+    font-size: 15px;
+    justify-content: center;
+  }
+
+  .approvals-list .approval-card-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .approvals-list .approval-card-actions .btn {
+    height: 44px;
+    font-size: 15px;
+    justify-content: center;
+  }
+}
+
+.sessions-section .settings-section {
+  margin-bottom: 0;
+}
+
+.sessions-help {
+  margin: 2px 0 12px;
+}
+
+.sessions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.session-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.session-row + .session-row {
+  border-top: 1px solid var(--line2);
+}
+
+.session-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--hover);
+  color: var(--muted);
+}
+
+.session-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.session-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.session-name .tag {
+  flex: none;
+}
+
+.session-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.session-bell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.session-end {
+  flex: none;
+}
+
+.sessions-skeleton {
+  display: block;
+  height: 18px;
+  margin: 18px 14px;
+}
+
+.sessions-everywhere {
+  margin-top: 12px;
+}
+
+.sessions-dialog {
+  max-width: 440px;
+}
+
+.email-address {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.email-note {
+  gap: 10px;
+  min-height: 0;
+  font-size: 12.5px;
+}
+
+.email-note.err {
+  color: var(--del-ink);
+}

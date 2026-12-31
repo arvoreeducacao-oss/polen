@@ -1,0 +1,68 @@
+publicOrigin: https://polen.northwind.example.com
+allowedDomains:
+  - northwind.example.com
+
+oidc:
+  issuer: https://accounts.google.com
+  clientId: 000000000000-northwind.apps.googleusercontent.com
+  requireHostedDomain: true
+
+images:
+  gateway:
+    repository: registry.example.com/northwind/polen-gateway
+    tag: 0.1.0
+  computer:
+    repository: registry.example.com/northwind/polen-computer
+    tag: 0.1.0
+  workbench:
+    repository: registry.example.com/northwind/polen-workbench
+    tag: 0.1.0
+  drive:
+    repository: registry.example.com/northwind/polen-drive
+    tag: 0.1.0
+  org:
+    repository: registry.example.com/northwind/polen-org
+    tag: 0.1.0
+  pullSecrets:
+    - name: northwind-registry
+
+gateway:
+  replicas: 2
+  existingSecret: polen-gateway
+
+push:
+  publicKey: BNorthwindExampleVapidPublicKeyReplaceWithTheOutputOfGenerateVapidKeys000000000000000
+  subject: mailto:it@northwind.example.com
+
+ingress:
+  enabled: true
+  className: nginx
+  host: polen.northwind.example.com
+  tlsSecretName: polen-northwind-tls
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-body-size: 70m
+
+computers:
+  idleMinutes: 30
+  storageClassName: standard
+  homeSize: 5Gi
+  workSize: 20Gi
+
+drive:
+  enabled: true
+  blobs:
+    bucket: northwind-polen-drive
+    prefix: drive/
+    region: us-east-1
+  serviceAccount:
+    annotations:
+      eks.amazonaws.com/role-arn: arn:aws:iam::000000000000:role/northwind-polen-drive
+
+org:
+  enabled: true
+  admins:
+    - it@northwind.example.com
+  companyName: Northwind

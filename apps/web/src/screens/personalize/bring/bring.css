@@ -1,0 +1,479 @@
+.bring-main {
+  flex-direction: column;
+  container-type: inline-size;
+}
+
+.claude-tint {
+  display: inline-flex;
+  color: #d97757;
+}
+
+.bring-title {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0;
+}
+
+.bring-seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--hover);
+}
+
+.bring-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bring-seg button.on {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.bring-seg button:not(.on):hover:not(:disabled) {
+  color: var(--text);
+}
+
+.bring-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+  align-content: start;
+  gap: 28px;
+  padding: 28px 30px;
+  overflow-y: auto;
+}
+
+.bring-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  border-radius: 22px;
+  transition: box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.bring-left.dragging {
+  box-shadow: 0 0 0 2px var(--accent-line);
+}
+
+.bring-drop {
+  flex: 1;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  border: 1.5px dashed var(--line);
+  border-radius: 22px;
+  background: var(--well);
+}
+
+.bring-drop-icon,
+.bring-done-check {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.bring-drop h2,
+.bring-done h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.bring-drop p {
+  max-width: 360px;
+  margin: 6px 0 18px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.bring-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--line);
+  border-radius: 16px;
+  background: var(--well);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.bring-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.bring-file {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.bring-file + .bring-file {
+  border-top: 1px solid var(--line2);
+}
+
+.bring-file-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--hover);
+  color: var(--muted);
+}
+
+.bring-file-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.bring-file-name {
+  font-size: 14px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bring-file-detail {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.bring-file-detail b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.bring-file-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.bring-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.bring-pill.todo {
+  background: var(--hover);
+  color: var(--muted);
+}
+
+.bring-pill.run {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.bring-pill.ok {
+  background: var(--water-soft);
+  color: var(--water-ink);
+}
+
+.bring-pill.bad {
+  background: var(--del);
+  color: var(--del-ink);
+}
+
+.bring-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.bring-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--faint);
+}
+
+.bring-done {
+  flex: 1;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.bring-done-check {
+  background: var(--water-soft);
+  color: var(--water-ink);
+}
+
+.bring-sub {
+  margin: 6px 0 22px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.bring-counts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  margin-bottom: 24px;
+}
+
+.bring-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bring-count b {
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bring-count span {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.bring-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bring-what-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.bring-what-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.bring-row {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+}
+
+.bring-row + .bring-row {
+  border-top: 1px solid var(--line2);
+}
+
+.bring-tile {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+}
+
+.bring-tile.sky {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.bring-tile.lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac);
+}
+
+.bring-tile.water {
+  background: var(--water-soft);
+  color: var(--water);
+}
+
+.bring-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.bring-row-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bring-row-how {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.bring-row-how b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.bring-row-how.err {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--del-ink);
+}
+
+.bring-row-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.bring-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.bring-link:hover {
+  color: var(--text);
+}
+
+.home-bring {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 14px 14px 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  animation: rise-in var(--dur-slow) var(--ease-out) both;
+  animation-delay: 120ms;
+}
+
+.home-bring-logos {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--hover);
+}
+
+.home-bring-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-bring-title {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.home-bring-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.home-bring-sub b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.history-entry-logos {
+  display: inline-flex;
+  gap: 3px;
+}
+
+@container (max-width: 860px) {
+  .bring-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 16px 28px;
+  }
+
+  .bring-left {
+    min-height: auto;
+  }
+
+  .bring-drop,
+  .bring-done {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-bring {
+    flex-wrap: wrap;
+  }
+}

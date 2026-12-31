@@ -1,0 +1,37 @@
+.deck-thumb-people {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.deck-thumb-face {
+  display: grid;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 1.5px var(--surface),
+    0 0 0 3px var(--person);
+  margin-left: -4px;
+}
+
+.deck-thumb-face:first-child {
+  margin-left: 0;
+}
+
+.deck-thumb-face .av {
+  width: 18px;
+  height: 18px;
+  font-size: 8.5px;
+}
+
+.deck-thumb-more {
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 10px/16px var(--font);
+  font-variant-numeric: tabular-nums;
+}

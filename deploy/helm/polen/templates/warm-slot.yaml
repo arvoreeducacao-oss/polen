@@ -1,0 +1,82 @@
+{{- $slots := int .Values.computers.warmSlots }}
+{{- if gt $slots 0 }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ printf "%s-warm-slot" .Release.Name | trunc 63 | trimSuffix "-" }}
+  namespace: {{ include "polen.computersNamespace" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+    app.kubernetes.io/name: {{ $.Release.Name }}-warm-slot
+spec:
+  replicas: {{ $slots }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $.Release.Name }}-warm-slot
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        {{- include "polen.labels" . | nindent 8 }}
+        app.kubernetes.io/name: {{ $.Release.Name }}-warm-slot
+    spec:
+      priorityClassName: {{ required "computers.warmSlotPriorityClass is required when computers.warmSlots is above 0" .Values.computers.warmSlotPriorityClass }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 0
+      securityContext:
+        {{- include "polen.podSecurityContext" . | nindent 8 }}
+      {{- with .Values.images.pullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.computers.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.computers.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ $.Release.Name }}-warm-slot
+              app.kubernetes.io/instance: {{ .Release.Name }}
+      containers:
+        - name: engine
+          image: {{ include "polen.image" (dict "root" . "name" "computer") }}
+          imagePullPolicy: {{ .Values.images.computer.pullPolicy }}
+          command: ["sleep", "infinity"]
+          resources:
+            {{- toYaml .Values.computers.engine.resources | nindent 12 }}
+          securityContext:
+            {{- include "polen.containerSecurityContext" . | nindent 12 }}
+        - name: workbench
+          image: {{ include "polen.image" (dict "root" . "name" "workbench") }}
+          imagePullPolicy: {{ .Values.images.workbench.pullPolicy }}
+          command: ["sleep", "infinity"]
+          resources:
+            {{- toYaml .Values.computers.workbench.resources | nindent 12 }}
+          securityContext:
+            {{- include "polen.containerSecurityContext" . | nindent 12 }}
+{{- if .Values.networkPolicy.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ printf "%s-warm-slot" .Release.Name | trunc 63 | trimSuffix "-" }}
+  namespace: {{ include "polen.computersNamespace" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $.Release.Name }}-warm-slot
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  policyTypes: ["Ingress", "Egress"]
+{{- end }}
+{{- end }}

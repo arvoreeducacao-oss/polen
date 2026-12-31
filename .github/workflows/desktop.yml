@@ -1,0 +1,140 @@
+name: desktop
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - "apps/desktop/**"
+      - ".github/workflows/desktop.yml"
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["macos-latest", "windows-latest", "ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @polen/web build
+      - run: pnpm --filter @polen/desktop stage
+        env:
+          POLEN_RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+      - name: Check whether the macOS app can be signed
+        id: signing
+        if: runner.os == 'macOS'
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          if [ -n "$CSC_LINK" ] && [ -n "$CSC_KEY_PASSWORD" ] && [ -n "$APPLE_API_KEY" ] && [ -n "$APPLE_API_KEY_ID" ] && [ -n "$APPLE_API_ISSUER" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "The signing secrets are not all set, so the macOS app stays unsigned."
+          fi
+      - name: Package the app
+        if: steps.signing.outputs.enabled != 'true'
+        run: pnpm --filter @polen/desktop package
+      - name: Package, sign and notarize the macOS app
+        if: steps.signing.outputs.enabled == 'true'
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          NOTARY_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          folder="$(mktemp -d "$RUNNER_TEMP/notary.XXXXXX")"
+          trap 'rm -rf "$folder"' EXIT
+          (umask 077 && printf '%s\n' "$NOTARY_KEY" > "$folder/AuthKey.p8")
+          unset NOTARY_KEY
+          APPLE_API_KEY="$folder/AuthKey.p8" pnpm --filter @polen/desktop package
+      - name: Check the signature, Gatekeeper and the notarization ticket
+        if: steps.signing.outputs.enabled == 'true'
+        run: |
+          app="$(ls -d apps/desktop/release/mac*/*.app | head -n 1)"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          spctl --assess --type execute --verbose=4 "$app"
+          xcrun stapler validate "$app"
+      - name: Open the packaged app and check the engine answers
+        shell: bash
+        env:
+          POLEN_DATA_DIR: ${{ runner.temp }}/polen-smoke
+        run: |
+          case "${{ runner.os }}" in
+            macOS) app="$(ls -d apps/desktop/release/mac*/*.app/Contents/MacOS/* | head -n 1)" ;;
+            Windows) app="apps/desktop/release/win-unpacked/polen.exe" ;;
+            Linux) app="apps/desktop/release/linux-unpacked/polen" ;;
+          esac
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            xvfb-run --auto-servernum "$app" --smoke-test --no-sandbox
+          else
+            "$app" --smoke-test
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polen-${{ runner.os }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            apps/desktop/release/*.dmg
+            apps/desktop/release/*.zip
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.deb
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            packages/shared/src/brand.ts
+            apps/desktop/scripts/release-manifest.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: polen-*
+          path: release
+          merge-multiple: true
+      - name: Put the installers in a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          node apps/desktop/scripts/release-manifest.mjs release "$TAG"
+          ls -l release
+          name="$(node --input-type=module -e 'const { brand } = await import("./packages/shared/src/brand.ts"); console.log(brand.name)')"
+          draft="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null || echo none)"
+          case "$draft" in
+            none) gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "$name $TAG" --generate-notes ;;
+            true) gh release upload "$TAG" release/* --repo "$GITHUB_REPOSITORY" --clobber ;;
+            *) echo "The release $TAG is already published; leaving it as it is." >&2; exit 1 ;;
+          esac

@@ -1,0 +1,127 @@
+.main.ph-plain {
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--ph-page);
+  color: var(--ph-ink);
+}
+
+.ph-plain-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: calc(env(safe-area-inset-top) + 8px) 10px 8px;
+}
+
+.ph-plain-title {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 22px;
+}
+
+.ph-plain :is(input, textarea, select) {
+  font-size: 16px;
+}
+
+.ph-plain :is(.btn, .chip, .field) {
+  min-height: 44px;
+  border-radius: 22px;
+  font-size: 15px;
+}
+
+.ph-plain .ib {
+  width: 44px;
+  height: 44px;
+}
+
+.ph-plain :is(.card, .composer) {
+  border-color: transparent;
+  border-radius: 26px;
+  background: var(--ph-card);
+  box-shadow: inset 0 0 0 0.5px var(--ph-hair);
+}
+
+.ph-plain .bring-top {
+  height: auto;
+  padding: 0 16px 8px;
+  border: 0;
+}
+
+.ph-plain .bring-top :is(.ib, .bring-title, .sp) {
+  display: none;
+}
+
+.ph-plain .bring-seg {
+  display: flex;
+  width: 100%;
+  background: var(--ph-tile);
+}
+
+.ph-plain .bring-seg button {
+  flex: 1;
+  justify-content: center;
+  height: 38px;
+  color: var(--ph-ink2);
+  font-size: 15px;
+}
+
+.ph-plain .bring-seg button.on {
+  background: var(--ph-card);
+  color: var(--ph-ink);
+}
+
+:root[data-theme="dark"] .ph-plain .bring-seg button.on {
+  background: var(--ph-empty);
+}
+
+.ph-plain .bring-link {
+  min-height: 44px;
+}
+
+.ph-plain .help-tip {
+  width: 44px;
+  height: 44px;
+  margin: -11px;
+}
+
+.ph-plain .research-start {
+  justify-content: flex-start;
+  overflow-y: auto;
+  padding: 8px 0 24px;
+}
+
+.ph-plain .research-start-title h1 {
+  font-size: 27px;
+  line-height: 36px;
+}
+
+.ph-plain .image-tools .seg {
+  width: 100%;
+  border-radius: 22px;
+}
+
+.ph-plain .image-tools .seg button {
+  flex: 1;
+  justify-content: center;
+  height: 38px;
+  border-radius: 19px;
+  font-size: 15px;
+}
+
+.ph-plain .image-model {
+  max-width: none;
+}
+
+.main.ph-plain.voice-main {
+  background: var(--ph-page);
+}
+
+.ph-plain .voice-top {
+  flex-wrap: wrap;
+  height: auto;
+  padding: 0 12px;
+  border: 0;
+}
+
+.ph-plain .voice-model-trigger {
+  height: 44px;
+}

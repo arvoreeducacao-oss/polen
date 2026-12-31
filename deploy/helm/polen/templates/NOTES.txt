@@ -1,0 +1,8 @@
+Pólen is installed.
+
+- Sign-in page: {{ .Values.publicOrigin }}/gateway/sign-in
+- Allowed domains: {{ join ", " .Values.allowedDomains }}
+- Computers live in the namespace {{ include "polen.computersNamespace" . }} and stop after {{ .Values.computers.idleMinutes }} idle minutes.
+
+Each person's computer is created on their first sign-in. Its volumes stay when it stops.
+See docs/deploy.md in the repository for the OAuth client, the gateway secret and upgrades.

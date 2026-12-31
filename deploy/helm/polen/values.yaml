@@ -1,0 +1,250 @@
+publicOrigin: ""
+allowedDomains: []
+
+oidc:
+  issuer: https://accounts.google.com
+  clientId: ""
+  requireHostedDomain: true
+  pictureHosts:
+    - lh3.googleusercontent.com
+  appClientIds: []
+
+phoneApp:
+  userAgent: ""
+
+images:
+  gateway:
+    repository: ""
+    tag: ""
+    pullPolicy: IfNotPresent
+  computer:
+    repository: ""
+    tag: ""
+    pullPolicy: IfNotPresent
+  workbench:
+    repository: ""
+    tag: ""
+    pullPolicy: IfNotPresent
+  drive:
+    repository: ""
+    tag: ""
+    pullPolicy: IfNotPresent
+  org:
+    repository: ""
+    tag: ""
+    pullPolicy: IfNotPresent
+  pullSecrets: []
+
+gateway:
+  replicas: 2
+  existingSecret: ""
+  secretKeys:
+    oidcClientSecret: oidc-client-secret
+    sessionKey: session-key
+    identityMasterKey: identity-master-key
+    vapidPrivateKey: vapid-private-key
+    driveMasterKey: drive-master-key
+  sessionHours: 168
+  extensionIds: []
+  preStopSeconds: 20
+  terminationGraceSeconds: 60
+  resources:
+    requests:
+      cpu: 50m
+      memory: 96Mi
+    limits:
+      memory: 256Mi
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+push:
+  publicKey: ""
+  subject: ""
+
+service:
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  host: ""
+  tlsSecretName: ""
+  annotations: {}
+
+computers:
+  namespace: ""
+  namePrefix: ""
+  idleMinutes: 30
+  port: 4310
+  storageClassName: ""
+  homeSize: 5Gi
+  workSize: 20Gi
+  engine:
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        memory: 2Gi
+  handover:
+    enabled: false
+    people: []
+    port: 4320
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        memory: 2Gi
+  workbench:
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        memory: 4Gi
+  agentUser:
+    uid: 1000
+    gid: 1000
+  socketGroup: 2000
+  github:
+    clientId: ""
+  internalHosts: []
+  agentImages: {}
+  networkProfiles: {}
+  agentMaxDiskGi: 500
+  warmSlots: 0
+  warmSlotPriorityClass: ""
+  preferWarmSlotNode: false
+  nodeSelector: {}
+  tolerations: []
+
+networkPolicy:
+  enabled: true
+  dnsNamespaceLabels:
+    kubernetes.io/metadata.name: kube-system
+  blockedEgressCidrs:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 169.254.0.0/16
+    - 100.64.0.0/10
+    - fd00::/8
+
+drive:
+  enabled: false
+  replicas: 2
+  port: 8090
+  preStopSeconds: 5
+  terminationGraceSeconds: 30
+  existingSecret: ""
+  secretKeys:
+    databaseUrl: drive-database-url
+    driveMasterKey: drive-master-key
+    orgKey: drive-org-key
+  databaseIamAuth: false
+  blobs:
+    bucket: ""
+    prefix: ""
+    endpoint: ""
+    region: ""
+  serviceAccount:
+    annotations: {}
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+  egress:
+    - ports:
+        - protocol: TCP
+          port: 5432
+        - protocol: TCP
+          port: 443
+  nodeSelector: {}
+  tolerations: []
+
+rooms:
+  enabled: false
+  port: 8094
+  preStopSeconds: 5
+  terminationGraceSeconds: 30
+  shutdownSeconds: 20
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+
+render:
+  enabled: true
+  replicas: 1
+  port: 8092
+  preStopSeconds: 5
+  terminationGraceSeconds: 30
+  concurrency: 2
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+  nodeSelector: {}
+  tolerations: []
+
+org:
+  enabled: false
+  replicas: 2
+  port: 8091
+  keysPort: 8093
+  identityKeyReaders: []
+  preStopSeconds: 5
+  terminationGraceSeconds: 630
+  admins: []
+  companyName: ""
+  agentsDomain: ""
+  existingSecret: ""
+  secretKeys:
+    databaseUrl: org-database-url
+    orgMasterKey: org-master-key
+    secretKey: org-secret-key
+    smtpPassword: smtp-password
+    langfuseSecretKey: langfuse-secret-key
+    colmeiaApiKey: colmeia-api-key
+    colmeiaDirectoryKey: colmeia-directory-key
+    geminiLiveKey: gemini-live-key
+  databaseIamAuth: false
+  colmeia:
+    groupPrefix: ""
+  serviceAccount:
+    annotations: {}
+  mail:
+    host: ""
+    port: 587
+    tls: ""
+    user: ""
+    from: ""
+    language: en
+  phoneNotices:
+    url: ""
+    audience: ""
+    appName: ""
+  langfuse:
+    url: ""
+    publicKey: ""
+  featureFlags:
+    url: ""
+    projectKey: ""
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+  databaseCidrs: []
+  egress: []
+  nodeSelector: {}
+  tolerations: []

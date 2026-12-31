@@ -1,0 +1,40 @@
+name: extension
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "apps/extension/**"
+      - ".github/workflows/extension.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/extension/**"
+      - ".github/workflows/extension.yml"
+
+concurrency:
+  group: extension-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/extension
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test/extension-*.mjs
+      - run: node scripts/build.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polen-extension
+          path: apps/extension/dist/polen-extension-*.zip
+          if-no-files-found: error

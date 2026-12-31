@@ -1,0 +1,65 @@
+name: helm
+
+on:
+  pull_request:
+    paths:
+      - "deploy/helm/**"
+      - "deploy/kind/**"
+      - "apps/gateway/src/kubernetes/**"
+      - "apps/gateway/checks/**"
+      - "apps/engine/src/handover/**"
+      - ".github/workflows/helm.yml"
+  push:
+    branches: [main]
+
+concurrency:
+  group: helm-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.16.4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: helm lint deploy/helm/polen -f deploy/helm/polen/values.example.yaml --strict
+      - run: pnpm --filter @polen/gateway exec vitest run src/kubernetes/chart.test.ts
+        env:
+          POLEN_RENDERED_COMPUTER: ${{ runner.temp }}/computer.json
+      - name: Check the manifests against the Kubernetes schemas
+        run: |
+          curl -sSfL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
+          helm template polen deploy/helm/polen --namespace polen -f deploy/helm/polen/values.example.yaml | ./kubeconform -strict -summary
+          ./kubeconform -strict -summary "$RUNNER_TEMP/computer.json"
+
+  handover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.16.4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --prod --filter "@polen/engine..." --filter "@polen/gateway..."
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: polen
+      - name: Change a computer's engine in a real cluster, under load
+        run: deploy/kind/handover.sh

@@ -1,0 +1,45 @@
+.ph-screen .ph-app-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 4px;
+  padding: 0 calc(var(--ph-gutter) - 8px) 8px;
+}
+
+.ph-app-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  padding: 4px 0;
+  border-radius: 20px;
+  color: var(--ph-ink);
+  font-size: 13px;
+  line-height: 17px;
+  text-align: center;
+}
+
+.ph-app-tile:active,
+li[data-pressed] > .ph-app-tile {
+  background: color-mix(in srgb, var(--ph-ink) 5%, transparent);
+}
+
+.ph-app-tile :is(.ph-file-tile, .ph-file-tile .files-type) {
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+}
+
+.ph-app-name {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 100%;
+  padding: 0 2px;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ph-screen button.ph-app-rest {
+  width: calc(100% - 2 * var(--ph-gutter));
+  margin: 12px var(--ph-gutter) 0;
+}

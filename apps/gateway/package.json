@@ -1,0 +1,25 @@
+{
+  "name": "@polen/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "5.3.0",
+    "@polen/identity": "workspace:*",
+    "@polen/shared": "workspace:*",
+    "jose": "^6.2.17",
+    "web-push": "3.6.7",
+    "ws": "^8.22.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/web-push": "3.6.4",
+    "@types/ws": "^8.18.2"
+  }
+}

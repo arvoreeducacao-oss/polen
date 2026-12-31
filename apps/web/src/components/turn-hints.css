@@ -1,0 +1,72 @@
+.turn-hints {
+  display: grid;
+  margin: 2px 0 6px;
+}
+
+.turn-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 3px 0;
+  padding: 7px 4px 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  animation: turn-hint-in var(--dur-base) var(--ease-out);
+}
+
+.turn-hint-icon {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent-text);
+}
+
+.turn-hint-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+}
+
+.turn-hint-text {
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+
+.turn-hint-body .btn {
+  flex: none;
+  margin-left: -10px;
+  color: var(--accent-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.turn-hint-body .btn:hover {
+  background: var(--hover);
+  color: var(--accent-text);
+}
+
+.turn-hint-dismiss {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@keyframes turn-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

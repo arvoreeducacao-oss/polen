@@ -1,0 +1,42 @@
+.ph-screen .ph-project-list {
+  list-style: none;
+}
+
+.ph-project-form {
+  display: grid;
+  gap: 8px;
+}
+
+.ph-project-form .ph-bt {
+  margin-top: 5px;
+}
+
+.ph-project-parts {
+  --ph-in: 50px;
+
+  margin-bottom: 8px;
+}
+
+.ph-project-where {
+  overflow-wrap: anywhere;
+}
+
+.ph-screen .ph-project-unread {
+  color: var(--ph-warning);
+}
+
+.ph-project-remove {
+  margin-right: -12px;
+  color: var(--ph-ink3);
+}
+
+.ph-project-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+}
+
+.ph-screen .ph-project-row-error {
+  padding: 0 16px 12px;
+}

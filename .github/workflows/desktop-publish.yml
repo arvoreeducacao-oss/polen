@@ -1,0 +1,56 @@
+name: desktop-publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the published release to copy, such as v1.2.3
+        required: true
+
+concurrency:
+  group: desktop-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: vars.DESKTOP_RELEASE_ROLE_ARN != '' && vars.DESKTOP_RELEASE_BUCKET != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
+      BUCKET: ${{ vars.DESKTOP_RELEASE_BUCKET }}
+      PREFIX: ${{ vars.DESKTOP_RELEASE_PREFIX }}
+    steps:
+      - name: Check that the tag is the latest published release
+        run: |
+          latest="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          if [ "$latest" != "$TAG" ]; then
+            echo "The latest release is $latest, not $TAG; the copy stays as it is." >&2
+            exit 1
+          fi
+      - name: Download the installers and the manifest
+        run: |
+          mkdir release
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir release \
+            --pattern 'polen-*' --pattern release.json
+          ls -l release
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.DESKTOP_RELEASE_ROLE_ARN }}
+          aws-region: ${{ vars.DESKTOP_RELEASE_REGION || 'us-east-1' }}
+      - name: Copy them to the company storage, the manifest last
+        run: |
+          target="s3://$BUCKET/${PREFIX}desktop-releases"
+          for file in release/*; do
+            name="$(basename "$file")"
+            [ "$name" = release.json ] && continue
+            aws s3 cp "$file" "$target/$name" --only-show-errors
+          done
+          aws s3 cp release/release.json "$target/release.json" --content-type application/json --only-show-errors

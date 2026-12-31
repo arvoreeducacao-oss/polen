@@ -1,0 +1,139 @@
+.this-mac-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.this-mac-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.this-mac-state-connected .this-mac-dot {
+  background: var(--accent);
+}
+
+.this-mac-folder {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.this-mac-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.this-mac-empty {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.this-mac-add .field {
+  flex: 1 1 240px;
+}
+
+.this-mac-error {
+  flex-basis: 100%;
+}
+
+.this-mac-entry {
+  flex-wrap: nowrap;
+  min-height: 44px;
+  font-size: 12.5px;
+}
+
+.this-mac-what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.this-mac-when,
+.this-mac-outcome {
+  flex: none;
+}
+
+.this-mac-outcome-other {
+  color: var(--warn-ink);
+}
+
+@media (max-width: 760px) {
+  .this-mac-when {
+    display: none;
+  }
+}
+
+.unreachable-more {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.unreachable-form {
+  align-self: stretch;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.center-state .unreachable-form p {
+  text-wrap: pretty;
+}
+
+.unreachable-actions {
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.app.this-computer {
+  padding-left: 10px;
+}
+
+.this-computer .settings-nav {
+  width: 240px;
+}
+
+[data-shell="desktop-mac"] .this-computer .settings-nav {
+  padding-top: 52px;
+  -webkit-app-region: drag;
+}
+
+.this-computer .settings-nav .ni {
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .this-computer .main.settings {
+    flex-direction: column;
+  }
+  .this-computer .settings-nav {
+    width: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    overscroll-behavior-x: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--line2);
+    padding: 8px;
+    gap: 2px;
+  }
+  .this-computer .settings-nav .sh {
+    display: none;
+  }
+  .this-computer .settings-nav .ni {
+    width: auto;
+    height: 44px;
+  }
+  .this-computer .settings-scroll {
+    padding: 0 14px 18px;
+  }
+}

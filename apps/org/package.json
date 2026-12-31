@@ -1,0 +1,24 @@
+{
+  "name": "@polen/org",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.7",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@polen/identity": "workspace:*",
+    "@polen/service": "workspace:*",
+    "@polen/shared": "workspace:*",
+    "hono": "^4.13.18",
+    "undici": "^7.30.2",
+    "zod": "^4.5.0"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.3"
+  }
+}

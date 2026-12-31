@@ -1,0 +1,103 @@
+.ph-screen .ph-task-list {
+  --ph-in: 50px;
+
+  list-style: none;
+}
+
+.ph-task-list:has(> [data-el]) {
+  --ph-in: var(--ph-gutter);
+}
+
+.ph-task-alone {
+  margin-top: 8px !important;
+}
+
+.ph-task-line {
+  position: relative;
+}
+
+.ph-task-line + .ph-task-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--ph-in);
+  height: 1px;
+  background: var(--ph-soft);
+}
+
+.ph-task-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--ph-ink3);
+}
+
+.ph-task-mark[data-mark="done"] {
+  color: var(--ph-ok);
+}
+
+.ph-task-mark[data-mark="failed"] {
+  color: var(--ph-error);
+}
+
+.ph-screen button.ph-task-start {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+  background: var(--ph-tile);
+  font-size: 15px;
+}
+
+.ph-task-dismiss {
+  margin-right: -12px;
+  color: var(--ph-ink3);
+}
+
+.ph-screen .ph-task-need {
+  color: var(--ph-warning);
+}
+
+.ph-screen .ph-task-when {
+  max-width: 64%;
+  text-align: right;
+}
+
+.ph-screen button.ph-task-run {
+  width: calc(100% - 2 * var(--ph-gutter));
+  margin: 12px var(--ph-gutter) 8px;
+  background: var(--ph-tile);
+}
+
+.ph-task-form {
+  padding: 0 var(--ph-gutter);
+}
+
+.ph-task-form .ph-page-group {
+  margin-top: 6px;
+}
+
+.ph-task-form > .ph-group {
+  margin: 14px 0 0;
+}
+
+.ph-task-days {
+  display: grid;
+  grid-template-columns: repeat(7, 44px);
+  justify-content: space-between;
+}
+
+.ph-screen .ph-task-days button.ph-chip {
+  justify-content: center;
+  padding: 0;
+}
+
+@media (max-width: 359px) {
+  .ph-task-days {
+    grid-template-columns: repeat(auto-fill, 44px);
+    gap: 8px;
+    justify-content: start;
+  }
+}

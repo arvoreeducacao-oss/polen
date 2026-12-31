@@ -1,0 +1,17 @@
+node_modules/
+dist/
+out/
+release/
+coverage/
+.turbo/
+.moss-local/
+.moss-local-cloud/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+playwright-report/
+test-results/
+apps/desktop/stage/

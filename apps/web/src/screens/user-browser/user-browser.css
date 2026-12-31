@@ -1,0 +1,76 @@
+.user-browser-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.user-browser-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.user-browser-state-ready .user-browser-dot {
+  background: var(--accent);
+}
+
+.user-browser-state-waiting .user-browser-dot,
+.user-browser-state-failed .user-browser-dot {
+  background: var(--warn-dot);
+}
+
+.user-browser-store {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.user-browser-site .set-label {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.user-browser-sites-note {
+  padding: 10px 16px 12px;
+}
+
+.linked-browser-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.linked-browser-state {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.linked-browser-state-connected {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+.linked-browser-state-connected::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.linked-browser-flow {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

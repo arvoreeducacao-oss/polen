@@ -1,0 +1,134 @@
+.mcp-app {
+  margin: 4px 0 14px;
+  overflow: hidden;
+}
+
+.mcp-app:not([data-border]) {
+  border-color: transparent;
+  background: transparent;
+}
+
+.mcp-app-box {
+  display: flex;
+  flex-direction: column;
+  background: inherit;
+}
+
+.mcp-app-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 6px 4px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.mcp-app:not([data-border]) .mcp-app-head {
+  padding-left: 2px;
+  border-bottom-color: transparent;
+}
+
+.mcp-app-title {
+  font-weight: 500;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcp-app-server {
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.mcp-app-grow {
+  flex: none;
+  margin-left: auto;
+}
+
+.mcp-app-stage {
+  display: flex;
+  min-height: 0;
+}
+
+.mcp-app-frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  transition: height var(--dur-base) var(--ease-out);
+}
+
+.mcp-app-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mcp-app-note.bad {
+  color: var(--text);
+}
+
+.mcp-app-note.bad .btn {
+  margin-left: auto;
+}
+
+.mcp-app-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 12px 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--warn-soft);
+  font-size: 13px;
+}
+
+.mcp-app-ask-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 160px;
+  overflow: auto;
+}
+
+.mcp-app-ask-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.mcp-app-box.full {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--surface);
+}
+
+.mcp-app-box.full .mcp-app-head {
+  padding-left: 16px;
+  border-bottom-color: var(--line);
+}
+
+.mcp-app-box.full .mcp-app-stage {
+  flex: 1;
+}
+
+.mcp-app-box.full .mcp-app-frame {
+  height: 100%;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcp-app-frame {
+    transition: none;
+  }
+}

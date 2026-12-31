@@ -1,0 +1,131 @@
+.lib-move-dialog {
+  max-width: 400px;
+}
+
+.lib-move-subject {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-move-head {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.lib-move-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.lib-move-heading .sub2 {
+  margin-top: 2px;
+  font-size: 12.5px;
+}
+
+.lib-move-search {
+  margin-top: 14px;
+}
+
+.lib-move-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+}
+
+.lib-move-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.lib-move-row:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.lib-move-row.on {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.lib-move-row:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.lib-move-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.lib-move-icon {
+  flex: none;
+  color: var(--muted);
+}
+
+.lib-move-row.on .lib-move-icon {
+  color: var(--accent-text);
+}
+
+.lib-move-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lib-move-count {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+.lib-move-none {
+  padding: 10px;
+}
+
+.lib-move-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.lib-move-drive {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--hover);
+  font-size: 12.5px;
+}
+
+.lib-move-drive svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.lib-move-new {
+  margin: 4px 0 6px;
+}

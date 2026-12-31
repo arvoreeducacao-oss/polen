@@ -1,0 +1,145 @@
+{{- if include "polen.renderEnabled" . }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "polen.renderName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "polen.renderName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "polen.renderSelector" . | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.render.port }}
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "polen.renderName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+    app.kubernetes.io/name: {{ $.Release.Name }}-render
+spec:
+  replicas: {{ .Values.render.replicas }}
+  selector:
+    matchLabels:
+      {{- include "polen.renderSelector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "polen.labels" . | nindent 8 }}
+        app.kubernetes.io/name: {{ $.Release.Name }}-render
+    spec:
+      serviceAccountName: {{ include "polen.renderName" . }}
+      terminationGracePeriodSeconds: {{ .Values.render.terminationGraceSeconds }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        {{- include "polen.podSecurityContext" . | nindent 8 }}
+      {{- with .Values.images.pullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with (.Values.render.nodeSelector | default .Values.drive.nodeSelector) }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with (.Values.render.tolerations | default .Values.drive.tolerations) }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: render
+          image: {{ include "polen.image" (dict "root" . "name" "drive") }}
+          imagePullPolicy: {{ .Values.images.drive.pullPolicy }}
+          command: ["/usr/bin/tini", "--", "node", "apps/drive/src/render-main.ts"]
+          env:
+            - name: POLEN_RENDER_PORT
+              value: {{ .Values.render.port | quote }}
+            - name: POLEN_RENDER_CONCURRENCY
+              value: {{ .Values.render.concurrency | quote }}
+            - name: POLEN_RENDER_CHROMIUM
+              value: /usr/bin/chromium
+            - name: HOME
+              value: /tmp
+          ports:
+            - name: http
+              containerPort: {{ .Values.render.port }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", {{ .Values.render.preStopSeconds | quote }}]
+          resources:
+            {{- toYaml .Values.render.resources | nindent 12 }}
+          securityContext:
+            {{- include "polen.containerSecurityContext" . | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi
+{{- if .Values.networkPolicy.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "polen.renderName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "polen.renderSelector" . | nindent 6 }}
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.driveSelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.render.port }}
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              {{- toYaml .Values.networkPolicy.dnsNamespaceLabels | nindent 14 }}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              {{- range .Values.networkPolicy.blockedEgressCidrs }}
+              {{- if not (contains ":" .) }}
+              - {{ . }}
+              {{- end }}
+              {{- end }}
+      ports:
+        - protocol: TCP
+          port: 443
+{{- end }}
+{{- end }}

@@ -1,0 +1,19 @@
+{
+  "name": "@polen/identity",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./device": "./src/device.ts",
+    "./browser": "./src/browser.ts",
+    "./handover": "./src/handover.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.5.0"
+  }
+}

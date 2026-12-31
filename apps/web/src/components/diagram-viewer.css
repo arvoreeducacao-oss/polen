@@ -1,0 +1,151 @@
+.diagram-viewport {
+  overflow: auto;
+  overscroll-behavior-x: none;
+  max-height: min(70vh, 640px);
+  background: var(--surface);
+  scrollbar-gutter: stable;
+}
+
+.diagram-viewport.zoomable {
+  cursor: grab;
+}
+
+.diagram-viewport[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.diagram-viewport.fill {
+  position: absolute;
+  inset: 0;
+  max-height: none;
+}
+
+.diagram-stage {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: 16px;
+}
+
+.diagram-sized svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram-viewport.zoomable .diagram-sized svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+}
+
+.diagram-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.diagram-zoom {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  margin-right: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.diagram-zoom .ib {
+  width: 24px;
+  height: 24px;
+}
+
+.diagram-percent {
+  min-width: 40px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.diagram-tool.ib {
+  width: 26px;
+  height: 26px;
+}
+
+.diagram-board.btn.sm {
+  height: 26px;
+  gap: 6px;
+}
+
+.diagram-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: var(--line);
+}
+
+.diagram-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.diagram-floating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgb(0 0 0 / 8%));
+}
+
+.diagram-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.diagram-fullscreen-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.diagram-fullscreen-title {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diagram-fullscreen .diagram-viewport {
+  background: var(--bg);
+}
+
+@media (max-width: 640px) {
+  .diagram-board.btn.sm span {
+    display: none;
+  }
+
+  .diagram-board.btn.sm {
+    width: 26px;
+    padding: 0;
+  }
+}

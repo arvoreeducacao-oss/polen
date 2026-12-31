@@ -1,0 +1,143 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "polen.name" . }}-computers
+  namespace: {{ include "polen.computersNamespace" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $.Release.Name }}-computer
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.gatewaySelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.computers.port }}
+        {{- if .Values.computers.handover.enabled }}
+        - protocol: TCP
+          port: {{ .Values.computers.handover.port }}
+        {{- end }}
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              {{- toYaml .Values.networkPolicy.dnsNamespaceLabels | nindent 14 }}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.gatewaySelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: 8080
+    {{- if .Values.drive.enabled }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.driveSelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.drive.port }}
+    {{- end }}
+    {{- if include "polen.roomsEnabled" . }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.roomsSelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.rooms.port }}
+    {{- end }}
+    {{- if .Values.org.enabled }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.orgSelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.org.port }}
+    {{- end }}
+    {{- range .Values.computers.internalHosts }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .namespace }}
+          podSelector:
+            matchLabels:
+              {{- toYaml (required "computers.internalHosts[].podLabels is required" .podLabels) | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .port }}
+    {{- end }}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              {{- range .Values.networkPolicy.blockedEgressCidrs }}
+              {{- if not (contains ":" .) }}
+              - {{ . }}
+              {{- end }}
+              {{- end }}
+        - ipBlock:
+            cidr: ::/0
+            except:
+              {{- range .Values.networkPolicy.blockedEgressCidrs }}
+              {{- if contains ":" . }}
+              - {{ . }}
+              {{- end }}
+              {{- end }}
+{{- end }}
+{{- if .Values.networkPolicy.enabled }}
+{{- range $name, $rules := .Values.computers.networkProfiles }}
+{{- $policyName := printf "%s-computers-%s" (include "polen.name" $) $name }}
+{{- if not $rules }}
+{{- fail (printf "computers.networkProfiles.%s needs at least one egress rule" $name) }}
+{{- end }}
+{{- if gt (len $policyName) 63 }}
+{{- fail (printf "computers.networkProfiles.%s makes the NetworkPolicy name %s longer than 63" $name $policyName) }}
+{{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $policyName }}
+  namespace: {{ include "polen.computersNamespace" $ }}
+  labels:
+    {{- include "polen.labels" $ | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $.Release.Name }}-computer
+      app.kubernetes.io/instance: {{ $.Release.Name }}
+      polen.dev/network-profile: {{ $name }}
+  policyTypes: ["Egress"]
+  egress:
+    {{- toYaml $rules | nindent 4 }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,19 @@
+.analysis-chart {
+  display: block;
+  margin: 10px 0;
+  max-width: 100%;
+}
+
+.analysis-chart img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+.analysis-file {
+  margin: 6px 6px 6px 0;
+}

@@ -1,0 +1,394 @@
+{{- if .Values.org.enabled }}
+{{- if not .Values.org.admins }}
+{{- fail "org.admins needs at least one email" }}
+{{- end }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "polen.orgName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+  {{- with .Values.org.serviceAccount.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "polen.orgName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "polen.orgSelector" . | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.org.port }}
+      targetPort: http
+    - name: keys
+      port: {{ .Values.org.keysPort }}
+      targetPort: keys
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "polen.orgName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+    app.kubernetes.io/name: {{ $.Release.Name }}-org
+spec:
+  replicas: {{ .Values.org.replicas }}
+  selector:
+    matchLabels:
+      {{- include "polen.orgSelector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "polen.labels" . | nindent 8 }}
+        app.kubernetes.io/name: {{ $.Release.Name }}-org
+    spec:
+      serviceAccountName: {{ include "polen.orgName" . }}
+      terminationGracePeriodSeconds: {{ .Values.org.terminationGraceSeconds }}
+      enableServiceLinks: false
+      securityContext:
+        {{- include "polen.podSecurityContext" . | nindent 8 }}
+      {{- with .Values.images.pullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.org.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.org.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: org
+          image: {{ include "polen.image" (dict "root" . "name" "org") }}
+          imagePullPolicy: {{ .Values.images.org.pullPolicy }}
+          env:
+            - name: POLEN_ORG_PORT
+              value: {{ .Values.org.port | quote }}
+            - name: POLEN_ORG_KEYS_PORT
+              value: {{ .Values.org.keysPort | quote }}
+            - name: POLEN_ORG_INTERNAL_URL
+              value: {{ printf "http://%s.%s.svc:%v" (include "polen.orgName" .) .Release.Namespace .Values.org.port | quote }}
+            - name: POLEN_ORG_PUBLIC_URL
+              value: {{ required "publicOrigin is required" .Values.publicOrigin | quote }}
+            {{- if .Values.drive.enabled }}
+            - name: POLEN_ORG_DRIVE_URL
+              value: {{ printf "http://%s.%s.svc:%v" (include "polen.driveName" .) .Release.Namespace .Values.drive.port | quote }}
+            {{- end }}
+            - name: POLEN_ORG_GATEWAY_URL
+              value: {{ printf "http://%s.%s.svc:%v" (include "polen.name" .) .Release.Namespace .Values.service.port | quote }}
+            - name: POLEN_ALLOWED_DOMAINS
+              value: {{ required "allowedDomains is required" .Values.allowedDomains | join "," | quote }}
+            - name: POLEN_ORG_ADMINS
+              value: {{ join "," .Values.org.admins | quote }}
+            {{- with .Values.org.companyName }}
+            - name: POLEN_ORG_COMPANY_NAME
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.org.agentsDomain }}
+            - name: POLEN_ORG_AGENTS_DOMAIN
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.computers.agentImages }}
+            - name: POLEN_ORG_AGENT_IMAGES
+              value: {{ keys . | sortAlpha | join "," | quote }}
+            {{- end }}
+            {{- with .Values.computers.networkProfiles }}
+            - name: POLEN_ORG_NETWORK_PROFILES
+              value: {{ keys . | sortAlpha | join "," | quote }}
+            {{- end }}
+            - name: POLEN_ORG_AGENT_DISK
+              value: {{ .Values.computers.workSize | quote }}
+            - name: POLEN_ORG_AGENT_MAX_DISK_GI
+              value: {{ .Values.computers.agentMaxDiskGi | quote }}
+            - name: POLEN_ORG_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ required "org.existingSecret or gateway.existingSecret is required" (include "polen.orgSecret" .) }}
+                  key: {{ .Values.org.secretKeys.databaseUrl }}
+            {{- if .Values.org.databaseIamAuth }}
+            - name: POLEN_ORG_DATABASE_IAM_AUTH
+              value: "true"
+            {{- end }}
+            - name: POLEN_ORG_MASTER_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "polen.orgSecret" . }}
+                  key: {{ .Values.org.secretKeys.orgMasterKey }}
+            - name: POLEN_ORG_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "polen.orgSecret" . }}
+                  key: {{ .Values.org.secretKeys.secretKey }}
+            - name: COLMEIA_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "polen.orgSecret" . }}
+                  key: {{ .Values.org.secretKeys.colmeiaApiKey }}
+                  optional: true
+            - name: COLMEIA_DIRECTORY_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "polen.orgSecret" . }}
+                  key: {{ .Values.org.secretKeys.colmeiaDirectoryKey }}
+                  optional: true
+            {{- with .Values.org.colmeia.groupPrefix }}
+            - name: POLEN_ORG_COLMEIA_GROUP_PREFIX
+              value: {{ . | quote }}
+            {{- end }}
+            - name: POLEN_ORG_GEMINI_LIVE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "polen.orgSecret" . }}
+                  key: {{ .Values.org.secretKeys.geminiLiveKey }}
+                  optional: true
+            {{- if .Values.org.mail.host }}
+            - name: POLEN_ORG_SMTP_HOST
+              value: {{ .Values.org.mail.host | quote }}
+            - name: POLEN_ORG_SMTP_PORT
+              value: {{ .Values.org.mail.port | quote }}
+            {{- with .Values.org.mail.tls }}
+            - name: POLEN_ORG_SMTP_TLS
+              value: {{ . | quote }}
+            {{- end }}
+            - name: POLEN_ORG_MAIL_FROM
+              value: {{ required "org.mail.from is required with org.mail.host" .Values.org.mail.from | quote }}
+            - name: POLEN_ORG_MAIL_LANGUAGE
+              value: {{ .Values.org.mail.language | default "en" | quote }}
+            {{- with .Values.org.mail.user }}
+            - name: POLEN_ORG_SMTP_USER
+              value: {{ . | quote }}
+            - name: POLEN_ORG_SMTP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "polen.orgSecret" $ }}
+                  key: {{ $.Values.org.secretKeys.smtpPassword }}
+                  optional: true
+            {{- end }}
+            {{- end }}
+            {{- if .Values.org.phoneNotices.url }}
+            - name: POLEN_ORG_PHONE_NOTICES_URL
+              value: {{ .Values.org.phoneNotices.url | quote }}
+            - name: POLEN_ORG_PHONE_NOTICES_TOKEN_FILE
+              value: /var/run/secrets/polen/phone-notices/token
+            {{- with .Values.org.phoneNotices.appName }}
+            - name: POLEN_ORG_PHONE_APP_NAME
+              value: {{ . | quote }}
+            {{- end }}
+            {{- end }}
+            {{- if .Values.org.langfuse.url }}
+            - name: POLEN_ORG_LANGFUSE_URL
+              value: {{ .Values.org.langfuse.url | quote }}
+            - name: POLEN_ORG_LANGFUSE_PUBLIC_KEY
+              value: {{ required "org.langfuse.publicKey is required with org.langfuse.url" .Values.org.langfuse.publicKey | quote }}
+            - name: POLEN_ORG_LANGFUSE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "polen.orgSecret" $ }}
+                  key: {{ .Values.org.secretKeys.langfuseSecretKey }}
+                  optional: true
+            {{- end }}
+            {{- if .Values.org.featureFlags.url }}
+            - name: POLEN_ORG_POSTHOG_URL
+              value: {{ .Values.org.featureFlags.url | quote }}
+            - name: POLEN_ORG_POSTHOG_KEY
+              value: {{ required "org.featureFlags.projectKey is required with org.featureFlags.url" .Values.org.featureFlags.projectKey | quote }}
+            {{- end }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.org.port }}
+            - name: keys
+              containerPort: {{ .Values.org.keysPort }}
+          readinessProbe:
+            httpGet:
+              path: /org/health
+              port: http
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", {{ .Values.org.preStopSeconds | quote }}]
+          resources:
+            {{- toYaml .Values.org.resources | nindent 12 }}
+          securityContext:
+            {{- include "polen.containerSecurityContext" . | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            {{- if .Values.org.phoneNotices.url }}
+            - name: phone-notices-token
+              mountPath: /var/run/secrets/polen/phone-notices
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 256Mi
+        {{- if .Values.org.phoneNotices.url }}
+        - name: phone-notices-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  audience: {{ required "org.phoneNotices.audience is required with org.phoneNotices.url" .Values.org.phoneNotices.audience | quote }}
+                  expirationSeconds: 3600
+        {{- end }}
+{{- if .Values.networkPolicy.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "polen.orgName" . }}
+  labels:
+    {{- include "polen.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "polen.orgSelector" . | nindent 6 }}
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ include "polen.computersNamespace" . }}
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ $.Release.Name }}-computer
+              app.kubernetes.io/instance: {{ .Release.Name }}
+        {{- if .Values.drive.enabled }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.driveSelector" . | nindent 14 }}
+        {{- end }}
+        {{- if include "polen.roomsEnabled" . }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.roomsSelector" . | nindent 14 }}
+        {{- end }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.gatewaySelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.org.port }}
+    {{- with .Values.org.identityKeyReaders }}
+    - from:
+        {{- range . }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ required "org.identityKeyReaders[].namespace is required" .namespace }}
+          podSelector:
+            matchLabels:
+              {{- toYaml (required "org.identityKeyReaders[].podLabels is required" .podLabels) | nindent 14 }}
+        {{- end }}
+      ports:
+        - protocol: TCP
+          port: {{ $.Values.org.keysPort }}
+    {{- end }}
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              {{- toYaml .Values.networkPolicy.dnsNamespaceLabels | nindent 14 }}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.gatewaySelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: 8080
+    {{- if .Values.drive.enabled }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+          podSelector:
+            matchLabels:
+              {{- include "polen.driveSelector" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.drive.port }}
+    {{- end }}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              {{- range .Values.networkPolicy.blockedEgressCidrs }}
+              {{- if not (contains ":" .) }}
+              - {{ . }}
+              {{- end }}
+              {{- end }}
+        - ipBlock:
+            cidr: ::/0
+            except:
+              {{- range .Values.networkPolicy.blockedEgressCidrs }}
+              {{- if contains ":" . }}
+              - {{ . }}
+              {{- end }}
+              {{- end }}
+      ports:
+        - protocol: TCP
+          port: 443
+    - ports:
+        - protocol: TCP
+          port: 5432
+      {{- with .Values.org.databaseCidrs }}
+      to:
+        {{- range . }}
+        - ipBlock:
+            cidr: {{ . | quote }}
+        {{- end }}
+      {{- end }}
+    {{- if .Values.org.mail.host }}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              {{- range .Values.networkPolicy.blockedEgressCidrs }}
+              {{- if not (contains ":" .) }}
+              - {{ . }}
+              {{- end }}
+              {{- end }}
+        - ipBlock:
+            cidr: ::/0
+            except:
+              {{- range .Values.networkPolicy.blockedEgressCidrs }}
+              {{- if contains ":" . }}
+              - {{ . }}
+              {{- end }}
+              {{- end }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.org.mail.port }}
+    {{- end }}
+    {{- with .Values.org.egress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+{{- end }}
+{{- end }}

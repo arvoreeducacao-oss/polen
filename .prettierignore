@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist
+node_modules
+LICENSE
+deploy/helm/*/templates
+apps/web/public/screens-viewer

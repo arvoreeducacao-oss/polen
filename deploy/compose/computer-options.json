@@ -1,0 +1,5 @@
+{
+  "agentImages": {},
+  "networkProfiles": ["internet", "vault"],
+  "maxDiskGi": 500
+}

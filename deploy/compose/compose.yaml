@@ -1,0 +1,169 @@
+name: polen
+
+x-images:
+  computer: &computer-image ${POLEN_COMPUTER_IMAGE:-polen-computer:local}
+  workbench: &workbench-image ${POLEN_WORKBENCH_IMAGE:-polen-workbench:local}
+
+services:
+  gateway:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/gateway.Dockerfile
+    image: ${POLEN_GATEWAY_IMAGE:-polen-gateway:local}
+    restart: unless-stopped
+    depends_on:
+      org:
+        condition: service_healthy
+    group_add:
+      - "${DOCKER_GID:?set DOCKER_GID to the group that owns the Docker socket}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
+    environment:
+      POLEN_PUBLIC_ORIGIN: ${POLEN_PUBLIC_ORIGIN:?}
+      POLEN_ALLOWED_DOMAINS: ${POLEN_ALLOWED_DOMAINS:?}
+      POLEN_OIDC_ISSUER: ${POLEN_OIDC_ISSUER:-https://accounts.google.com}
+      POLEN_OIDC_CLIENT_ID: ${POLEN_OIDC_CLIENT_ID:?}
+      POLEN_OIDC_CLIENT_SECRET: ${POLEN_OIDC_CLIENT_SECRET:?}
+      POLEN_OIDC_REQUIRE_HOSTED_DOMAIN: ${POLEN_OIDC_REQUIRE_HOSTED_DOMAIN:-true}
+      POLEN_GATEWAY_SESSION_KEY: ${POLEN_SESSION_KEY:?}
+      POLEN_IDENTITY_MASTER_KEY: ${POLEN_IDENTITY_MASTER_KEY:?}
+      POLEN_ORG_MASTER_KEY: ${POLEN_ORG_MASTER_KEY:?}
+      POLEN_GATEWAY_ORG_URL: http://org:8091
+      POLEN_COMPUTERS: docker
+      POLEN_IDLE_MINUTES: ${POLEN_IDLE_MINUTES:-30}
+      POLEN_DOCKER_COMPUTER_IMAGE: *computer-image
+      POLEN_DOCKER_WORKBENCH_IMAGE: *workbench-image
+      POLEN_DOCKER_NETWORK: polen-computers
+      POLEN_DOCKER_GATEWAY_URL: http://gateway:8080
+      POLEN_DOCKER_NETWORK_PROFILES: '{"internet":["polen-internet"],"vault":["polen-vault"]}'
+      POLEN_DOCKER_DEFAULT_NETWORK_PROFILE: ${POLEN_DEFAULT_NETWORK_PROFILE:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - gateway-state:/var/lib/polen-gateway
+      - ./computer-options.json:/etc/polen/computer-options.json:ro
+    ports:
+      - "127.0.0.1:${POLEN_PORT:-8080}:8080"
+    networks:
+      - computers
+      - egress
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/gateway/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+  org:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/org.Dockerfile
+    image: ${POLEN_ORG_IMAGE:-polen-org:local}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
+    environment:
+      POLEN_ORG_DATABASE_URL: postgres://polen@postgres:5432/polen
+      PGPASSWORD: ${POLEN_DATABASE_PASSWORD:?}
+      POLEN_ALLOWED_DOMAINS: ${POLEN_ALLOWED_DOMAINS:?}
+      POLEN_ORG_GATEWAY_URL: http://gateway:8080
+      POLEN_ORG_INTERNAL_URL: http://org:8091
+      POLEN_ORG_ADMINS: ${POLEN_ADMINS:?}
+      POLEN_ORG_COMPANY_NAME: ${POLEN_COMPANY_NAME:-}
+      POLEN_ORG_MASTER_KEY: ${POLEN_ORG_MASTER_KEY:?}
+      POLEN_ORG_SECRET_KEY: ${POLEN_ORG_SECRET_KEY:?}
+      POLEN_ORG_AGENT_IMAGES: ${POLEN_AGENT_IMAGES:-}
+      POLEN_ORG_NETWORK_PROFILES: internet,vault
+      POLEN_ORG_AGENT_MAX_DISK_GI: 500
+    networks:
+      - computers
+      - vault
+      - database
+      - egress
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8091/org/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: polen
+      POSTGRES_DB: polen
+      POSTGRES_PASSWORD: ${POLEN_DATABASE_PASSWORD:?}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - database
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "polen", "-d", "polen"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  openbao:
+    image: openbao/openbao:2.7.3
+    restart: unless-stopped
+    command: ["server"]
+    environment:
+      SKIP_SETCAP: "true"
+      BAO_ADDR: http://127.0.0.1:8200
+    volumes:
+      - ./openbao/openbao.hcl:/openbao/config/openbao.hcl:ro
+      - ./openbao/configure.sh:/openbao/configure.sh:ro
+      - openbao-data:/openbao/file
+    networks:
+      - vault
+
+  computer-image:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/computer.Dockerfile
+    image: *computer-image
+    profiles: [images]
+
+  workbench-image:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/workbench.Dockerfile
+    image: *workbench-image
+    profiles: [images]
+
+networks:
+  computers:
+    name: polen-computers
+    internal: true
+  vault:
+    name: polen-vault
+    internal: true
+  database:
+    name: polen-database
+    internal: true
+  egress:
+    name: polen-egress
+
+volumes:
+  gateway-state:
+  postgres-data:
+  openbao-data:

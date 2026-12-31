@@ -1,0 +1,255 @@
+.lv-card {
+  container-type: inline-size;
+  margin: 8px 0 10px;
+  padding: 18px 18px 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(31, 29, 24, 0.04),
+    0 6px 20px rgba(31, 29, 24, 0.04);
+  min-width: 0;
+}
+
+.lv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.lv-title {
+  display: block;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.lv-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: lv-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes lv-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-dot {
+    animation: none;
+  }
+}
+
+.lv-sk-title {
+  width: 200px;
+  height: 16px;
+}
+
+.lv-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lv-sk-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.lv-sk-kpi {
+  display: block;
+  height: 64px;
+  border-radius: 14px;
+}
+
+.lv-sk-bar {
+  height: 14px;
+  border-radius: 7px;
+}
+
+.lv-stage {
+  position: relative;
+  min-height: 220px;
+}
+
+.lv-card[data-phase="ready"] .lv-stage {
+  min-height: 0;
+}
+
+.lv-opening {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface);
+}
+
+.lv-frame {
+  display: block;
+  width: 100%;
+  height: 0;
+  border: 0;
+  background: transparent;
+  color-scheme: normal;
+}
+
+.lv-card[data-phase="opening"] .lv-frame {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lv-failed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.lv-failed-icon {
+  flex: none;
+  color: var(--muted);
+}
+
+.lv-failed-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13.5px;
+}
+
+.lv-failed-text span {
+  color: var(--muted);
+}
+
+.lv-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.lv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lv-table th {
+  padding: 8px 12px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lv-table td {
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.lv-table [data-number] {
+  text-align: right;
+}
+
+.lv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.lv-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--faint);
+  font-size: 12.5px;
+}
+
+.lv-source span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv-source .lv-note {
+  color: var(--muted);
+  white-space: normal;
+}
+
+.lv-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.lv-short {
+  display: none;
+}
+
+@container (max-width: 480px) {
+  .lv-card .lv-long {
+    display: none;
+  }
+  .lv-card .lv-short {
+    display: inline;
+  }
+  .lv-sk-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lv-sk-kpi:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lv-card {
+    padding: 14px 14px 10px;
+    border-radius: 18px;
+  }
+}
+
+.live-view-att {
+  align-self: flex-end;
+}

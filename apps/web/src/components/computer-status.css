@@ -1,0 +1,87 @@
+.computer-status {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 36px;
+  flex: none;
+  padding: 0 var(--item-pad, 10px);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+.computer-status .rastro {
+  flex: none;
+  overflow: visible;
+  margin-inline: calc((var(--rail-slot, 24px) - 18px) / 2);
+}
+
+.computer-status .rastro-trail {
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.computer-status .rastro-grain {
+  fill: var(--accent);
+}
+
+.computer-status-plug,
+.side .computer-status-rail svg {
+  flex: none;
+  color: var(--coral);
+}
+
+.computer-status-floating {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 46;
+  width: min(300px, calc(100vw - 32px));
+  margin: 0;
+  box-shadow: var(--pop-shadow);
+}
+
+.rastro-drawing .rastro-trail {
+  stroke-dasharray: 1;
+  animation: rastro-draw 1.8s ease-in-out infinite;
+}
+
+.rastro-drawing .rastro-grain {
+  animation: rastro-land 1.8s ease-in-out infinite;
+}
+
+@keyframes rastro-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rastro-land {
+  0%,
+  40% {
+    opacity: 0.35;
+  }
+  70%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .rastro-drawing .rastro-trail,
+  :root:not([data-motion="full"]) .rastro-drawing .rastro-grain {
+    animation: none;
+  }
+}
+
+:root[data-motion="reduce"] .rastro-drawing .rastro-trail,
+:root[data-motion="reduce"] .rastro-drawing .rastro-grain {
+  animation: none;
+}

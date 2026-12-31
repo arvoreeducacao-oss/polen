@@ -1,0 +1,54 @@
+.pointer-menu-anchor {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.pointer-menu {
+  min-width: 220px;
+}
+
+.pointer-menu .pointer-menu-label {
+  flex: 1;
+}
+
+.pointer-menu .pointer-menu-hint {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.pointer-menu .divider {
+  margin: 4px 6px;
+}
+
+.pointer-menu .menu-row.danger,
+.pointer-menu .menu-row.danger .menu-icon {
+  color: var(--del-ink);
+}
+
+.pointer-menu-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 250px;
+  padding: 8px;
+  font-size: 13px;
+}
+
+.pointer-menu-confirm p {
+  margin: 0;
+}
+
+.pointer-menu-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.pointer-menu-error {
+  margin: 4px 8px 6px;
+  color: var(--del-ink);
+  font-size: 12.5px;
+}

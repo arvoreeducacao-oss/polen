@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: handover-check
+spec:
+  serviceAccountName: polen-gateway
+  restartPolicy: Never
+  containers:
+    - name: check
+      image: polen-check:v1
+      imagePullPolicy: Never
+      command: ["node", "apps/gateway/checks/handover-in-cluster.ts"]
+      volumeMounts:
+        - name: template
+          mountPath: /config
+  volumes:
+    - name: template
+      configMap:
+        name: polen-gateway-computer

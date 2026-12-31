@@ -1,0 +1,131 @@
+.ph-doc-tools,
+.ph-passage {
+  position: fixed;
+  z-index: 20;
+  color: var(--ph-ink);
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+.ph-doc-tools {
+  top: calc(var(--ph-height, 100dvh) - 52px - max(env(safe-area-inset-bottom), 8px));
+  right: 8px;
+  left: 8px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 26px;
+}
+
+:root[data-keyboard="open"] .ph-doc-tools {
+  top: calc(var(--ph-height, 100dvh) - 60px);
+}
+
+.ph-doc-tools-row {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  padding: 0 6px;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.ph-doc-tools-row::-webkit-scrollbar {
+  display: none;
+}
+
+.ph-doc-tools button.ph-doc-tool {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc((100vw - 28px) / 7);
+  max-width: 60px;
+  min-width: 46px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--ph-ink);
+}
+
+.ph-doc-tools button.ph-doc-tool[aria-pressed="true"] {
+  background: var(--ph-on);
+}
+
+.ph-doc-tools button.ph-doc-tool:disabled {
+  color: var(--ph-ink3);
+  opacity: 0.6;
+}
+
+.ph-doc-tools button.ph-doc-tool:active {
+  filter: brightness(0.92);
+}
+
+.ph-passage {
+  right: 16px;
+  left: 16px;
+  display: flex;
+  justify-content: space-around;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  height: 48px;
+  margin-inline: auto;
+  padding: 0 4px;
+  border-radius: 24px;
+}
+
+.ph-passage button {
+  min-width: 0;
+  height: 48px;
+  overflow: hidden;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--ph-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-writing] .ph-file :is(.ph-file-bar, .ph-file-foot),
+:root[data-writing] .ph-room:has(.ph-file) .ph-room-dock {
+  display: none;
+}
+
+:root[data-writing] .ph-file .editable-editor {
+  padding-bottom: 76px;
+}
+
+.ph-item-room.ph-writing {
+  --ph-item-end: calc(76px + max(env(safe-area-inset-bottom), 8px));
+}
+
+.ph-pill.ph-here {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  font-size: 15px;
+}
+
+.ph-pill.ph-here:has(.room-presence) {
+  padding-left: 10px;
+}
+
+.ph-item-top .ph-here .room-presence {
+  height: auto;
+}
+
+.ph-bt.go.ph-writing-done {
+  flex: none;
+  width: auto;
+  padding: 0 20px;
+}
+
+.ph-layer button.ph-bt.full.ph-unlink {
+  margin-top: 8px;
+}

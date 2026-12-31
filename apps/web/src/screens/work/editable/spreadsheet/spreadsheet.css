@@ -1,0 +1,542 @@
+.sheet-editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  background: var(--surface);
+}
+
+.sheet-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line2);
+  flex-wrap: wrap;
+  flex: none;
+}
+
+.sheet-toolbar .pop-anchor {
+  position: relative;
+}
+
+.sheet-tool {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 7px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.sheet-tool:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.sheet-tool:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.sheet-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  margin: 0 4px;
+  flex: none;
+}
+
+.sheet-ask {
+  margin-left: auto;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sheet-swatches {
+  left: 0;
+  top: 34px;
+  width: 172px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.sheet-swatch {
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.sheet-no-fill {
+  grid-column: 1 / -1;
+}
+
+.sheet-menu {
+  left: 0;
+  top: 34px;
+  min-width: 220px;
+}
+
+.sheet-freeze-menu .menu-row {
+  padding-left: 10px;
+}
+
+.sheet-menu-label {
+  flex: 1;
+}
+
+.sheet-menu-check {
+  color: var(--accent-text);
+}
+
+.sheet-menu-divider {
+  margin: 4px 6px;
+}
+
+.sheet-tool[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.sheet-tool .sheet-caret {
+  margin-left: -2px;
+  opacity: 0.7;
+}
+
+.sheet-decimals {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 12px;
+}
+
+.sheet-notice {
+  padding: 8px 14px;
+  font-size: 12.5px;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--line2);
+  flex: none;
+}
+
+.sheet-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.sheet-host {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.sheet-editor.read-only [data-u-comp="sheet-bar-append-button"],
+.sheet-editor.read-only footer [data-u-command] {
+  display: none;
+}
+
+.sheet-change-overlay {
+  overflow: hidden;
+}
+
+.sheet-change-overlay .change-box {
+  border-radius: 2px;
+}
+
+.sheet-write-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.write-glow {
+  position: absolute;
+  border-radius: 2px;
+  background: var(--changed);
+  box-shadow:
+    0 0 0 1px var(--changed-edge),
+    0 0 12px 2px var(--changed-edge);
+  mix-blend-mode: var(--changed-blend);
+  opacity: 0;
+  animation: sheet-write-glow var(--write-glow, 1000ms) var(--ease-out) both;
+}
+
+@keyframes sheet-write-glow {
+  0% {
+    opacity: 0;
+  }
+
+  22% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    box-shadow:
+      0 0 0 1px var(--changed-edge),
+      0 0 0 0 var(--changed-edge);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .sheet-write-glow {
+    display: none;
+  }
+
+  :root:not([data-motion="full"]) .sheet-change-overlay .change-box {
+    animation: none;
+    transition: none;
+  }
+}
+
+:root[data-motion="reduce"] .sheet-write-glow {
+  display: none;
+}
+
+:root[data-motion="reduce"] .sheet-change-overlay .change-box {
+  animation: none;
+  transition: none;
+}
+
+.sheet-writing-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+  pointer-events: none;
+  transition:
+    transform 140ms var(--ease-out),
+    width 140ms var(--ease-out),
+    height 140ms var(--ease-out);
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+.sheet-writing-cursor .writing-cursor-label {
+  top: auto;
+  bottom: 100%;
+  left: -2px;
+  border-radius: 5px 5px 5px 1px;
+  transform: none;
+}
+
+.sheet-person {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9;
+  box-sizing: border-box;
+  border: 2px solid var(--person);
+  border-radius: 2px;
+  pointer-events: none;
+  transition:
+    transform 140ms var(--ease-out),
+    width 140ms var(--ease-out),
+    height 140ms var(--ease-out);
+}
+
+.sheet-person-names {
+  position: absolute;
+  bottom: 100%;
+  left: -2px;
+  display: flex;
+  gap: 2px;
+}
+
+.sheet-person-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 17px;
+  padding: 0 6px;
+  border-radius: 5px 5px 5px 1px;
+  background: var(--person);
+  color: #fff;
+  font: 700 10.5px/17px var(--font);
+  white-space: nowrap;
+}
+
+.sheet-person-name.model {
+  color: var(--accent-ink);
+}
+
+:root[data-motion="reduce"] .sheet-person {
+  transition: none;
+}
+
+.sheet-host[hidden] {
+  display: none;
+}
+
+.sheet-host [data-u-comp="formula-bar-actions"] {
+  width: auto;
+  padding: 0 6px;
+  border-right: 1px solid var(--line2);
+}
+
+.sheet-host [data-u-comp="formula-bar-actions"] > span:has(.univerjs-icon-close-icon),
+.sheet-host [data-u-comp="formula-bar-actions"] > span:has(.univerjs-icon-check-mark-icon) {
+  display: none;
+}
+
+.sheet-editor {
+  container-type: inline-size;
+}
+
+@container (max-width: 980px) {
+  .sheet-ask .sheet-ask-label {
+    display: none;
+  }
+}
+
+.sheet-ask-range {
+  display: none;
+}
+
+@container (max-width: 980px) {
+  .sheet-ask .sheet-ask-range {
+    display: inline;
+  }
+}
+
+.pointer-menu.sheet-context-menu {
+  min-width: 250px;
+}
+
+.editable-panel .sheet-editor {
+  position: relative;
+}
+
+.editable-panel .sheet-toolbar {
+  gap: 1px;
+  min-height: 42px;
+  padding: 0 8px;
+  background: var(--row-hover);
+}
+
+.editable-panel .sheet-tool {
+  height: 28px;
+  min-width: 26px;
+  padding: 0 4px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.editable-panel .sheet-tool:disabled {
+  opacity: 0.4;
+}
+
+.editable-panel .sheet-divider {
+  margin: 0 2px;
+}
+
+.sheet-changed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  margin-left: auto;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sheet-changed-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.sheet-changed + .sheet-ask {
+  margin-left: 8px;
+}
+
+.editable-panel .sheet-ask {
+  height: 26px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.editable-panel .sheet-host [data-u-comp="formula-bar"] {
+  background: var(--surface) !important;
+  border-color: var(--line2) !important;
+}
+
+.editable-panel .sheet-host [data-u-comp="defined-name"] input {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.editable-panel .sheet-host footer > section {
+  background: var(--row-hover) !important;
+  border-top: 1px solid var(--line2);
+}
+
+.editable-panel .sheet-host [data-u-comp="slide-tab-item"] {
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.editable-panel .sheet-host [data-u-comp="slide-tab-item"][aria-selected="true"] {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1px 2px rgba(31, 29, 24, 0.06);
+}
+
+.sheet-change-overlay .change-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-top: 7px solid var(--accent-line);
+  border-left: 7px solid transparent;
+}
+
+.editable-panel .sheet-writing-cursor {
+  border-color: var(--accent-line);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.editable-panel .sheet-writing-cursor .writing-cursor-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  left: 4px;
+  bottom: calc(100% + 2px);
+  height: 18px;
+  padding: 0 6px 0 3px;
+  border-radius: 6px;
+  background: var(--seal);
+  color: var(--seal-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sheet-writing-cursor .rastro-trail {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet-writing-cursor .rastro-grain {
+  fill: var(--accent);
+}
+
+.sheet-writing-status {
+  position: absolute;
+  right: 14px;
+  bottom: 0;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--text);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.sheet-writing-status .rastro-trail {
+  fill: none;
+  stroke: var(--accent-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet-writing-status .rastro-grain {
+  fill: var(--accent);
+}
+
+.editable-surface:has(.sheet-writing-status) .artifact-progress {
+  display: none;
+}
+
+.editable-panel .sheet-toolbar {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.editable-panel .sheet-toolbar > * {
+  flex-shrink: 0;
+}
+
+.editable-panel .sheet-toolbar > .sheet-changed {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sheet-changed-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sheet-comment-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.sheet-comment-mark::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-top: 8px solid var(--accent);
+  border-left: 8px solid transparent;
+}
+
+.sheet-comment-mark.on {
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}

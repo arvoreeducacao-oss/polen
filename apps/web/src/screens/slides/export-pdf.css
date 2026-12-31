@@ -1,0 +1,35 @@
+.deck-print {
+  position: fixed;
+  left: -20000px;
+  top: 0;
+  width: 1280px;
+}
+
+.deck-print-page {
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  break-after: page;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.deck-print-page.with-notes {
+  height: 980px;
+}
+
+.deck-print-notes {
+  height: 260px;
+  overflow: hidden;
+  padding: 28px 96px;
+  border-top: 1px solid #dfe3df;
+  font-family: var(--font);
+  font-size: 20px;
+  line-height: 1.5;
+  color: #16191a;
+}
+
+.deck-print-notes p {
+  margin: 0 0 8px;
+}

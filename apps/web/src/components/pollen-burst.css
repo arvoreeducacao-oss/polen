@@ -1,0 +1,60 @@
+.pollen-burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.pollen-grain {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.3);
+  animation: pollen-rise 500ms var(--ease-out) var(--delay, 0s) forwards;
+}
+
+.pollen-grain.honey {
+  background: var(--accent);
+}
+
+.pollen-grain.grain {
+  background: var(--grain);
+}
+
+.pollen-grain.edge {
+  background: var(--accent-line);
+}
+
+@keyframes pollen-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) - 8px)) scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .pollen-burst {
+    display: none;
+  }
+}
+
+:root[data-motion="reduce"] .pollen-burst {
+  display: none;
+}

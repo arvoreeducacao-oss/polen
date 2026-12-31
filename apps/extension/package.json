@@ -1,0 +1,12 @@
+{
+  "name": "@polen/extension",
+  "version": "0.7.1",
+  "private": true,
+  "type": "module",
+  "description": "The browser extension, published in the Chrome Web Store",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:unpacked": "node scripts/build.mjs --unpacked",
+    "test": "node --test test/extension-*.mjs"
+  }
+}

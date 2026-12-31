@@ -1,0 +1,22 @@
+export const quickEn = {
+  "quick.placeholder": "Ask {brand} anything",
+  "quick.label": "Quick question",
+  "quick.hint": "Enter to send · Esc to close",
+  "quick.sending": "Opening the chat…",
+  "quick.failed": "Could not send. Try again.",
+  "quick.noAi": "Connect an AI in {brand} first.",
+  "quick.loading": "Loading…",
+  "quick.settings.title": "Quick question shortcut",
+  "quick.settings.help": "Opens a small window to ask {brand} from anywhere. Press the new keys to change it.",
+  "quick.settings.onThisComputer":
+    "Opens a small window to ask {brand} from anywhere. Each computer has its own shortcut.",
+  "quick.settings.record": "Press the keys · Esc cancels",
+  "quick.settings.change": "Change",
+  "quick.settings.turnOff": "Turn off",
+  "quick.settings.off": "Off",
+  "quick.settings.saved": "Shortcut saved",
+  "quick.settings.failed": "Could not save the shortcut.",
+  "quick.settings.taken": "Another app already uses this shortcut. Pick a different one.",
+  "quick.settings.needsModifierMac": "Hold ⌘, ⌃, ⌥ or ⇧ and press a key.",
+  "quick.settings.needsModifierOther": "Hold Ctrl, Alt, Shift or Win and press a key.",
+} as const;

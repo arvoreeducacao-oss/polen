@@ -1,0 +1,198 @@
+.main.ph-screen.ph-room {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.ph-room-top {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(env(safe-area-inset-top) + 8px) 10px 12px;
+  background: linear-gradient(var(--ph-page) 30%, rgb(var(--ph-page-rgb) / 0));
+  pointer-events: none;
+}
+
+.ph-room-top > * {
+  pointer-events: auto;
+}
+
+.ph-room-head {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.ph-room-title {
+  flex: 1;
+  min-width: 0;
+}
+
+:is(.ph-screen, .ph-layer) :is(button, a).ph-round-glass {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--ph-bar);
+  color: var(--ph-on-ink);
+}
+
+.ph-screen button.ph-round-glass[aria-pressed="true"] {
+  background: var(--ph-action-soft);
+  color: var(--ph-action-text);
+}
+
+.ph-round-glass:active {
+  transform: scale(0.96);
+}
+
+.ph-room-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  padding: var(--ph-head, calc(env(safe-area-inset-top) + 68px)) 0 calc(var(--ph-dock, 0px) + 16px);
+  scroll-padding: var(--ph-head, calc(env(safe-area-inset-top) + 68px)) 0 calc(var(--ph-dock, 0px) + 16px);
+}
+
+.ph-room-hello {
+  padding: 4px var(--ph-gutter) 10px !important;
+  font-size: 27px;
+  font-weight: 680;
+  letter-spacing: -0.022em;
+  line-height: 36px;
+  text-wrap: balance;
+}
+
+.ph-room-dock {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 18px 8px max(env(safe-area-inset-bottom), 8px);
+  background: linear-gradient(rgb(var(--ph-page-rgb) / 0), rgb(var(--ph-page-rgb) / 0.92) 60%);
+  pointer-events: none;
+}
+
+.ph-room-dock > * {
+  pointer-events: auto;
+}
+
+:root[data-keyboard="open"] .ph-room-dock {
+  padding-bottom: 8px;
+}
+
+.ph-dock-note {
+  padding: 0 12px 8px !important;
+  color: var(--ph-ink2);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ph-dock-note.wrong {
+  color: var(--ph-error-ink);
+}
+
+.ph-form-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + 8px) 10px 12px;
+  background: linear-gradient(var(--ph-page) 30%, rgb(var(--ph-page-rgb) / 0));
+}
+
+.ph-form-top > * {
+  pointer-events: auto;
+}
+
+.ph-screen .ph-room-name {
+  padding: 4px var(--ph-gutter) 12px;
+  font-size: 32px;
+  font-weight: 680;
+  letter-spacing: -0.022em;
+  line-height: 40px;
+}
+
+.ph-room-duo {
+  display: flex;
+  height: 48px;
+  border-radius: 24px;
+}
+
+.ph-room-duo :is(button, a) {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--ph-on-ink);
+}
+
+.ph-room-duo :is(button, a):active {
+  transform: scale(0.94);
+}
+
+.ph-find-room {
+  pointer-events: auto;
+}
+
+.ph-screen .ph-room-line {
+  margin-top: -8px;
+  padding: 0 var(--ph-gutter) 12px;
+  color: var(--ph-ink2);
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.ph-room-bar .ph-room-scroll {
+  padding-bottom: calc(var(--ph-bar-top) + 40px);
+}
+
+.ph-text-room .ph-room-scroll {
+  display: flex;
+  flex-direction: column;
+}
+
+.ph-text-form {
+  display: flex;
+  flex: 1;
+}
+
+.ph-text {
+  field-sizing: content;
+  flex: 1;
+  min-width: 0;
+  min-height: 240px;
+  padding: 4px var(--ph-gutter) 24px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ph-ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 25px;
+  overflow-wrap: anywhere;
+  resize: none;
+}
+
+.ph-text::placeholder {
+  color: var(--ph-ink3);
+}
+
+.ph-text.mono {
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 24px;
+}

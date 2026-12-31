@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/dist
+**/out
+**/release
+**/coverage
+**/.turbo
+**/*.log
+**/.env
+**/.env.*
+.moss-local

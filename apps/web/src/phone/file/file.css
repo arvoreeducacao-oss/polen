@@ -1,0 +1,220 @@
+.ph-file {
+  --ph-file-foot: max(env(safe-area-inset-bottom), 8px);
+  --ph-file-full: calc(var(--ph-height, 100dvh) - env(safe-area-inset-top) - 8px - var(--ph-file-foot));
+  --ph-card: var(--ph-fill2);
+  --ph-tile: var(--ph-fill);
+  --ph-row: var(--ph-fill);
+  position: absolute;
+  z-index: 7;
+  right: 8px;
+  bottom: var(--ph-file-foot);
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  height: min(var(--ph-file-full), max(calc(var(--ph-height, 100dvh) * 0.56), 430px));
+  overflow: hidden;
+  padding-bottom: calc(var(--ph-dock, 0px) - var(--ph-file-foot));
+  border-radius: 34px;
+  background: var(--ph-sheet-solid);
+  box-shadow:
+    inset 0 0 0 0.5px var(--ph-rim),
+    inset 0 1px 0 var(--ph-hair),
+    0 -10px 44px rgb(0 0 0 / 0.36);
+  animation: ph-rise var(--dur-slow) var(--ease-out);
+  transition:
+    height var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.ph-file[data-stop="full"] {
+  height: var(--ph-file-full);
+}
+
+.ph-file[data-dragging] {
+  transition: none;
+}
+
+.ph-file[data-state="closed"] {
+  transform: translateY(calc(100% + 60px)) !important;
+}
+
+.ph-room:has(.ph-file) .ph-room-dock {
+  z-index: 8;
+  padding: 10px 20px calc(max(env(safe-area-inset-bottom), 8px) + 12px);
+  background: none;
+}
+
+.ph-room:has(.ph-file) .ph-jump {
+  display: none;
+}
+
+.ph-room:has(.ph-file) .ph-room-scroll {
+  padding-bottom: calc(max(calc(var(--ph-height, 100dvh) * 0.56), 430px) + 24px);
+}
+
+.ph-file-head {
+  flex: none;
+  padding: 0 16px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ph-file-head .ph-sheet-title {
+  padding: 2px 0 12px;
+}
+
+.ph-file-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ph-file-sub .made {
+  display: none;
+}
+
+.ph-file-sub > span:not(.made) ~ span::before {
+  content: " · ";
+}
+
+.ph-file .artifact-panel {
+  flex: 1;
+  min-height: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ph-file .artifact-body {
+  background: none;
+}
+
+.ph-file .document-editor .bn-root[data-color-scheme] {
+  --bn-colors-editor-background: transparent;
+}
+
+.ph-file :is(.deck-editor, .html-deck-editor, .editable-surface, .sheet-editor) {
+  background: none;
+}
+
+.ph-file :is(.deck-rail, .html-deck-rail).horizontal {
+  border-top: 0;
+  background: none;
+  scrollbar-width: none;
+}
+
+.ph-file[data-stop="half"]
+  :is(
+    .deck-slidebar,
+    .html-deck-slidebar,
+    .html-deck-notes,
+    .html-deck-ask-slide,
+    .deck-thumb-number,
+    .html-deck-thumb-number,
+    .sheet-toolbar,
+    [data-u-comp="formula-bar"]
+  ) {
+  display: none;
+}
+
+.ph-file[data-stop="half"] :is(.deck-stage, .html-deck-stage) {
+  container-type: size;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 16px;
+}
+
+.ph-file[data-stop="half"] :is(.deck-canvas-wrap, .html-deck-canvas) {
+  max-width: calc(100cqh * 16 / 9);
+  pointer-events: none;
+}
+
+.ph-file[data-stop="half"] :is(.deck-rail, .html-deck-rail).horizontal {
+  padding: 12px 16px 3px;
+}
+
+.ph-file[data-stop="half"] :is(.deck-rail, .html-deck-rail).horizontal :is(.deck-thumb, .html-deck-thumb) {
+  width: 80px;
+}
+
+.ph-file-bar,
+.ph-file-foot {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 12px 16px 0;
+}
+
+.ph-file-bar button.ph-bt.round {
+  padding: 0;
+}
+
+:root[data-keyboard="open"] .ph-file :is(.ph-file-bar, .ph-file-foot),
+:root[data-keyboard="open"] .ph-room:has(.ph-file :focus) .ph-room-dock {
+  display: none;
+}
+
+.ph-file-menu:empty,
+.ph-file-menu .divider {
+  display: none;
+}
+
+.ph-file-menu .menu-row {
+  position: relative;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ph-ink);
+}
+
+.ph-file-menu .menu-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 34px;
+  height: 1px;
+  background: var(--ph-soft);
+}
+
+.ph-file-menu .menu-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: inherit;
+}
+
+.ph-file-menu .menu-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+}
+
+.ph-file-menu .menu-help {
+  display: block;
+  color: var(--ph-ink3);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ph-file-menu .draft-export-failed {
+  padding: 8px 0;
+  color: var(--ph-error-ink);
+}
+
+.ph-file-path {
+  display: block;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--ph-fill);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}

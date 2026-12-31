@@ -1,0 +1,7 @@
+[[IgnoredVulns]]
+id = "GHSA-4r6h-8v6p-xvw6"
+reason = "xlsx comes from vendor/xlsx-0.20.3.tgz, the SheetJS CDN build. The prototype pollution was fixed in 0.19.3, which never reached the npm registry, so OSV lists every version as affected."
+
+[[IgnoredVulns]]
+id = "GHSA-5pgg-2g8v-p4x9"
+reason = "xlsx comes from vendor/xlsx-0.20.3.tgz, the SheetJS CDN build. The ReDoS was fixed in 0.20.2, which never reached the npm registry, so OSV lists every version as affected."
