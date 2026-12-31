@@ -36,4 +36,15 @@ describe("menuPlace", () => {
     expect(low.row).toBe(700);
     expect(low.menu + 2 * 46 + 12).toBeLessThanOrEqual(low.bar);
   });
+
+  it("stays clear of the clock and of the home indicator", () => {
+    const edges = { top: 47, bottom: 34 };
+    const high = menuPlace({ row: { top: 20, height: 62 }, entries: 2, bar: true, height, edges });
+    expect(high.bar).toBe(47);
+    expect(high.row).toBeGreaterThanOrEqual(high.bar + 56);
+    const low = menuPlace({ row: { top: 780, height: 62 }, entries: 4, height, edges });
+    expect(low.row + 62).toBeLessThanOrEqual(height - 34);
+    const tall = menuPlace({ row: { top: 300, height: 300 }, entries: 6, height, edges });
+    expect(tall.menu + 6 * 46 + 12).toBeLessThanOrEqual(height - 34);
+  });
 });

@@ -4,6 +4,14 @@
   color: var(--ph-ink);
 }
 
+:root[data-keyboard="open"] .main.ph-plain {
+  padding-bottom: 0;
+}
+
+:root[data-keyboard="open"] .code-composer-wrap {
+  padding-bottom: 8px;
+}
+
 .ph-plain-head {
   display: flex;
   flex: none;

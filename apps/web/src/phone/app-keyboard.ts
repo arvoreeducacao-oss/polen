@@ -13,9 +13,6 @@ export function usePlainAppKeyboard(): void {
     const ask = () => window.toolsAppKeyboard?.plain(true);
     ask();
     window.addEventListener(appKeyboardReadyEvent, ask);
-    return () => {
-      window.removeEventListener(appKeyboardReadyEvent, ask);
-      window.toolsAppKeyboard?.plain(false);
-    };
+    return () => window.removeEventListener(appKeyboardReadyEvent, ask);
   }, []);
 }
