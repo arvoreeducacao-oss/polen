@@ -1,10 +1,4 @@
-import {
-  CheckCircleIcon,
-  DotsThreeIcon,
-  FolderSimpleIcon,
-  MagnifyingGlassIcon,
-  SortAscendingIcon,
-} from "@phosphor-icons/react";
+import { CheckCircleIcon, DotsThreeIcon, MagnifyingGlassIcon, SortAscendingIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { canDo, type DriveItem } from "@polen/shared";
@@ -16,6 +10,7 @@ import { useDriveGate } from "../../screens/drive/drive-gate.tsx";
 import type { Words } from "../../screens/files/folder-line.ts";
 import { useLibraryItems } from "../../screens/files/library-data.tsx";
 import { folderEntries } from "../../screens/files/my-files.ts";
+import { FolderIcon } from "../icons.tsx";
 import type { ItemMenuEntry } from "../item-menu.tsx";
 import { MenuButton } from "../menu-button.tsx";
 import { useKeptScroll } from "../scroller.ts";
@@ -155,7 +150,7 @@ function FolderItems({
     const writes = canDo(folder.access, "write", folder.kind);
     return (
       <PhoneBlank
-        icon={<FolderSimpleIcon size={30} weight="bold" />}
+        icon={<FolderIcon size={30} weight="bold" />}
         title={t("drive.folderEmpty")}
         text={t(writes ? "phoneScreens.drive.folderEmptyHelp" : "drive.folderEmptyViewer")}
       />
@@ -221,7 +216,7 @@ function Folder({ folderId }: { folderId: string }) {
       ) : gate.state !== "ready" ? (
         <ClosedDrive gate={gate} />
       ) : missing ? (
-        <PhoneBlank icon={<FolderSimpleIcon size={30} weight="bold" />} title={t("drive.folderNotFound")}>
+        <PhoneBlank icon={<FolderIcon size={30} weight="bold" />} title={t("drive.folderNotFound")}>
           <Link className="ph-bt" to={foldersPath} replace onClick={() => feel("tap")}>
             {t("phoneScreens.drive.seeFolders")}
           </Link>

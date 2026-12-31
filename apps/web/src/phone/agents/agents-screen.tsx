@@ -1,4 +1,4 @@
-import { CaretRightIcon, PlusIcon, RobotIcon, UsersThreeIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, PlusIcon, UsersThreeIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -16,6 +16,7 @@ import {
 import { NewAgentDialog } from "../../screens/agents/new-agent-dialog.tsx";
 import { AgentTile } from "../../screens/agents/parts.tsx";
 import { useCompanyMe } from "../../screens/company/queries.ts";
+import { CompanyAgentsIcon } from "../icons.tsx";
 import { PhoneRoom, RoomButton } from "../room.tsx";
 import { Segments } from "../segments.tsx";
 import { PhoneBlank } from "../states.tsx";
@@ -88,7 +89,11 @@ export function PhoneAgentsScreen() {
         />
       ) : null}
       {all.length === 0 && admin ? (
-        <PhoneBlank icon={<RobotIcon size={30} weight="bold" />} title={t("agents.empty")} text={t("agents.emptyHelp")}>
+        <PhoneBlank
+          icon={<CompanyAgentsIcon size={30} weight="bold" />}
+          title={t("agents.empty")}
+          text={t("agents.emptyHelp")}
+        >
           <button type="button" className="ph-bt go" onClick={() => setCreating(true)}>
             {t("agents.new")}
           </button>

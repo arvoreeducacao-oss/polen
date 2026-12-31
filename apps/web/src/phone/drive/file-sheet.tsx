@@ -1,9 +1,7 @@
 import {
   ArrowSquareOutIcon,
-  ChatCircleTextIcon,
   DownloadSimpleIcon,
   FolderSimpleDashedIcon,
-  FolderSimpleIcon,
   HardDrivesIcon,
   LinkIcon,
   PencilSimpleIcon,
@@ -23,6 +21,7 @@ import { entryTypeLabel } from "../../screens/files/entry-view.tsx";
 import { videoDownloads } from "../../screens/work/editable/video/downloads.ts";
 import { GiveRow } from "../file/give-list.tsx";
 import type { Giving } from "../file/use-giving.ts";
+import { ChatIcon, FolderIcon } from "../icons.tsx";
 import { PageFailure } from "../page-parts.tsx";
 import { OpenRow } from "../rows.tsx";
 import { Sheet } from "../sheet.tsx";
@@ -85,7 +84,7 @@ export function FileSheet({
         return (
           <div className="ph-sheet-rows" aria-busy={waiting}>
             {act(ArrowSquareOutIcon, t("files.open"), () => go(file.href))}
-            {local?.chat ? act(ChatCircleTextIcon, t("files.openChat"), () => go(`/c/${local.chat?.id}`)) : null}
+            {local?.chat ? act(ChatIcon, t("files.openChat"), () => go(`/c/${local.chat?.id}`)) : null}
             {item && rights?.share
               ? act(UsersIcon, t("drive.share.button"), () => onStep({ kind: "share", item }))
               : null}
@@ -108,7 +107,7 @@ export function FileSheet({
               : null}
             {item && rights?.move ? (
               <OpenRow
-                icon={FolderSimpleIcon}
+                icon={FolderIcon}
                 label={t("drive.moveTo.menu")}
                 value={parent?.title ?? (item.parentId === null ? t("files.place.mine") : null)}
                 onOpen={() => onStep({ kind: "move", items: [item] })}

@@ -4,7 +4,6 @@ import {
   IdentificationBadgeIcon,
   PackageIcon,
   PlusIcon,
-  RobotIcon,
   ShareNetworkIcon,
   SparkleIcon,
   TerminalWindowIcon,
@@ -19,6 +18,7 @@ import {
 } from "@polen/shared";
 import { SelectMenu } from "../../components/select-menu.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
+import { AgentMark } from "../../phone/agent-mark.tsx";
 import { useCompanyConnections } from "../company/queries.ts";
 import { useAgentComputer, useAgentModels, usePutAgentComputer, useUpdateAgent } from "./api.ts";
 import type { AgentView } from "./model.ts";
@@ -128,7 +128,7 @@ function AiLine({ agent, canEdit }: { agent: AgentView; canEdit: boolean }) {
   }
   return (
     <Line
-      icon={<RobotIcon size={16} />}
+      icon={<AgentMark of="company" size={16} />}
       title={t("agents.ai.title")}
       sub={t("agents.ai.help")}
       failed={update.isError}

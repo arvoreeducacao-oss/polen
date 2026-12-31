@@ -11,8 +11,6 @@ import { useAgentVoice } from "../../screens/agents/voice/api.ts";
 import { useConversationFolders } from "../../screens/code/conversation-folders.ts";
 import { useNoAi } from "../../screens/connect/no-ai.tsx";
 import { useScheduledConversationIds } from "../../screens/tasks/sidebar-parts.tsx";
-import { newChatPath } from "../destinations.ts";
-import { ComposeIcon } from "../icons.tsx";
 import { ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { useNeedsYou } from "../needs-you.ts";
 import { PhoneTop } from "../phone-top.tsx";
@@ -163,11 +161,6 @@ export function ChatsScreen() {
         <Link className="ph-hit" to="/search" aria-label={t("nav.search")} onClick={() => feel("tap")}>
           <span className="ph-round">
             <MagnifyingGlassIcon size={20} weight="bold" aria-hidden="true" />
-          </span>
-        </Link>
-        <Link className="ph-hit" to={newChatPath} aria-label={t("nav.newChat")} onClick={() => feel("tap")}>
-          <span className="ph-round">
-            <ComposeIcon size={20} />
           </span>
         </Link>
       </PhoneTop>

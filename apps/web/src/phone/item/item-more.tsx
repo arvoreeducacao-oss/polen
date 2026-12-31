@@ -5,7 +5,6 @@ import {
   DownloadSimpleIcon,
   EyeIcon,
   FlagIcon,
-  FolderSimpleIcon,
   GifIcon,
   GitDiffIcon,
   InfoIcon,
@@ -34,6 +33,7 @@ import { useAppliedThemeName } from "../../screens/work/shared/hooks.ts";
 import type { DriveActions } from "../drive/drive-actions.tsx";
 import { FileTile } from "../drive/tiles.tsx";
 import { GiveList, GiveRow } from "../file/give-list.tsx";
+import { FolderIcon } from "../icons.tsx";
 import { OpenRow, SwitchRow } from "../rows.tsx";
 import { useSheetPages } from "../sheet-pages.tsx";
 import { Sheet } from "../sheet.tsx";
@@ -186,7 +186,7 @@ export function ItemMore({
           ) : null}
           {rights.move || shell.held ? (
             <OpenRow
-              icon={FolderSimpleIcon}
+              icon={FolderIcon}
               label={t("drive.moveTo.menu")}
               value={parent?.title ?? (shell.parentId === null ? t("files.place.mine") : null)}
               disabled={!rights.move}

@@ -1,10 +1,11 @@
-import { DownloadSimpleIcon, FolderSimpleIcon, TrashIcon, XIcon, type Icon } from "@phosphor-icons/react";
+import { DownloadSimpleIcon, TrashIcon, XIcon, type Icon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { DriveItem } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { giveFile, needsNewTap } from "../../lib/give-file.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { itemRights } from "../../screens/drive/item-rights.ts";
+import { FolderIcon } from "../icons.tsx";
 import { RoomButton } from "../room.tsx";
 import { showToast } from "../toast.tsx";
 import { feel } from "../touch.ts";
@@ -126,7 +127,7 @@ export function PickBar({ picking, actions }: { picking: Picking; actions: Drive
       <div className="ph-cap ph-glass" aria-busy={busy}>
         <PickAction
           {...shared}
-          icon={FolderSimpleIcon}
+          icon={FolderIcon}
           label={t("phoneScreens.drive.pickMove")}
           fits={(item) => itemRights(item).move}
           refused="phoneScreens.drive.cantMove"

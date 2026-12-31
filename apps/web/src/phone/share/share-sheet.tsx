@@ -1,7 +1,6 @@
 import {
   BuildingsIcon,
   CheckIcon,
-  FolderSimpleIcon,
   LinkIcon,
   LockSimpleIcon,
   UserPlusIcon,
@@ -28,6 +27,7 @@ import {
   type Sharing,
 } from "../../screens/drive/sharing.ts";
 import { folderPath } from "../drive/paths.ts";
+import { FolderIcon } from "../icons.tsx";
 import type { ItemMenuEntry } from "../item-menu.tsx";
 import { MenuRow } from "../menu-row.tsx";
 import { PageFailure } from "../page-parts.tsx";
@@ -216,7 +216,7 @@ function useFolderEntry(onLeave: () => void): (folder: { id: string }) => ItemMe
   return ({ id }) => [
     {
       id: "folder",
-      icon: FolderSimpleIcon,
+      icon: FolderIcon,
       label: t("phoneScreens.share.openFolder"),
       onSelect: () => {
         flushSync(onLeave);

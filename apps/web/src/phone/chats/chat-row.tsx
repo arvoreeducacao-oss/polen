@@ -1,15 +1,10 @@
-import {
-  ArchiveIcon,
-  ClockCounterClockwiseIcon,
-  FolderSimpleIcon,
-  PushPinIcon,
-  PushPinSlashIcon,
-} from "@phosphor-icons/react";
+import { ArchiveIcon, ClockCounterClockwiseIcon, PushPinIcon, PushPinSlashIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 import type { ListedConversation } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
 import type { ConversationFolder } from "../../screens/code/conversation-folders.ts";
 import { Highlighted } from "../../screens/search/search-result.tsx";
+import { FolderIcon } from "../icons.tsx";
 import { heldRowOf, type HeldRow } from "../item-menu.tsx";
 import { useRowTouch, type SwipeSide } from "../row-touch.ts";
 import { feel } from "../touch.ts";
@@ -58,7 +53,7 @@ export function ChatRowText({ chat, scheduled = false, folder, words = noWords, 
       <span className="ph-chat-line">
         {folder ? (
           <span className={folder.missing ? "ph-chat-folder missing" : "ph-chat-folder"}>
-            <FolderSimpleIcon size={14} weight="bold" aria-hidden="true" />
+            <FolderIcon size={14} weight="bold" aria-hidden="true" />
             <span className="ph-cut">{folder.name}</span>
           </span>
         ) : null}

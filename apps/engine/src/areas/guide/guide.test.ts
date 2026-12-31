@@ -309,7 +309,7 @@ describe("Pólen guide", () => {
     expect(guideTopic("notifications", "en")).toContain('at the top of "Chats", under "Needs you"');
     expect(guideTopic("phone_screens", "en")).toContain('A bar at the bottom has "Chats", "Agent" and "Drive"');
     expect(guideTopic("phone_screens", "en")).toContain("Pulling a list down from its top reads it again.");
-    expect(guideTopic("phone_screens", "en")).toContain('The round pencil button at the top of "Chats" is "New chat"');
+    expect(guideTopic("phone_screens", "en")).toContain('The round pencil button beside it is "New chat"');
     expect(guideTopic("phone_screens", "pt-BR")).toContain('"Precisa de você"');
     expect(guideTopic("phone_screens", "en")).toContain('"Sign out of this device", at the end');
     expect(guideTopic("agents", "en")).toContain('On a phone, "Company agents" is in the sheet of');

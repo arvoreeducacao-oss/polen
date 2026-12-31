@@ -3,7 +3,6 @@ import {
   CheckIcon,
   LinkIcon,
   LockSimpleIcon,
-  RobotIcon,
   UserPlusIcon,
   UsersThreeIcon,
   WarningCircleIcon,
@@ -37,6 +36,7 @@ import {
   useSharing,
 } from "./sharing.ts";
 import { PersonAvatar } from "../../components/person-avatar.tsx";
+import { AgentMark } from "../../phone/agent-mark.tsx";
 
 const removeAccess = "remove";
 
@@ -44,7 +44,7 @@ export function PrincipalAvatar({ summary }: { summary: DrivePrincipalSummary })
   if (summary.agent) {
     return (
       <span className="av drive-share-group" aria-hidden="true">
-        <RobotIcon size={14} />
+        <AgentMark of="company" size={14} />
       </span>
     );
   }

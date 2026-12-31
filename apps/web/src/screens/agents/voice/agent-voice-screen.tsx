@@ -5,7 +5,6 @@ import {
   MicrophoneSlashIcon,
   PlugsConnectedIcon,
   PowerIcon,
-  RobotIcon,
   WarningCircleIcon,
   WaveformIcon,
   XIcon,
@@ -17,6 +16,7 @@ import { AgentVoiceNews } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { EmptyState, ErrorState, Loading } from "../../../components/states.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";
+import { AgentMark } from "../../../phone/agent-mark.tsx";
 import { HeadedOnPhone, PlainScreen } from "../../../phone/plain-screen.tsx";
 import { openMicrophone } from "../../../lib/microphone.ts";
 import { useScreenAwake } from "../../../lib/screen-awake.ts";
@@ -179,7 +179,7 @@ export function AgentVoiceScreen() {
   if (!voice.agentOn) {
     return (
       <PlainScreen title={t("personalAgent.voice.title")}>
-        <EmptyState icon={<RobotIcon size={26} />} title={t("personalAgent.voice.agentOff")}>
+        <EmptyState icon={<AgentMark of="person" size={26} />} title={t("personalAgent.voice.agentOff")}>
           <p className="sub2">{t("personalAgent.voice.agentOffHelp")}</p>
           <Link className="btn p" to="/agents">
             {t("personalAgent.voice.openAgent")}

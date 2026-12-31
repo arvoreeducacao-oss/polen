@@ -1,4 +1,4 @@
-import { FileCodeIcon, FolderSimpleIcon, PencilSimpleIcon, TerminalIcon, TrashIcon } from "@phosphor-icons/react";
+import { FileCodeIcon, PencilSimpleIcon, TerminalIcon, TrashIcon } from "@phosphor-icons/react";
 import { useCallback, useState } from "react";
 import type { SkillDetail } from "@polen/shared";
 import { Markdown } from "../../components/markdown.tsx";
@@ -6,6 +6,7 @@ import { useI18n } from "../../lib/i18n.tsx";
 import { personalizeApi, useSkill, useSkillChange } from "../../screens/personalize/api.ts";
 import { saveProblem, skillBody, sourceLabels } from "../../screens/personalize/skills/skill-words.ts";
 import { DeleteChoice } from "../chats/chat-actions.tsx";
+import { FolderIcon } from "../icons.tsx";
 import { useLeave } from "../leave.ts";
 import { PhoneRoom } from "../room.tsx";
 import { GoRow, OpenRow, SwitchRow } from "../rows.tsx";
@@ -48,7 +49,7 @@ function Files({ files }: { files: string[] }) {
   return (
     <ul className="ph-skill-files">
       {files.slice(0, shownFiles).map((file) => {
-        const FileIcon = file.includes("/") ? FolderSimpleIcon : FileCodeIcon;
+        const FileIcon = file.includes("/") ? FolderIcon : FileCodeIcon;
         return (
           <li key={file}>
             <FileIcon size={16} weight="bold" aria-hidden="true" />

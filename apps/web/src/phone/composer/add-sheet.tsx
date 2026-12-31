@@ -6,7 +6,6 @@ import {
   ColumnsIcon,
   CubeIcon,
   FileTextIcon,
-  FolderSimpleIcon,
   GlobeSimpleIcon,
   ImagesIcon,
   LightningIcon,
@@ -23,6 +22,7 @@ import { useI18n } from "../../lib/i18n.tsx";
 import { useModels } from "../../lib/queries.ts";
 import { useMicrophones } from "../../lib/use-microphones.ts";
 import { useFolderAvailability, type FolderChoice } from "../../screens/code/folder-attach.tsx";
+import { FolderIcon } from "../icons.tsx";
 import { OpenRow, SwitchRow } from "../rows.tsx";
 import { useSheetPages } from "../sheet-pages.tsx";
 import { Sheet } from "../sheet.tsx";
@@ -75,13 +75,7 @@ function FolderRow({ disabled, onOpen }: { disabled?: boolean; onOpen: () => voi
   const { t } = useI18n();
   const { available, why } = useFolderAvailability(disabled);
   return (
-    <OpenRow
-      icon={FolderSimpleIcon}
-      label={t("code.attach.workInFolder")}
-      line={why}
-      disabled={!available}
-      onOpen={onOpen}
-    />
+    <OpenRow icon={FolderIcon} label={t("code.attach.workInFolder")} line={why} disabled={!available} onOpen={onOpen} />
   );
 }
 
