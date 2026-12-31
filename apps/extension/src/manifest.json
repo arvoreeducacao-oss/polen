@@ -4,7 +4,7 @@
   "version": "0.7.1",
   "default_locale": "en",
   "description": "__MSG_description__",
-  "homepage_url": "https://github.com/arvoreeducacao/canopy",
+  "homepage_url": "https://github.com/arvoreeducacao-oss/polen",
   "minimum_chrome_version": "116",
   "background": {
     "service_worker": "background.js"

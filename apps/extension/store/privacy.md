@@ -109,5 +109,5 @@ See [the permission justifications](docs/chrome-web-store.md#permission-justific
 ## Contact
 
 Questions or concerns: open an issue at
-<https://github.com/arvoreeducacao/canopy/issues>, or report a security problem privately via
-[GitHub Security Advisories](https://github.com/arvoreeducacao/canopy/security/advisories/new).
+<https://github.com/arvoreeducacao-oss/polen/issues>, or report a security problem privately via
+[GitHub Security Advisories](https://github.com/arvoreeducacao-oss/polen/security/advisories/new).
