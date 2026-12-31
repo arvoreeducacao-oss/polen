@@ -32,17 +32,33 @@ export type AppCall = {
   openSettings: () => void;
 };
 
+type AppCallBridge = Omit<AppCall, "send"> & Partial<Pick<AppCall, "send">>;
+
 declare global {
   interface Window {
-    toolsAppCall?: AppCall;
+    toolsAppCall?: AppCallBridge;
   }
 }
 
 export const appCallReadyEvent = "toolsappcallready";
 export const appCallEvent = "toolsappcall";
 
-export function appCall(): AppCall | null {
+function reachesAgent(bridge: AppCallBridge): bridge is AppCall {
+  return typeof bridge.send === "function";
+}
+
+function appBridge(): AppCallBridge | null {
   return typeof window === "undefined" ? null : (window.toolsAppCall ?? null);
+}
+
+export function appCall(): AppCall | null {
+  const bridge = appBridge();
+  return bridge && reachesAgent(bridge) ? bridge : null;
+}
+
+export function appLacksAgentCall(): boolean {
+  const bridge = appBridge();
+  return bridge !== null && !reachesAgent(bridge);
 }
 
 export function insideApp(): boolean {

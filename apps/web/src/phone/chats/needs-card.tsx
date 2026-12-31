@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { agentVoicePath } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
 import { CallButton } from "../call/call-button.tsx";
-import { useAppCalls } from "../call/use-call.ts";
+import { useCanCall } from "../call/use-call.ts";
 import { AgentIcon } from "../icons.tsx";
 import type { NeedsYouItem } from "../needs-you.ts";
 import { feel } from "../touch.ts";
@@ -56,7 +56,7 @@ function ConnectRow({ connect }: { connect: ConnectNeed }) {
 
 function TalkButton() {
   const { t } = useI18n();
-  if (useAppCalls()) return <CallButton hero />;
+  if (useCanCall()) return <CallButton hero />;
   return (
     <Link
       className="ph-bt round"

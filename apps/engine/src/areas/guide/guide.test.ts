@@ -453,6 +453,13 @@ describe("Pólen guide", () => {
     expect(portuguese).toContain('"Sai em instantes"');
   });
 
+  it("tells what the call buttons open in an app that cannot call the agent yet", () => {
+    expect(guideTopic("your_agent", "en")).toContain(
+      'In an older version of the app, those buttons open "Talk with your agent"',
+    );
+    expect(guideTopic("your_agent", "pt-BR")).toContain('"Falar com seu agente" instead, where "Falar agora" starts');
+  });
+
   it("has a summary and a body for every topic in every language", () => {
     for (const id of guideTopicIds) {
       expect(guideIndex()).toContain(`- ${id}: `);

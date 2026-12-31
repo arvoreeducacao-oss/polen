@@ -6,7 +6,7 @@ import { useAgentVoice } from "../../screens/agents/voice/api.ts";
 import { agentDestination, barAt } from "../destinations.ts";
 import { feel } from "../touch.ts";
 import { callNow, noCallNow, onCall, placeCall, type CallNow } from "./agent-call.ts";
-import { appCall, insideApp, onAppCall } from "./app-call.ts";
+import { appCall, appLacksAgentCall, insideApp, onAppCall } from "./app-call.ts";
 
 const appArrivesMs = 2_500;
 
@@ -14,28 +14,32 @@ export function useCallNow(): CallNow {
   return useSyncExternalStore(onCall, callNow, noCallNow);
 }
 
+const appReachesAgent = () => appCall() !== null;
+
 export function useAppCalls(): boolean {
-  return useSyncExternalStore(
-    onAppCall,
-    () => appCall() !== null,
-    () => false,
-  );
+  return useSyncExternalStore(onAppCall, appReachesAgent, appReachesAgent);
+}
+
+function useAppLacksAgentCall(): boolean {
+  return useSyncExternalStore(onAppCall, appLacksAgentCall, appLacksAgentCall);
 }
 
 export function useAppMayCall(): boolean {
+  const lacks = useAppLacksAgentCall();
   const [waits, setWaits] = useState(insideApp);
   useEffect(() => {
     if (!waits) return;
     const timer = window.setTimeout(() => setWaits(false), appArrivesMs);
     return () => window.clearTimeout(timer);
   }, [waits]);
-  return waits;
+  return waits && !lacks;
 }
 
 export function useCanCall(): boolean {
   const calls = useAppCalls();
+  const talksOnPage = useAppLacksAgentCall();
   const voice = useAgentVoice().data?.voice;
-  return calls && voice?.available === true && voice.agentOn;
+  return (calls || talksOnPage) && voice?.available === true && voice.agentOn;
 }
 
 export function usePlaceCall(): (messageId?: string) => void {
@@ -48,12 +52,17 @@ export function usePlaceCall(): (messageId?: string) => void {
 
 export type CallCameFrom = { cameFrom: string };
 
+export function useCameToCall(): boolean {
+  const { state } = useLocation();
+  return typeof state === "object" && state !== null && "cameFrom" in state;
+}
+
 export function useOpenCall(): () => void {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const place = usePlaceCall();
   return useCallback(() => {
-    if (callNow().kind === "live") feel("tap");
+    if (!appCall() || callNow().kind === "live") feel("tap");
     else {
       feel("hold");
       place();

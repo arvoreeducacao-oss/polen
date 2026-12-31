@@ -17,6 +17,7 @@ import type { MessageKey } from "@polen/shared/i18n";
 import { EmptyState, ErrorState, Loading } from "../../../components/states.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";
 import { AgentMark } from "../../../phone/agent-mark.tsx";
+import { useCameToCall } from "../../../phone/call/use-call.ts";
 import { HeadedOnPhone, PlainScreen } from "../../../phone/plain-screen.tsx";
 import { openMicrophone } from "../../../lib/microphone.ts";
 import { useScreenAwake } from "../../../lib/screen-awake.ts";
@@ -50,6 +51,7 @@ export function AgentVoiceScreen() {
   const status = useAgentVoice();
   const [params, setParams] = useSearchParams();
   const say = params.get("say");
+  const talksFirst = useCameToCall() && !say;
   const [armed, setArmed] = useState(false);
   const [arming, setArming] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -131,7 +133,7 @@ export function AgentVoiceScreen() {
     if (say) {
       setParams({}, { replace: true });
       void talk(say);
-    }
+    } else if (talksFirst) void talk();
   };
 
   const disarm = async () => {
@@ -206,7 +208,7 @@ export function AgentVoiceScreen() {
           <span className="voice-orb-core" />
         </div>
         <div className="voice-captions" aria-live="polite">
-          {!armed && !error ? (
+          {!armed && !error && !talksFirst ? (
             <p className="sub2 voice-hint">{t(say ? "personalAgent.voice.waiting" : "personalAgent.voice.armHint")}</p>
           ) : null}
           {armed && phase === "idle" && !error ? (
@@ -245,8 +247,14 @@ export function AgentVoiceScreen() {
       <div className="voice-controls">
         {!armed ? (
           <button className="btn p voice-start" onClick={() => void arm()} disabled={arming}>
-            {arming ? <CircleNotchIcon size={16} className="spin" /> : <EarIcon size={16} />}
-            {t(say ? "personalAgent.voice.hear" : "personalAgent.voice.arm")}
+            {arming ? (
+              <CircleNotchIcon size={16} className="spin" />
+            ) : talksFirst ? (
+              <WaveformIcon size={16} />
+            ) : (
+              <EarIcon size={16} />
+            )}
+            {t(say ? "personalAgent.voice.hear" : talksFirst ? "personalAgent.voice.talk" : "personalAgent.voice.arm")}
           </button>
         ) : live || phase === "connecting" ? (
           <>
