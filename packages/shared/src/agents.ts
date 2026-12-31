@@ -14,7 +14,7 @@ import {
 export const gatewayAgentTurnsPath = "/gateway/internal/agent/turns";
 export const agentSubjectPrefix = "agent:";
 
-export const maxAgentInstructionsChars = 32_000;
+export const maxAgentInstructionsChars = 48_000;
 export const maxAgentDescriptionChars = 500;
 export const maxAgentMembers = 100;
 export const maxAgentSkills = 50;
