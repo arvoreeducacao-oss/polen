@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   package:
+    if: github.ref_type != 'tag' || vars.DESKTOP_RELEASE_ON_TAG != 'false'
     strategy:
       fail-fast: false
       matrix:
