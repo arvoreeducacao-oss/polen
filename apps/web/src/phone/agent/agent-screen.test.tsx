@@ -167,6 +167,10 @@ describe("the agent on the phone", () => {
     expect(html).toContain('data-el="undo"');
   });
 
+  it("has the place that opens when a finger pulls the talk down", () => {
+    expect(count(render({}), 'class="ph-pull"')).toBe(1);
+  });
+
   it("asks for the ok inside the talk, with one main button", () => {
     const html = render({ waiting: [mail] });
     expect(html).toContain("Send an email to Dana Reyes?");
