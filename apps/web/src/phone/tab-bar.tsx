@@ -21,6 +21,8 @@ function toTheTop(): void {
   phoneScroller()?.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+const search = { id: "search", path: "/search" };
+
 type TabBar = { here: PhoneDestination; onHere: () => void };
 
 export function barForApp({ here, name }: { here: PhoneDestination; name: (key: MessageKey) => string }): AppBar {
@@ -32,6 +34,7 @@ export function barForApp({ here, name }: { here: PhoneDestination; name: (key: 
       iconOn: appIcon(`${icon}On`),
     })),
     active: here.id,
+    action: { id: search.id, label: name("nav.search"), icon: appIcon("search") },
   };
 }
 
@@ -39,7 +42,7 @@ function useChoose({ here, onHere }: TabBar): (id: string) => void {
   const navigate = useNavigate();
   return (id) => {
     if (id === here.id) return onHere();
-    const path = phoneDestinations.find((destination) => destination.id === id)?.path;
+    const path = [...phoneDestinations, search].find((place) => place.id === id)?.path;
     if (path) void navigate(path);
   };
 }

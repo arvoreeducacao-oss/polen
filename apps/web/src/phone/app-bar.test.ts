@@ -3,7 +3,11 @@ import { appBarEvent, coverAppBar, raiseAppBar, type AppBar } from "./app-bar.ts
 import { holdLayer } from "./back-guard.tsx";
 
 const item = (id: string) => ({ id, label: id, icon: "<svg></svg>" });
-const barOn = (active: string): AppBar => ({ items: [item("chats"), item("drive")], active });
+const barOn = (active: string): AppBar => ({
+  items: [item("chats"), item("drive")],
+  active,
+  action: item("search"),
+});
 
 const calls: string[] = [];
 const releases: (() => void)[] = [];
@@ -26,7 +30,7 @@ beforeEach(() => {
     Object.assign(new EventTarget(), {
       toolsAppBar: {
         version: 2,
-        show: (bar: AppBar) => calls.push(bar.active ?? "nowhere"),
+        show: (bar: AppBar) => calls.push(bar.active),
         hide: () => calls.push("hidden"),
       },
     }),
@@ -102,6 +106,19 @@ describe("the bar the app draws", () => {
     touch("drive");
     expect(chosen).toEqual(["drive", "drive"]);
     expect(calls).toEqual(["chats"]);
+  });
+
+  it("tells the screen about the round button, and asks for the bar again once the person is back", async () => {
+    const chosen: string[] = [];
+    const leave = raise(barOn("chats"), (id) => chosen.push(id));
+    await settled();
+    touch("search");
+    leave();
+    await settled();
+    raise(barOn("chats"));
+    await settled();
+    expect(chosen).toEqual(["search"]);
+    expect(calls).toEqual(["chats", "hidden", "chats"]);
   });
 
   it("does not answer a touch that arrives after a sheet covered it", async () => {
