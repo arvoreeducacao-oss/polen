@@ -3,6 +3,7 @@ import { useCallback, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useBackCloses } from "./back-guard.tsx";
 import { useFocusInside } from "./focus-inside.ts";
+import { safeEdges, type SafeEdges } from "./safe-edges.ts";
 
 export type ItemMenuEntry = {
   id: string;
@@ -29,22 +30,31 @@ export function heldRowOf(row: Element): HeldRow {
   return { top: rect.top, height: rect.height };
 }
 
-export function menuPlace(input: { row: HeldRow; entries: number; note?: boolean; bar?: boolean; height: number }): {
+export function menuPlace(input: {
+  row: HeldRow;
+  entries: number;
+  note?: boolean;
+  bar?: boolean;
+  height: number;
+  edges?: SafeEdges;
+}): {
   bar: number;
   row: number;
   menu: number;
 } {
   const menuHeight = input.entries * entryHeight + (input.note ? noteHeight : 0) + menuPadding;
   const barRoom = input.bar ? barHeight + gap : 0;
-  const highest = margin + barRoom;
+  const ceiling = Math.max(margin, input.edges?.top ?? 0);
+  const floor = input.height - Math.max(margin, input.edges?.bottom ?? 0);
+  const highest = ceiling + barRoom;
   const at = (row: number, menu: number) => ({ bar: row - barRoom, row, menu });
-  const lowest = Math.max(highest, input.height - margin - input.row.height);
+  const lowest = Math.max(highest, floor - input.row.height);
   const row = Math.min(Math.max(input.row.top, highest), lowest);
   const below = row + input.row.height + gap;
-  if (below + menuHeight <= input.height - margin) return at(row, below);
+  if (below + menuHeight <= floor) return at(row, below);
   const above = row - barRoom - gap - menuHeight;
-  if (above >= margin) return at(row, above);
-  const menu = Math.max(margin, input.height - margin - menuHeight);
+  if (above >= ceiling) return at(row, above);
+  const menu = Math.max(ceiling, floor - menuHeight);
   return at(Math.max(highest, menu - gap - input.row.height), menu);
 }
 
@@ -81,6 +91,7 @@ export function ItemMenu({
     note: Boolean(note),
     bar: Boolean(bar),
     height: window.visualViewport?.height ?? window.innerHeight,
+    edges: safeEdges(),
   });
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

@@ -75,7 +75,7 @@
   }
 
   .connect-intro {
-    padding: 24px 16px 20px;
+    padding: calc(24px + env(safe-area-inset-top)) 16px 20px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
@@ -93,7 +93,7 @@
   }
 
   .connect-body {
-    padding: 20px 16px 32px;
+    padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
     overflow-y: visible;
   }
 }

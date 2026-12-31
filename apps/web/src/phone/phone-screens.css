@@ -43,6 +43,8 @@
   --ph-bar-top: max(calc(var(--ph-foot) + var(--glass-bar-height, 68px)), var(--tools-app-foot, 0px));
   --ph-top-height: calc(60px + env(safe-area-inset-top));
   --ph-gutter: 16px;
+  --ph-safe-top: env(safe-area-inset-top);
+  --ph-safe-bottom: env(safe-area-inset-bottom);
   --ph-under: #e9e7e1;
   --ph-under-tile: #fefefc;
   --ph-page-veil: rgb(31 29 24 / 0.16);
@@ -102,6 +104,10 @@
 
 :root[data-phone-screens] .app > .main {
   height: 100%;
+}
+
+:root[data-phone-screens] .app > .main:not(.ph-screen, .ph-plain, :has(.ph-screen)) {
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
 }
 
 .main.ph-screen {

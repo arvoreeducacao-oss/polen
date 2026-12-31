@@ -1053,7 +1053,7 @@ a.pa-read:hover {
   z-index: 60;
   display: grid;
   place-items: center;
-  padding: 32px;
+  padding: max(32px, env(safe-area-inset-top)) 32px max(32px, env(safe-area-inset-bottom));
   background: color-mix(in srgb, var(--ink) 40%, transparent);
 }
 

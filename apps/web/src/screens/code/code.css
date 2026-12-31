@@ -51,7 +51,7 @@
   display: grid;
   place-items: center;
   z-index: 60;
-  padding: 16px;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
   animation: fade-in var(--dur-base) var(--ease-out);
 }
 
@@ -245,7 +245,7 @@
 
 .code-composer-wrap {
   position: relative;
-  padding-bottom: 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
 }
 
 .code-company-note {
@@ -1309,6 +1309,7 @@
     z-index: 45;
     display: flex;
     height: min(88dvh, 760px);
+    padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--line);
     border-radius: 20px 20px 0 0;
     box-shadow: var(--pop-shadow);
@@ -1418,7 +1419,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    padding: 12px 14px;
     border-top: 1px solid var(--line2);
   }
 

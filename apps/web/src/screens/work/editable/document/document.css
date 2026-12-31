@@ -1128,6 +1128,7 @@ tr:has(.document-check.on) .document-date.late svg {
   z-index: 80;
   display: flex;
   flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
   background: rgba(31, 29, 24, 0.86);
   color: #fefefc;
 }

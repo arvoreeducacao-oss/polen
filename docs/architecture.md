@@ -317,6 +317,8 @@ The interface installs as a web app, with a manifest, a service worker and icons
 
 A company's own phone app can hold the page. An app that draws its own bar at the foot of the screen puts `window.toolsAppBar` in the page before it starts. The page then draws no bar of its own: it hands the app the places and the open one (`apps/web/src/phone/app-bar.ts`), takes the bar down under a sheet or while the menu shows, and hears a touch as the `toolsappbar` event. `--tools-app-foot` tells the page how much of its foot the app covers.
 
+The page asks such an app for the whole screen with `<meta name="tools-app" content="edge-to-edge">` in `apps/web/index.html`, so nothing is drawn behind the clock or the home indicator but the page itself. Every header, sheet, dialog and full-screen layer keeps clear of both with `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)`. Code that places something by hand reads the same sizes from `apps/web/src/phone/safe-edges.ts`, and the space at the foot goes away while the keyboard is open.
+
 ### Push notifications
 
 - The gateway holds the push key pair and is the only sender. People turn notifications on per device from the Approvals screen.

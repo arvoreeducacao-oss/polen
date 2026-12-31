@@ -2566,7 +2566,7 @@ button.drive-att:focus-visible {
 
 .drive-present-exit {
   position: absolute;
-  top: 0;
+  top: env(safe-area-inset-top);
   left: 50%;
   display: inline-flex;
   align-items: center;

@@ -1,3 +1,5 @@
+import { safeEdges } from "../safe-edges.ts";
+
 const gap = 14;
 export const passageBarHeight = 48;
 
@@ -40,10 +42,11 @@ export function passagePlace(range: Range): number | null {
   const last = lines.at(-1);
   if (!first || !last) return null;
   const height = window.visualViewport?.height ?? window.innerHeight;
+  const edges = safeEdges();
   return passageBarTop({
     first: first.top,
     last: last.bottom,
-    head: Math.max(0, ...shownEdges(upperEdges, "bottom")) + 4,
-    floor: Math.min(height, ...shownEdges(lowerEdges, "top")) - 8,
+    head: Math.max(edges.top, ...shownEdges(upperEdges, "bottom")) + 4,
+    floor: Math.min(height - edges.bottom, ...shownEdges(lowerEdges, "top")) - 8,
   });
 }
