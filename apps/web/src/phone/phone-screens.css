@@ -98,6 +98,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+:root[data-phone-screens] :is(a, button, .person-avatar, [data-holds]) {
+  -webkit-touch-callout: none;
+}
+
+[data-holds],
+[data-holds] :is(.prose, .bubble, .file-preview, .drive-cm-quote, pre) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 :root[data-phone-screens] .app:not(.files-type) {
   height: var(--ph-height, 100dvh);
 }
@@ -166,7 +176,6 @@
 .ph-screen a,
 .ph-layer a {
   text-decoration: none;
-  -webkit-touch-callout: none;
 }
 
 .ph-screen .prose a:not([class]),
@@ -1123,8 +1132,6 @@ button.ph-item {
   justify-content: center;
   gap: 10px;
   pointer-events: none;
-  -webkit-user-select: none;
-  user-select: none;
 }
 
 .ph-cap {

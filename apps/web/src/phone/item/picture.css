@@ -3,8 +3,6 @@
   flex: 1;
   min-height: 0;
   touch-action: none;
-  -webkit-user-select: none;
-  user-select: none;
 }
 
 .ph-picture-strip {

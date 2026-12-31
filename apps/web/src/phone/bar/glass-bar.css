@@ -43,9 +43,6 @@
   max-width: 520px;
   height: var(--glass-bar-height);
   margin: 0 auto;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
 }
 
 .glass-bar {

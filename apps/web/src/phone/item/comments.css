@@ -228,12 +228,6 @@
   font-size: 12px;
 }
 
-.ph-cm-hold {
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
 :is(.ph-cm, .ph-cm-lifted) .ph-cm-who {
   display: flex;
   align-items: baseline;

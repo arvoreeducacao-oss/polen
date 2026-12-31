@@ -1,5 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { armedSide, touchPath } from "./row-touch.ts";
+import { armedSide, touchPath, useRowTouch } from "./row-touch.ts";
 
 describe("touchPath", () => {
   it("tells a still finger, a scroll and a swipe apart", () => {
@@ -29,5 +31,14 @@ describe("armedSide", () => {
     expect(armedSide(-60)).toBeNull();
     expect(armedSide(-120)).toBe("left");
     expect(armedSide(120)).toBe("right");
+  });
+});
+
+describe("useRowTouch", () => {
+  const Row = ({ onHold }: { onHold?: () => void }) => createElement("li", useRowTouch({ onHold }));
+
+  it("marks only a row that opens a menu when it is held", () => {
+    expect(renderToStaticMarkup(createElement(Row, { onHold: () => undefined }))).toContain("data-holds");
+    expect(renderToStaticMarkup(createElement(Row))).not.toContain("data-holds");
   });
 });

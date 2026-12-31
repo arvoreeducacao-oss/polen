@@ -115,12 +115,9 @@
 
 .ph-said-hold {
   width: 100%;
-  -webkit-touch-callout: none;
 }
 
 .ph-said-hold .bubble {
-  -webkit-user-select: none;
-  user-select: none;
   transition: transform var(--dur-base) var(--ease-out);
   transform-origin: right center;
 }

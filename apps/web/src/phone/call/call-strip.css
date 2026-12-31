@@ -6,8 +6,6 @@
   padding: 0 8px 0 10px;
   border-radius: 30px;
   color: var(--ph-ink);
-  -webkit-user-select: none;
-  user-select: none;
   pointer-events: auto;
 }
 
@@ -24,7 +22,6 @@
   height: 100%;
   color: inherit;
   text-decoration: none;
-  -webkit-touch-callout: none;
 }
 
 .ph-call-strip-name {
