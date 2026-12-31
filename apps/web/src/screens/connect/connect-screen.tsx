@@ -31,7 +31,6 @@ import { ProviderLogo } from "../../components/brand.tsx";
 import { RastroSeal } from "../../components/rastro.tsx";
 import { ApiError, api } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
-import { useNewChatPath } from "../../phone/new-chat.ts";
 import { keys, useConnections, usePlans, useRefreshAi } from "../../lib/queries.ts";
 import { formatMoney } from "../company/format.ts";
 import { useCompanyMe } from "../company/queries.ts";
@@ -322,7 +321,6 @@ function CompanyConnections({ company }: { company: MyCompany }) {
 export function ConnectScreen() {
   const { t, plural } = useI18n();
   const navigate = useNavigate();
-  const newChat = useNewChatPath();
   const connections = useConnections();
   const plans = usePlans();
   const logins = usePlanLogins();
@@ -485,7 +483,7 @@ export function ConnectScreen() {
               {t("connect.later")}
             </button>
           ) : null}
-          <button className="btn p" disabled={ready === 0} onClick={() => navigate(newChat)}>
+          <button className="btn p" disabled={ready === 0} onClick={() => navigate("/")}>
             {t("connect.startChatting")}
             <ArrowRightIcon size={16} />
           </button>

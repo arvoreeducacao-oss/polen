@@ -1,3 +1,4 @@
+import type { RefObject } from "react";
 import { matchPath, useLocation } from "react-router";
 import { useI18n } from "../lib/i18n.tsx";
 import { PhoneAgentLoading } from "./agent/agent-loading.tsx";
@@ -7,11 +8,15 @@ import { PhoneChatLoading } from "./chat/chat-screen.tsx";
 import { destinationAt } from "./destinations.ts";
 import { usePlainAppKeyboard } from "./app-keyboard.ts";
 import { useKeyboardRoom } from "./keyboard-room.ts";
+import { MenuOpenerView } from "./menu/menu-opener.tsx";
+import { PhoneMenu } from "./menu/phone-menu.tsx";
+import { PhoneNewChatLoading } from "./new/new-chat-loading.tsx";
+import { PhoneTop } from "./phone-top.tsx";
 import { PhoneListSkeleton } from "./states.tsx";
 import { PhoneTabBar, PhoneTabBarView } from "./tab-bar.tsx";
 import { ToastHost } from "./toast.tsx";
 
-export function PhoneShell() {
+export function PhoneShell({ page }: { page: RefObject<HTMLElement | null> }) {
   useKeyboardRoom(true);
   usePlainAppKeyboard();
   return (
@@ -20,6 +25,7 @@ export function PhoneShell() {
       <PhoneTabBar />
       <CallHost />
       <ToastHost />
+      <PhoneMenu page={page} />
     </>
   );
 }
@@ -35,22 +41,21 @@ export function PhoneShellSkeleton() {
         <PhoneChatLoading conversationId={chatId} />
       </div>
     );
-  if (here?.id === "agent")
+  const menu = <MenuOpenerView waiting={0} />;
+  if (here?.id === "agent" || here?.id === "chats")
     return (
       <div className="app">
-        <PhoneAgentLoading />
-        <PhoneTabBarView here={here} waiting={0} />
+        {here.id === "agent" ? <PhoneAgentLoading menu={menu} /> : <PhoneNewChatLoading menu={menu} />}
+        <PhoneTabBarView here={here} />
       </div>
     );
   return (
     <div className="app">
       <main className="main ph-screen">
-        <header className="ph-top">
-          <h1 className="ph-cut">{here ? t(here.label) : ""}</h1>
-        </header>
-        <PhoneListSkeleton card={here?.id === "chats"} label={t("common.loading")} />
+        {here ? <PhoneTop title={t(here.label)} menu={menu} /> : null}
+        <PhoneListSkeleton label={t("common.loading")} />
       </main>
-      {here ? <PhoneTabBarView here={here} waiting={0} /> : null}
+      {here ? <PhoneTabBarView here={here} /> : null}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import type { AgentNow, PersonalAgentState } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useStatusLine } from "../../screens/agents/personal/use-status-line.ts";
 import { CallButton } from "../call/call-button.tsx";
-import { AccountButton } from "../phone-top.tsx";
+import { MenuOpener } from "../menu/menu-opener.tsx";
 import { feel } from "../touch.ts";
 import { AgentName } from "./agent-loading.tsx";
 import { GlanceLine } from "./glance-line.tsx";
@@ -45,7 +45,7 @@ function StatusLine({ agent, live }: { agent: PersonalAgentState; live: AgentNow
         <span className={stopped ? "ph-dot need" : "ph-dot on"} aria-hidden="true" />
       )}
       <span className="ph-cut">{live ? live.title || t("personalAgent.state.working") : status}</span>
-      <CaretRightIcon size={14} weight="bold" className="ph-faint" aria-hidden="true" />
+      <CaretRightIcon size={12} weight="bold" className="ph-faint" aria-hidden="true" />
     </Link>
   );
 }
@@ -98,21 +98,20 @@ export function AgentTop({
     <>
       <div className="ph-agent-head">
         <AgentName
-          account={
-            <>
-              {offline ? null : <CallButton />}
-              <AccountButton />
-            </>
+          menu={<MenuOpener />}
+          status={
+            offline ? (
+              <p className="ph-agent-status" role="status">
+                <WifiSlashIcon size={14} weight="bold" aria-hidden="true" />
+                <span className="ph-cut">{t("phoneScreens.offline")}</span>
+              </p>
+            ) : (
+              <StatusLine agent={agent} live={live} />
+            )
           }
-        />
-        {offline ? (
-          <p className="ph-agent-status" role="status">
-            <WifiSlashIcon size={16} weight="bold" aria-hidden="true" />
-            {t("phoneScreens.offline")}
-          </p>
-        ) : (
-          <StatusLine agent={agent} live={live} />
-        )}
+        >
+          {offline ? null : <CallButton />}
+        </AgentName>
       </div>
       {offline ? null : <SubjectStrip agent={agent} hidden={collapsed} />}
     </>

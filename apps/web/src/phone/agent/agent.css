@@ -9,28 +9,33 @@
 .ph-agent-name {
   display: flex;
   align-items: center;
+  gap: 12px;
   height: 56px;
-  padding: 0 10px 0 var(--ph-gutter);
+  padding: 0 10px;
 }
 
 .ph-agent-name h1 {
-  flex: 1;
-  font-size: 32px;
-  font-weight: 680;
-  letter-spacing: -0.022em;
-  line-height: 40px;
+  font-size: 18px;
+  font-weight: 660;
+  letter-spacing: -0.01em;
+  line-height: 23px;
 }
 
 .ph-screen .ph-agent-status {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   max-width: 100%;
-  height: 44px;
-  margin-top: -10px;
-  padding: 0 var(--ph-gutter);
   color: var(--ph-ink2);
-  font-size: 15px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+a.ph-agent-status::before {
+  content: "";
+  position: absolute;
+  inset: -24px 0 -4px;
 }
 
 .ph-dot {
@@ -68,7 +73,7 @@
 }
 
 .ph-strip .ph-section {
-  margin-top: -8px;
+  margin-top: 4px;
 }
 
 .ph-screen .ph-strip-cards {
@@ -127,21 +132,13 @@
   gap: 8px;
   overflow: hidden;
   height: 126px;
-  padding: 2px var(--ph-gutter) 0;
+  padding: 50px var(--ph-gutter) 0;
 }
 
 .ph-agent-loading .skeleton {
   flex: 0 0 48%;
   height: 62px;
   border-radius: 22px;
-}
-
-.ph-agent-loading .ph-agent-loading-line {
-  flex: none;
-  width: 180px;
-  height: 16px;
-  margin: 0 40% 12px 0;
-  border-radius: 8px;
 }
 
 .ph-agent .ph-agent-thread {
@@ -537,18 +534,6 @@
   color: var(--ph-error-ink);
   font-size: 15px;
   line-height: 21px;
-}
-
-.ph-room-dock:has(.ph-agent-dock[data-bar="true"]) {
-  padding-inline: max(14px, calc((100% - 520px) / 2));
-}
-
-:root:not([data-keyboard="open"]) .ph-room-dock:has(.ph-agent-dock[data-bar="true"]) {
-  padding-bottom: calc(var(--ph-bar-top) + 8px);
-}
-
-:root:has(.ph-agent-dock) .ph-veil {
-  display: none;
 }
 
 .ph-quoting {

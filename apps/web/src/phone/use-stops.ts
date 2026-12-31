@@ -80,14 +80,14 @@ export function useStops({
             from: event.clientY,
             height: element.offsetHeight,
             moving: false,
-            touches: [{ y: event.clientY, at: event.timeStamp }],
+            touches: [{ place: event.clientY, at: event.timeStamp }],
           };
         },
         onPointerMove: (event) => {
           const element = root.current;
           const drag = dragging.current;
           if (!element || drag?.id !== event.pointerId) return;
-          drag.touches.push({ y: event.clientY, at: event.timeStamp });
+          drag.touches.push({ place: event.clientY, at: event.timeStamp });
           if (!drag.moving) {
             if (Math.abs(event.clientY - drag.from) < dragStarts) return;
             drag.moving = true;
@@ -103,7 +103,7 @@ export function useStops({
           const element = root.current;
           const drag = dragging.current;
           if (!element || !drag?.moving || drag.id !== event.pointerId) return settle();
-          drag.touches.push({ y: event.clientY, at: event.timeStamp });
+          drag.touches.push({ place: event.clientY, at: event.timeStamp });
           const next = nextStop({
             height: heightAt(drag, event.clientY),
             half: least(element, drag),

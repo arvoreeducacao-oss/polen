@@ -1,13 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { appBarEvent, raiseAppBar, type AppBar } from "./app-bar.ts";
+import { appBarEvent, coverAppBar, raiseAppBar, type AppBar } from "./app-bar.ts";
 import { holdLayer } from "./back-guard.tsx";
 
 const item = (id: string) => ({ id, label: id, icon: "<svg></svg>" });
-const barOn = (active: string, badge?: number): AppBar => ({
-  items: [{ ...item("chats"), ...(badge ? { badge } : {}) }, item("drive")],
-  active,
-  action: item("new"),
-});
+const barOn = (active: string): AppBar => ({ items: [item("chats"), item("drive")], active });
 
 const calls: string[] = [];
 const releases: (() => void)[] = [];
@@ -30,7 +26,7 @@ beforeEach(() => {
     Object.assign(new EventTarget(), {
       toolsAppBar: {
         version: 2,
-        show: (bar: AppBar) => calls.push(`${bar.active} ${bar.items[0]?.badge ?? 0}`),
+        show: (bar: AppBar) => calls.push(bar.active ?? "nowhere"),
         hide: () => calls.push("hidden"),
       },
     }),
@@ -50,15 +46,15 @@ describe("the bar the app draws", () => {
     leave();
     raise(barOn("chats"));
     await settled();
-    expect(calls).toEqual(["chats 0"]);
+    expect(calls).toEqual(["chats"]);
   });
 
-  it("follows the place that is open and what waits there", async () => {
+  it("follows the place that is open", async () => {
     raise(barOn("chats"))();
-    raise(barOn("chats", 2))();
-    raise(barOn("drive", 2));
+    raise(barOn("agent"))();
+    raise(barOn("drive"));
     await settled();
-    expect(calls).toEqual(["drive 2"]);
+    expect(calls).toEqual(["drive"]);
   });
 
   it("leaves with the screen that asked for it", async () => {
@@ -66,7 +62,7 @@ describe("the bar the app draws", () => {
     await settled();
     leave();
     await settled();
-    expect(calls).toEqual(["chats 0", "hidden"]);
+    expect(calls).toEqual(["chats", "hidden"]);
   });
 
   it("goes away while a sheet or a menu is open", async () => {
@@ -79,7 +75,20 @@ describe("the bar the app draws", () => {
     await settled();
     closeSheet();
     await settled();
-    expect(calls).toEqual(["chats 0", "hidden", "chats 0"]);
+    expect(calls).toEqual(["chats", "hidden", "chats"]);
+  });
+
+  it("goes away while the menu is out, even when a sheet opens and closes over it", async () => {
+    raise(barOn("chats"));
+    await settled();
+    const uncover = coverAppBar();
+    await settled();
+    holdLayer(() => undefined)();
+    await settled();
+    expect(calls).toEqual(["chats", "hidden"]);
+    uncover();
+    await settled();
+    expect(calls).toEqual(["chats", "hidden", "chats"]);
   });
 
   it("tells the screen what was touched, and does not repeat what the app already drew", async () => {
@@ -91,9 +100,8 @@ describe("the bar the app draws", () => {
     raise(barOn("drive"), (id) => chosen.push(id));
     await settled();
     touch("drive");
-    touch("new");
-    expect(chosen).toEqual(["drive", "drive", "new"]);
-    expect(calls).toEqual(["chats 0"]);
+    expect(chosen).toEqual(["drive", "drive"]);
+    expect(calls).toEqual(["chats"]);
   });
 
   it("does not answer a touch that arrives after a sheet covered it", async () => {

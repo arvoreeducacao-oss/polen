@@ -30,8 +30,6 @@ export const phoneDestinations: readonly PhoneDestination[] = [
   },
 ];
 
-export const newChatPath = "/new";
-
 function withoutTrailingSlash(pathname: string): string {
   return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
 }

@@ -5,7 +5,6 @@ import type { DriveOpened, DrivePin, DriveShortcutList } from "@polen/shared";
 import { HelpTip } from "../../components/help-tip.tsx";
 import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
-import { useNewChatPath } from "../../phone/new-chat.ts";
 import { desktopPlatform } from "../../lib/keyboard.ts";
 import { useDriveLinks, useDriveStatus } from "../drive/api.ts";
 import { PinButton, usePinActions, type PinActions } from "../drive/pin-parts.tsx";
@@ -294,8 +293,7 @@ export function AppsScreen() {
   const [filter, setFilter] = useState<AppsFilter>("all");
   const [query, setQuery] = useState("");
   const shown = driveIsShown(status.data?.state);
-  const newChat = useNewChatPath();
-  const ask = () => void navigate(newChat);
+  const ask = () => void navigate("/");
 
   let body;
   if (status.isLoading || (shown && shortcuts.isLoading) || library.loading) body = <Loading />;

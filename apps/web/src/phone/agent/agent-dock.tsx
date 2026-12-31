@@ -48,7 +48,7 @@ export function AgentDock({
         <ArrowDownIcon size={16} weight="bold" aria-hidden="true" />
         {t(chat.waiting.length > 0 ? "approvals.waitingChat" : "phoneScreens.chat.latest")}
       </button>
-      <div className={barred ? "ph-agent-dock" : undefined} data-bar={!fileOpen}>
+      <div className={barred ? "ph-bar-dock" : undefined} data-bar={!fileOpen}>
         <div ref={chat.dock} onInput={chat.typing}>
           {offline ? (
             <p className="ph-dock-note ph-dock-alone">{t("offline.replyLater")}</p>

@@ -5,9 +5,8 @@ import { useI18n } from "../lib/i18n.tsx";
 import { appDrawsBar, useAppBar, type AppBar } from "./app-bar.ts";
 import { appIcon } from "./app-icons.ts";
 import { GlassBar } from "./bar/glass-bar.tsx";
-import { barAt, newChatPath, phoneDestinations, type PhoneDestination } from "./destinations.ts";
-import { AgentIcon, ChatIcon, ComposeIcon, FolderIcon } from "./icons.tsx";
-import { useNeedsYou } from "./needs-you.ts";
+import { barAt, phoneDestinations, type PhoneDestination } from "./destinations.ts";
+import { AgentIcon, ChatIcon, FolderIcon } from "./icons.tsx";
 import { phoneScroller } from "./scroller.ts";
 import { feel } from "./touch.ts";
 
@@ -22,44 +21,32 @@ function toTheTop(): void {
   phoneScroller()?.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-const newChatId = "new";
+type TabBar = { here: PhoneDestination; onHere: () => void };
 
-type TabBar = { here: PhoneDestination; waiting: number; onHere: () => void };
-
-export function barForApp({
-  here,
-  waiting,
-  name,
-}: {
-  here: PhoneDestination;
-  waiting: number;
-  name: (key: MessageKey) => string;
-}): AppBar {
+export function barForApp({ here, name }: { here: PhoneDestination; name: (key: MessageKey) => string }): AppBar {
   return {
     items: phoneDestinations.map(({ id, label, icon }) => ({
       id,
       label: name(label),
       icon: appIcon(icon),
       iconOn: appIcon(`${icon}On`),
-      ...(id === "chats" && waiting > 0 ? { badge: waiting } : {}),
     })),
     active: here.id,
-    action: { id: newChatId, label: name("nav.newChat"), icon: appIcon("compose") },
   };
 }
 
-function useChoose({ here, onHere }: Pick<TabBar, "here" | "onHere">): (id: string) => void {
+function useChoose({ here, onHere }: TabBar): (id: string) => void {
   const navigate = useNavigate();
   return (id) => {
     if (id === here.id) return onHere();
-    const path = id === newChatId ? newChatPath : phoneDestinations.find((destination) => destination.id === id)?.path;
+    const path = phoneDestinations.find((destination) => destination.id === id)?.path;
     if (path) void navigate(path);
   };
 }
 
-function AppTabBar({ here, waiting, onHere }: TabBar) {
+function AppTabBar({ here, onHere }: TabBar) {
   const { t } = useI18n();
-  useAppBar({ bar: barForApp({ here, waiting, name: t }), choose: useChoose({ here, onHere }) });
+  useAppBar({ bar: barForApp({ here, name: t }), choose: useChoose({ here, onHere }) });
   return null;
 }
 
@@ -67,8 +54,8 @@ export function PhoneTabBarView({ onHere = toTheTop, ...bar }: Omit<TabBar, "onH
   return appDrawsBar() ? <AppTabBar {...bar} onHere={onHere} /> : <PageTabBar {...bar} onHere={onHere} />;
 }
 
-function PageTabBar({ here, waiting, onHere }: TabBar) {
-  const { t, plural } = useI18n();
+function PageTabBar({ here, onHere }: TabBar) {
+  const { t } = useI18n();
   const choose = useChoose({ here, onHere });
   return (
     <>
@@ -76,23 +63,12 @@ function PageTabBar({ here, waiting, onHere }: TabBar) {
       <GlassBar
         label={t("phoneScreens.nav.label")}
         active={here.id}
-        items={phoneDestinations.map(({ id, label, icon, path }) => {
-          const count = id === "chats" ? waiting : 0;
-          return {
-            id,
-            label: t(label),
-            name: count > 0 ? plural("phoneScreens.nav.chatsWaiting", count) : undefined,
-            count,
-            to: path,
-            icon: (on) => <DestinationIcon icon={icon} on={on} />,
-          };
-        })}
-        action={{
-          label: t("nav.newChat"),
-          to: newChatPath,
-          icon: <ComposeIcon />,
-          onPick: () => feel("tap"),
-        }}
+        items={phoneDestinations.map(({ id, label, icon, path }) => ({
+          id,
+          label: t(label),
+          to: path,
+          icon: (on) => <DestinationIcon icon={icon} on={on} />,
+        }))}
         onStep={() => feel("pick")}
         onPick={(id, dragged) => {
           if (!dragged) feel(id === here.id ? "tap" : "pick");
@@ -107,13 +83,11 @@ export function PhoneTabBar() {
   const location = useLocation();
   const navigate = useNavigate();
   const here = barAt(location);
-  const waiting = useNeedsYou().length;
   if (!here) return null;
   const atRoot = location.pathname + location.search === here.path;
   return (
     <PhoneTabBarView
       here={here}
-      waiting={waiting}
       onHere={() => {
         if (atRoot) toTheTop();
         else void navigate(here.path);

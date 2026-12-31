@@ -6,7 +6,23 @@ import { translate } from "@polen/shared/i18n";
 import { I18nProvider } from "../lib/i18n.tsx";
 import { appIcon } from "./app-icons.ts";
 import { agentDestination, phoneDestinations } from "./destinations.ts";
-import { AgentIcon, ChatIcon, CompanyAgentsIcon, ComposeIcon, FolderIcon } from "./icons.tsx";
+import {
+  AgentIcon,
+  AppsIcon,
+  ChatIcon,
+  CompanyAgentsIcon,
+  CompanyAgentsLineIcon,
+  ComposeIcon,
+  FolderIcon,
+  MenuIcon,
+  PictureIcon,
+  ProjectsIcon,
+  ResearchIcon,
+  SearchIcon,
+  SettingsIcon,
+  TasksIcon,
+  TemporaryIcon,
+} from "./icons.tsx";
 import { barForApp, PhoneTabBarView } from "./tab-bar.tsx";
 
 const places = phoneDestinations.length;
@@ -18,7 +34,7 @@ function drawn() {
   return renderToStaticMarkup(
     <I18nProvider locale="en">
       <MemoryRouter>
-        <PhoneTabBarView here={agentDestination} waiting={3} />
+        <PhoneTabBarView here={agentDestination} />
       </MemoryRouter>
     </I18nProvider>,
   );
@@ -30,7 +46,6 @@ describe("the bar at the foot of the phone", () => {
   it("is drawn by the page in a browser", () => {
     const html = drawn();
     expect(html).toContain('class="glass-bar"');
-    expect(html).toContain(">3</span>");
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
   });
 
@@ -51,18 +66,10 @@ describe("the bar at the foot of the phone", () => {
     expect(drawn().includes("glass-bar")).toBe(page);
   });
 
-  it("has the new chat beside the places, on every one of them", () => {
-    const [, beside = ""] = drawn().split("</nav>");
-    expect(beside).toContain('class="glass-bar-action"');
-    expect(beside).toContain(`aria-label="${translate("en", "nav.newChat")}"`);
-  });
-
-  it("hands the app the same places, the same count and the new chat", () => {
-    const bar = barForApp({ here: agentDestination, waiting: 3, name: (key) => translate("en", key) });
+  it("hands the app the same places", () => {
+    const bar = barForApp({ here: agentDestination, name: (key) => translate("en", key) });
     expect(bar.items.map(({ id }) => id)).toEqual(phoneDestinations.map(({ id }) => id));
-    expect(bar.items.map(({ badge }) => badge)).toEqual([3, undefined, undefined]);
     expect(bar.active).toBe("agent");
-    expect(bar.action?.id).toBe("new");
     expect(bar.items.every(({ label }) => label.length > 0 && label.length <= 40)).toBe(true);
   });
 
@@ -75,6 +82,16 @@ describe("the bar at the foot of the phone", () => {
     { name: "drive", drawn: <FolderIcon weight="bold" /> },
     { name: "driveOn", drawn: <FolderIcon weight="fill" /> },
     { name: "compose", drawn: <ComposeIcon /> },
+    { name: "agentsLine", drawn: <CompanyAgentsLineIcon /> },
+    { name: "menu", drawn: <MenuIcon /> },
+    { name: "search", drawn: <SearchIcon /> },
+    { name: "settings", drawn: <SettingsIcon /> },
+    { name: "projects", drawn: <ProjectsIcon /> },
+    { name: "tasks", drawn: <TasksIcon /> },
+    { name: "apps", drawn: <AppsIcon /> },
+    { name: "research", drawn: <ResearchIcon /> },
+    { name: "image", drawn: <PictureIcon /> },
+    { name: "temporary", drawn: <TemporaryIcon /> },
   ] as const)("draws $name in the app as the page draws it, and only with shapes", ({ name, drawn }) => {
     const icon = appIcon(name);
     expect(paths(icon).length).toBeGreaterThan(0);
@@ -83,7 +100,7 @@ describe("the bar at the foot of the phone", () => {
   });
 
   it("fills the icon of the place the person is in", () => {
-    const { items } = barForApp({ here: agentDestination, waiting: 0, name: (key) => translate("en", key) });
+    const { items } = barForApp({ here: agentDestination, name: (key) => translate("en", key) });
     expect(items.every(({ icon, iconOn }) => iconOn && iconOn !== icon)).toBe(true);
   });
 });

@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
 import { onLayersChanged, openLayers } from "./back-guard.tsx";
 
-export type AppBarAction = { id: string; label: string; icon: string };
-export type AppBarItem = AppBarAction & { iconOn?: string; badge?: number };
-export type AppBar = { items: AppBarItem[]; active: string | null; action?: AppBarAction };
+export type AppBarItem = { id: string; label: string; icon: string; iconOn?: string };
+export type AppBar = { items: AppBarItem[]; active: string | null };
 
 declare global {
   interface Window {
@@ -19,6 +18,7 @@ type Raised = { bar: AppBar; choose: (id: string) => void };
 
 const raised: Raised[] = [];
 let drawn: string | null = null;
+let covers = 0;
 let settling = false;
 let stopWatching: (() => void) | null = null;
 
@@ -31,7 +31,7 @@ function settle(): void {
   const app = window.toolsAppBar;
   if (!app) return;
   const last = raised.at(-1);
-  const bar = last && openLayers() === 0 ? last.bar : null;
+  const bar = last && covers === 0 && openLayers() === 0 ? last.bar : null;
   const next = bar && JSON.stringify(bar);
   if (next === drawn) return;
   drawn = next;
@@ -43,6 +43,15 @@ function settleSoon(): void {
   if (settling || !appDrawsBar()) return;
   settling = true;
   queueMicrotask(settle);
+}
+
+export function coverAppBar(): () => void {
+  covers += 1;
+  settleSoon();
+  return () => {
+    covers -= 1;
+    settleSoon();
+  };
 }
 
 function onChosen(event: Event): void {

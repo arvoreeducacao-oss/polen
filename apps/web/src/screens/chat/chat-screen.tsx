@@ -68,7 +68,7 @@ function ChatConversation() {
     return (
       <main className="main">
         <EmptyState icon={<ColumnsIcon size={24} />} title={t("chat.notFound")}>
-          <button className="btn" onClick={() => navigate(chat.newChat)}>
+          <button className="btn" onClick={() => navigate("/")}>
             {t("nav.newChat")}
           </button>
         </EmptyState>

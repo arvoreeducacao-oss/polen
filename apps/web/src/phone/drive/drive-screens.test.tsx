@@ -248,7 +248,7 @@ describe("the Drive on the phone", () => {
       uploads: [],
       shortcuts: { pins: [], recent: [], frequent: [] },
     });
-    expect(html).toContain('href="/new"');
+    expect(html).toContain('href="/"');
     expect(html).toContain("No folders yet");
   });
 });

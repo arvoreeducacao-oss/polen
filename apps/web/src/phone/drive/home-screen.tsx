@@ -4,7 +4,6 @@ import type { DriveItem } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useOffline } from "../../lib/offline.ts";
 import { folderLine } from "../../screens/files/folder-line.ts";
-import { newChatPath } from "../destinations.ts";
 import { heldRowOf, type HeldRow } from "../item-menu.tsx";
 import { PhoneTop } from "../phone-top.tsx";
 import { PullToRefresh } from "../pull-to-refresh.tsx";
@@ -63,7 +62,7 @@ function NothingYet() {
   const { t } = useI18n();
   return (
     <PhoneBlank title={t("files.empty")} text={t("files.emptyHelp")}>
-      <Link className="ph-bt go" to={newChatPath} onClick={() => feel("tap")}>
+      <Link className="ph-bt go" to="/" onClick={() => feel("tap")}>
         {t("files.startChat")}
       </Link>
     </PhoneBlank>

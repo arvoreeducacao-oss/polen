@@ -306,14 +306,15 @@ describe("Pólen guide", () => {
 
   it("says where a waiting request shows on every screen and how to get a system notification for it", () => {
     expect(guideTopic("notifications", "en")).toContain('"Open request"');
-    expect(guideTopic("notifications", "en")).toContain('at the top of "Chats", under "Needs you"');
-    expect(guideTopic("phone_screens", "en")).toContain('A bar at the bottom has "Chats", "Agent" and "Drive"');
+    expect(guideTopic("notifications", "en")).toContain('at the top of the menu, under "Needs you"');
+    expect(guideTopic("phone_screens", "en")).toContain('A bar at the bottom has "Chat", "Agent" and "Drive"');
     expect(guideTopic("phone_screens", "en")).toContain("Pulling a list down from its top reads it again.");
-    expect(guideTopic("phone_screens", "en")).toContain('The round pencil button beside it is "New chat"');
+    expect(guideTopic("phone_screens", "en")).toContain('The button with two lines at the top left ("Open the menu")');
+    expect(guideTopic("phone_screens", "pt-BR")).toContain('"Fixados"');
     expect(guideTopic("phone_screens", "pt-BR")).toContain('"Precisa de você"');
     expect(guideTopic("phone_screens", "en")).toContain('"Sign out of this device", at the end');
-    expect(guideTopic("agents", "en")).toContain('On a phone, "Company agents" is in the sheet of');
-    expect(guideTopic("updates", "en")).toContain('the same line shows at the top of "Chats"');
+    expect(guideTopic("agents", "en")).toContain('On a phone, "Company agents" is in the menu');
+    expect(guideTopic("updates", "en")).toContain('the same line shows at the top of "Chat"');
     expect(guideTopic("notifications", "pt-BR")).toContain('"Ativar avisos"');
     expect(guideTopic("notifications", "en")).toContain("incognito");
   });

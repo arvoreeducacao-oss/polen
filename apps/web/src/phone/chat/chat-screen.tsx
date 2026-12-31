@@ -361,7 +361,7 @@ export function PhoneChatScreen({ conversationId }: { conversationId: string }) 
             className="ph-bt go"
             onClick={() => {
               feel("tap");
-              void navigate(chat.newChat, { replace: true });
+              void navigate("/", { replace: true });
             }}
           >
             {t("nav.newChat")}

@@ -315,7 +315,7 @@ The login never reaches the model, the agent or the workbench.
 
 The interface installs as a web app, with a manifest, a service worker and icons. The Approvals screen works at phone width.
 
-A company's own phone app can hold the page. An app that draws its own bar at the foot of the screen puts `window.toolsAppBar` in the page before it starts. The page then draws no bar of its own: it hands the app the places, the open one, the count that waits and the new chat (`apps/web/src/phone/app-bar.ts`), takes the bar down under a sheet, a menu or the side drawer, and hears a touch as the `toolsappbar` event. `--tools-app-foot` tells the page how much of its foot the app covers.
+A company's own phone app can hold the page. An app that draws its own bar at the foot of the screen puts `window.toolsAppBar` in the page before it starts. The page then draws no bar of its own: it hands the app the places and the open one (`apps/web/src/phone/app-bar.ts`), takes the bar down under a sheet or while the menu shows, and hears a touch as the `toolsappbar` event. `--tools-app-foot` tells the page how much of its foot the app covers.
 
 ### Push notifications
 
