@@ -40,8 +40,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - part: org and engine
-            packages: --filter @polen/org --filter @polen/engine
+          - part: org
+            packages: --filter @polen/org
+          - part: engine
+            packages: --filter @polen/engine
           - part: the rest
             packages: --filter !@polen/org --filter !@polen/engine
             helm: true
@@ -52,7 +54,7 @@ jobs:
         uses: azure/setup-helm@v4
         with:
           version: v3.16.4
-      - run: pnpm -r ${{ matrix.packages }} run test --maxWorkers=6
+      - run: pnpm -r ${{ matrix.packages }} run test --maxWorkers=4
 
   rehearsal:
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
