@@ -1,7 +1,5 @@
 import {
-  BinocularsIcon,
   BrainIcon,
-  BriefcaseIcon,
   CameraIcon,
   ColumnsIcon,
   CubeIcon,
@@ -22,7 +20,7 @@ import { useI18n } from "../../lib/i18n.tsx";
 import { useModels } from "../../lib/queries.ts";
 import { useMicrophones } from "../../lib/use-microphones.ts";
 import { useFolderAvailability, type FolderChoice } from "../../screens/code/folder-attach.tsx";
-import { FolderIcon } from "../icons.tsx";
+import { FolderIcon, ProjectsIcon, ResearchIcon } from "../icons.tsx";
 import { OpenRow, SwitchRow } from "../rows.tsx";
 import { useSheetPages } from "../sheet-pages.tsx";
 import { Sheet } from "../sheet.tsx";
@@ -193,7 +191,7 @@ export function AddSheet({
                     onChange={() => draft.setTools((tools) => ({ ...tools, webSearch: !tools.webSearch }))}
                   />
                   <SwitchRow
-                    icon={BinocularsIcon}
+                    icon={ResearchIcon}
                     label={t("composer.research")}
                     on={draft.tools.research}
                     onChange={() => draft.setTools((tools) => ({ ...tools, research: !tools.research }))}
@@ -244,7 +242,7 @@ export function AddSheet({
               />
               {project ? (
                 <OpenRow
-                  icon={BriefcaseIcon}
+                  icon={ProjectsIcon}
                   label={t("phoneScreens.add.project")}
                   value={project.current?.name ?? null}
                   onOpen={() => open("project")}

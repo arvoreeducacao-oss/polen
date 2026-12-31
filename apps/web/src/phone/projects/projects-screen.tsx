@@ -1,4 +1,4 @@
-import { BriefcaseIcon, CaretRightIcon, MagnifyingGlassIcon, PlusIcon, PushPinIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, MagnifyingGlassIcon, PlusIcon, PushPinIcon } from "@phosphor-icons/react";
 import { useCallback, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import type { ProjectSummary } from "@polen/shared";
@@ -9,6 +9,7 @@ import { useRefreshProjects } from "../../screens/work/projects/project-changes.
 import { projectNameLimit } from "../../screens/work/projects/project-menu.tsx";
 import { useBackCloses } from "../back-guard.tsx";
 import { FindLine } from "../find-line.tsx";
+import { ProjectsIcon } from "../icons.tsx";
 import { heldRowOf, ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { PhoneRoom } from "../room.tsx";
 import { useRowTouch } from "../row-touch.ts";
@@ -108,7 +109,7 @@ function ProjectWords({ project }: { project: ProjectSummary }) {
   return (
     <>
       <span className="ph-tile" aria-hidden="true">
-        <BriefcaseIcon size={20} weight="fill" />
+        <ProjectsIcon size={20} weight="fill" />
       </span>
       <span className="ph-grow">
         <span className="ph-item-title ph-cut">{project.name}</span>
@@ -232,7 +233,7 @@ export function PhoneProjectsScreen() {
         />
       ) : list.length === 0 ? (
         <PhoneBlank
-          icon={<BriefcaseIcon size={30} weight="bold" />}
+          icon={<ProjectsIcon size={30} weight="bold" />}
           title={t("work.projects.empty")}
           text={t("work.projects.emptyHelp")}
         >
