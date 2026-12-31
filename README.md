@@ -26,7 +26,7 @@ pnpm local
 
 Open the link it prints, connect an AI and start chatting. The link signs you in once, and your data is saved in `~/.moss`.
 
-- **Desktop app**: `pnpm desktop` builds it and opens it. [More about the desktop app](docs/desktop.md).
+- **Desktop app**: [download it](https://github.com/arvoreeducacao-oss/polen/releases/latest) for macOS (Apple silicon), Windows or Linux, or build it with `pnpm desktop`. [More about the desktop app](docs/desktop.md).
 - **For a team, on a server**: with [Docker](docs/docker.md) on one machine, or on [Kubernetes](docs/deploy.md).
 
 ## Learn more
