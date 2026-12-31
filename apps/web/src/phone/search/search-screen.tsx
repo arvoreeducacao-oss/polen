@@ -16,6 +16,7 @@ import { useChatActions } from "../chats/chat-actions.tsx";
 import { ChatRow, ChatRowText, type ChatRowData } from "../chats/chat-row.tsx";
 import { ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { useLeave } from "../leave.ts";
+import { PullToRefresh } from "../pull-to-refresh.tsx";
 import { useKeptScroll } from "../scroller.ts";
 import { PhoneBlank, PhoneListError, PhoneListSkeleton } from "../states.tsx";
 import { feel } from "../touch.ts";
@@ -281,6 +282,7 @@ export function PhoneSearchScreen() {
   const [params, setParams] = useSearchParams();
   const kind = searchKindOf(params.get("kind"), hasDrive);
   const query = params.get("q") ?? "";
+  const lists = !offline && (query !== "" || kind === "conversation" || kind === "archived");
   const [text, setText] = useState(query);
   const input = useRef<HTMLInputElement>(null);
   const chips = useRef<HTMLDivElement>(null);
@@ -368,6 +370,7 @@ export function PhoneSearchScreen() {
         </div>
       </div>
       <div className="ph-found" onTouchMove={() => input.current?.blur()}>
+        {lists ? <PullToRefresh /> : null}
         {offline ? (
           <PhoneBlank title={t("phoneScreens.offline")} text={t("phoneScreens.search.offline")} />
         ) : kind === "archived" ? (

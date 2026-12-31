@@ -258,6 +258,7 @@ export function PhoneAgentThread({
     <PhoneRoom
       {...frame}
       scroller={scroller}
+      refreshes={!offline}
       dock={
         <AgentDock
           chat={chat}
