@@ -73,6 +73,11 @@ describe("the bar at the foot of the phone", () => {
     expect(bar.items.every(({ label }) => label.length > 0 && label.length <= 40)).toBe(true);
   });
 
+  it("hands the app the search as the round button beside the places", () => {
+    const { action } = barForApp({ here: agentDestination, name: (key) => translate("en", key) });
+    expect(action).toEqual({ id: "search", label: "Search", icon: appIcon("search") });
+  });
+
   it.each([
     { name: "chats", drawn: <ChatIcon weight="bold" /> },
     { name: "chatsOn", drawn: <ChatIcon weight="fill" /> },
