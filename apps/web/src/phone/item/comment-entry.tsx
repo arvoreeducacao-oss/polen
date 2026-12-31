@@ -183,7 +183,7 @@ export function CommentEntry({ comment, item, me }: { comment: DriveComment; ite
     );
   return (
     <div className="ph-cm-said">
-      <div ref={row} className="ph-cm-hold" {...touch}>
+      <div ref={row} {...touch}>
         <Written
           comment={comment}
           me={me}

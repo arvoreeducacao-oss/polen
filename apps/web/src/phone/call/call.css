@@ -8,8 +8,6 @@
   background: radial-gradient(circle at 50% 36%, #4b3a10, #1e180a 44%, #121210 74%) #1a150a;
   color: #f7f4ec;
   text-align: center;
-  -webkit-user-select: none;
-  user-select: none;
 }
 
 .ph-call-top {

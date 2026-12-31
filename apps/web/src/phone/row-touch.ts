@@ -53,6 +53,7 @@ export function useRowTouch(options: {
   };
 
   return {
+    "data-holds": options.onHold ? "" : undefined,
     onPointerDown: (event: PointerEvent<HTMLElement>) => {
       quiet.current = false;
       if (event.pointerType === "mouse" || !event.isPrimary) return;
