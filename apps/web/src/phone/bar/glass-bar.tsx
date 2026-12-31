@@ -12,6 +12,8 @@ export type GlassBarItem = {
   icon: (on: boolean) => ReactNode;
 };
 
+export type GlassBarAction = { label: string; to: string; icon: ReactNode; onPick: () => void };
+
 function Face({ item: { label, count = 0, icon }, on }: { item: GlassBarItem; on: boolean }) {
   return (
     <>
@@ -26,12 +28,14 @@ export function GlassBar({
   label,
   items,
   active,
+  action,
   onPick,
   onStep,
 }: {
   label: string;
   items: readonly GlassBarItem[];
   active: string;
+  action?: GlassBarAction;
   onPick: (id: string, dragged: boolean) => void;
   onStep: () => void;
 }) {
@@ -71,35 +75,48 @@ export function GlassBar({
   }, [count]);
   useLayoutEffect(() => glass.current?.select(index), [index, count]);
   return (
-    <nav ref={nav} className="glass-bar" aria-label={label}>
-      <div ref={row} className="glass-bar-row">
-        {items.map((item) => (
-          <Link
-            key={item.id}
-            to={item.to}
-            className="glass-bar-item"
-            aria-current={item.id === active ? "page" : undefined}
-            aria-label={item.name}
-            draggable={false}
-            onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-              event.preventDefault();
-              onPick(item.id, false);
-            }}
-          >
-            <Face item={item} on={item.id === active} />
-          </Link>
-        ))}
-      </div>
-      <div ref={lens} className="glass-bar-lens" aria-hidden="true">
-        <div ref={faces} className="glass-bar-faces">
+    <div className="glass-dock">
+      <nav ref={nav} className="glass-bar" aria-label={label}>
+        <div ref={row} className="glass-bar-row">
           {items.map((item) => (
-            <span key={item.id} className="glass-bar-item">
-              <Face item={item} on />
-            </span>
+            <Link
+              key={item.id}
+              to={item.to}
+              className="glass-bar-item"
+              aria-current={item.id === active ? "page" : undefined}
+              aria-label={item.name}
+              draggable={false}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                event.preventDefault();
+                onPick(item.id, false);
+              }}
+            >
+              <Face item={item} on={item.id === active} />
+            </Link>
           ))}
         </div>
-      </div>
-    </nav>
+        <div ref={lens} className="glass-bar-lens" aria-hidden="true">
+          <div ref={faces} className="glass-bar-faces">
+            {items.map((item) => (
+              <span key={item.id} className="glass-bar-item">
+                <Face item={item} on />
+              </span>
+            ))}
+          </div>
+        </div>
+      </nav>
+      {action ? (
+        <Link
+          to={action.to}
+          className="glass-bar-action"
+          aria-label={action.label}
+          draggable={false}
+          onClick={action.onPick}
+        >
+          {action.icon}
+        </Link>
+      ) : null}
+    </div>
   );
 }

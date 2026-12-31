@@ -1,11 +1,4 @@
-import {
-  DotsThreeIcon,
-  FilesIcon,
-  FolderSimpleIcon,
-  PenNibIcon,
-  SlidersHorizontalIcon,
-  WifiSlashIcon,
-} from "@phosphor-icons/react";
+import { DotsThreeIcon, FilesIcon, PenNibIcon, SlidersHorizontalIcon, WifiSlashIcon } from "@phosphor-icons/react";
 import { useCallback, useState } from "react";
 import type { ProjectChat } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -19,6 +12,7 @@ import type { ProjectDetail } from "../../screens/work/projects/api.ts";
 import { useChatActions, type ActedChat } from "../chats/chat-actions.tsx";
 import { ChatRow, ChatRowText } from "../chats/chat-row.tsx";
 import { ConnectFirst } from "../chats/first-time.tsx";
+import { FolderIcon } from "../icons.tsx";
 import { heldRowOf, ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { useLeave } from "../leave.ts";
 import { NewChatDock } from "../new/new-chat-dock.tsx";
@@ -96,7 +90,7 @@ function ProjectParts({ detail: { project, files } }: { detail: ProjectDetail })
       />
       {place ? (
         <OpenRow
-          icon={FolderSimpleIcon}
+          icon={FolderIcon}
           label={t("code.project.folder")}
           value={folder.data ? folder.data.name : folder.isLoading ? null : t("phoneScreens.projects.noFolder")}
           onOpen={() => setFolderOpen(true)}

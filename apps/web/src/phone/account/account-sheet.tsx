@@ -3,10 +3,8 @@ import {
   BriefcaseIcon,
   CaretRightIcon,
   CheckCircleIcon,
-  FolderSimpleIcon,
   GearSixIcon,
   PushPinSlashIcon,
-  RobotIcon,
   SquaresFourIcon,
   type Icon,
 } from "@phosphor-icons/react";
@@ -25,6 +23,7 @@ import { shortcutCategory } from "../../screens/files/recent.ts";
 import { useTasks } from "../../screens/tasks/api.ts";
 import { taskList } from "../../screens/tasks/task-list-model.ts";
 import { useProjects } from "../../screens/work/projects/api.ts";
+import { CompanyAgentsIcon, FolderIcon } from "../icons.tsx";
 import { Sheet } from "../sheet.tsx";
 import { showToast } from "../toast.tsx";
 import { feel } from "../touch.ts";
@@ -98,7 +97,7 @@ function CompanyAgentsPlace() {
   const line = useNamesLine();
   return (
     <Place
-      icon={RobotIcon}
+      icon={CompanyAgentsIcon}
       label={t("personalAgent.companyAgents")}
       line={line(agents?.map(({ name }) => name) ?? null, t("phoneScreens.account.noAgents"))}
       to="/agents/company"
@@ -173,7 +172,7 @@ export function AccountPinned() {
           <PinnedRow
             key={project.id}
             to={`/projects/${project.id}`}
-            icon={<FolderSimpleIcon size={22} weight="fill" />}
+            icon={<FolderIcon size={22} weight="fill" />}
             title={project.name}
           />
         ))}

@@ -1,7 +1,6 @@
 import {
   ChartBarIcon,
   DesktopIcon,
-  FolderSimpleIcon,
   KeyIcon,
   LightningIcon,
   PlugsConnectedIcon,
@@ -13,6 +12,7 @@ import type { AgentPageContext } from "../../screens/agents/agent-frame.tsx";
 import { useAgentConnectors, useUpdateAgent } from "../../screens/agents/api.ts";
 import { connectorsOf, memberName, ownerOf, placesOf } from "../../screens/agents/model.ts";
 import { useMoney } from "../../screens/company/money.ts";
+import { FolderIcon } from "../icons.tsx";
 import { PhoneRoom } from "../room.tsx";
 import { GoRow, SwitchRow } from "../rows.tsx";
 import { agentPartPath, companyAgentsPath } from "./parts.ts";
@@ -65,11 +65,7 @@ export function PhoneAgentPage({ agent, canEdit, canManage }: AgentPageContext) 
             value={counted(agent.skills.length)}
             to={agentPartPath(agent.slug, "skills")}
           />
-          <GoRow
-            icon={FolderSimpleIcon}
-            label={t("agents.section.driveFolder")}
-            to={agentPartPath(agent.slug, "folder")}
-          />
+          <GoRow icon={FolderIcon} label={t("agents.section.driveFolder")} to={agentPartPath(agent.slug, "folder")} />
           <GoRow
             icon={PlugsConnectedIcon}
             label={t("agents.section.connectors")}

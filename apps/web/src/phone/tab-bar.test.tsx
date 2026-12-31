@@ -1,19 +1,18 @@
-import { ChatCircleIcon, FolderIcon } from "@phosphor-icons/react";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { translate } from "@polen/shared/i18n";
 import { I18nProvider } from "../lib/i18n.tsx";
-import { appIcons } from "./app-icons.ts";
+import { appIcon } from "./app-icons.ts";
 import { agentDestination, phoneDestinations } from "./destinations.ts";
-import { AgentIcon, ComposeIcon } from "./icons.tsx";
+import { AgentIcon, ChatIcon, CompanyAgentsIcon, ComposeIcon, FolderIcon } from "./icons.tsx";
 import { barForApp, PhoneTabBarView } from "./tab-bar.tsx";
 
 const places = phoneDestinations.length;
 
-const shapes = (markup: string) => [...markup.matchAll(/ (?:d|cx|cy|r)="[^"]+"/g)].map(([shape]) => shape.trim());
-const shapesOf = (icon: ReactElement) => shapes(renderToStaticMarkup(icon));
+const paths = (markup: string) => [...markup.matchAll(/<path ([^>]*?)\/?>/g)].map(([, path]) => path);
+const pathsOf = (icon: ReactElement) => paths(renderToStaticMarkup(icon));
 
 function drawn() {
   return renderToStaticMarkup(
@@ -36,7 +35,8 @@ describe("the bar at the foot of the phone", () => {
   });
 
   it("draws every place twice, and only once for a screen reader", () => {
-    const [row = "", lens = ""] = drawn().split('class="glass-bar-lens"');
+    const [bar = ""] = drawn().split("</nav>");
+    const [row = "", lens = ""] = bar.split('class="glass-bar-lens"');
     expect(row.match(/<a /g)).toHaveLength(places);
     expect(lens).toMatch(/^ aria-hidden="true"/);
     expect(lens).not.toContain("<a ");
@@ -51,29 +51,39 @@ describe("the bar at the foot of the phone", () => {
     expect(drawn().includes("glass-bar")).toBe(page);
   });
 
-  it("hands the app the same places and the same count", () => {
+  it("has the new chat beside the places, on every one of them", () => {
+    const [, beside = ""] = drawn().split("</nav>");
+    expect(beside).toContain('class="glass-bar-action"');
+    expect(beside).toContain(`aria-label="${translate("en", "nav.newChat")}"`);
+  });
+
+  it("hands the app the same places, the same count and the new chat", () => {
     const bar = barForApp({ here: agentDestination, waiting: 3, name: (key) => translate("en", key) });
     expect(bar.items.map(({ id }) => id)).toEqual(phoneDestinations.map(({ id }) => id));
     expect(bar.items.map(({ badge }) => badge)).toEqual([3, undefined, undefined]);
     expect(bar.active).toBe("agent");
+    expect(bar.action?.id).toBe("new");
     expect(bar.items.every(({ label }) => label.length > 0 && label.length <= 40)).toBe(true);
   });
 
-  it("draws in the app the icons the page draws", () => {
-    expect(shapes(appIcons.chats)).toEqual(shapesOf(<ChatCircleIcon weight="bold" />));
-    expect(shapes(appIcons.chatsOn)).toEqual(shapesOf(<ChatCircleIcon weight="fill" />));
-    expect(shapes(appIcons.drive)).toEqual(shapesOf(<FolderIcon weight="bold" />));
-    expect(shapes(appIcons.driveOn)).toEqual(shapesOf(<FolderIcon weight="fill" />));
-    expect(shapes(appIcons.agent)).toEqual(shapesOf(<AgentIcon />));
-    expect(shapes(appIcons.compose)).toEqual(shapesOf(<ComposeIcon />));
+  it.each([
+    { name: "chats", drawn: <ChatIcon weight="bold" /> },
+    { name: "chatsOn", drawn: <ChatIcon weight="fill" /> },
+    { name: "agent", drawn: <AgentIcon weight="bold" /> },
+    { name: "agentOn", drawn: <AgentIcon weight="fill" /> },
+    { name: "agents", drawn: <CompanyAgentsIcon /> },
+    { name: "drive", drawn: <FolderIcon weight="bold" /> },
+    { name: "driveOn", drawn: <FolderIcon weight="fill" /> },
+    { name: "compose", drawn: <ComposeIcon /> },
+  ] as const)("draws $name in the app as the page draws it, and only with shapes", ({ name, drawn }) => {
+    const icon = appIcon(name);
+    expect(paths(icon).length).toBeGreaterThan(0);
+    expect(paths(icon)).toEqual(pathsOf(drawn));
+    expect(icon).toMatch(/^<svg viewBox="0 0 24 24" fill="none">(?:<path [^<>]+\/>)+<\/svg>$/);
   });
 
-  it("sends icons made only of shapes, which is all the app accepts", () => {
-    for (const icon of Object.values(appIcons)) {
-      expect(icon).toMatch(
-        /^<svg viewBox="[\d ]+" fill="(?:none|currentColor)">(?:<(?:path|circle) [^<>]+\/>)+<\/svg>$/,
-      );
-      expect(icon.length).toBeLessThan(8000);
-    }
+  it("fills the icon of the place the person is in", () => {
+    const { items } = barForApp({ here: agentDestination, waiting: 0, name: (key) => translate("en", key) });
+    expect(items.every(({ icon, iconOn }) => iconOn && iconOn !== icon)).toBe(true);
   });
 });

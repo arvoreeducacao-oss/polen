@@ -1,5 +1,4 @@
 import {
-  ChatCircleTextIcon,
   ClockCounterClockwiseIcon,
   CodeIcon,
   DownloadSimpleIcon,
@@ -30,6 +29,7 @@ import { FileTile } from "../drive/tiles.tsx";
 import { ExportPage } from "../file/export-page.tsx";
 import { exportsOf } from "../file/file-exports.ts";
 import { GiveRow } from "../file/give-list.tsx";
+import { ChatIcon } from "../icons.tsx";
 import { ChoiceRow, OpenRow } from "../rows.tsx";
 import { useSheetPages } from "../sheet-pages.tsx";
 import { Sheet } from "../sheet.tsx";
@@ -110,7 +110,7 @@ function AboutLocal({ local, go }: { local: LibraryItem; go: (to: string) => voi
         <div className="ph-sheet-rows">
           {chat ? (
             <OpenRow
-              icon={ChatCircleTextIcon}
+              icon={ChatIcon}
               label={t("files.page.madeIn")}
               value={chat.title || t("chat.untitled")}
               onOpen={() => go(`/c/${chat.id}`)}

@@ -1,7 +1,7 @@
-import { RobotIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { useI18n } from "../../lib/i18n.tsx";
+import { CompanyAgentsIcon } from "../icons.tsx";
 import { PhoneRoom } from "../room.tsx";
 import { PhoneBlank, PhoneListError, PhoneListSkeleton } from "../states.tsx";
 import { companyAgentsPath } from "./parts.ts";
@@ -46,7 +46,7 @@ export function PhoneAgentMissing() {
   return (
     <PhoneRoom parent={companyAgentsPath}>
       <PhoneBlank
-        icon={<RobotIcon size={30} weight="bold" />}
+        icon={<CompanyAgentsIcon size={30} weight="bold" />}
         title={t("agents.notFound")}
         text={t("agents.notFoundHelp")}
       >

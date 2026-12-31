@@ -1,6 +1,5 @@
 import {
   CaretLeftIcon,
-  ChatCircleIcon,
   CheckCircleIcon,
   CodeIcon,
   HandIcon,
@@ -12,6 +11,7 @@ import { flushSync } from "react-dom";
 import type { Approval, ApprovalDecision } from "@polen/shared";
 import { alwaysChoice, approvalHeading, useDecision } from "../../components/approval-card.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
+import { ChatIcon } from "../icons.tsx";
 import { OpenRow } from "../rows.tsx";
 import { Sheet } from "../sheet.tsx";
 import { feel } from "../touch.ts";
@@ -69,7 +69,7 @@ function AnswersSheet({
             {approval.sessionAllowed ? (
               <OpenRow
                 acts
-                icon={ChatCircleIcon}
+                icon={ChatIcon}
                 label={t("approval.allowSession")}
                 line={t("phoneScreens.ask.sessionHelp")}
                 onOpen={() => {

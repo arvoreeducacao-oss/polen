@@ -1155,8 +1155,8 @@ button.ph-item {
   text-align: center;
 }
 
-:root[data-keyboard="open"] :is(.ph-dock, .glass-bar, .ph-veil),
-:root:has(.ph-pick-dock) .glass-bar {
+:root[data-keyboard="open"] :is(.ph-dock, .glass-dock, .ph-veil),
+:root:has(.ph-pick-dock) .glass-dock {
   display: none;
 }
 

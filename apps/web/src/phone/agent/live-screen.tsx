@@ -1,10 +1,4 @@
-import {
-  ArrowsOutSimpleIcon,
-  ChatCircleIcon,
-  HandPointingIcon,
-  LockSimpleIcon,
-  PauseIcon,
-} from "@phosphor-icons/react";
+import { ArrowsOutSimpleIcon, HandPointingIcon, LockSimpleIcon, PauseIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import type { AgentNow } from "@polen/shared";
@@ -19,6 +13,7 @@ import {
 } from "../../screens/agents/personal/api.ts";
 import { siteOf } from "../../screens/agents/personal/live-browser.tsx";
 import { useBrowserFrame, useGiveBack } from "../../screens/agents/personal/use-live-browser.ts";
+import { ChatIcon } from "../icons.tsx";
 import { PhoneRoom, RoomButton } from "../room.tsx";
 import { showToast } from "../toast.tsx";
 import { feel } from "../touch.ts";
@@ -188,7 +183,7 @@ function Live({ agent, conversationId, offline }: { agent: ReadyAgent; conversat
               void navigate(talk);
             }}
           >
-            <ChatCircleIcon size={22} weight="fill" aria-hidden="true" />
+            <ChatIcon size={22} weight="fill" aria-hidden="true" />
           </RoomButton>
         ) : null
       }

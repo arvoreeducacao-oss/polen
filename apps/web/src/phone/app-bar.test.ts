@@ -6,6 +6,7 @@ const item = (id: string) => ({ id, label: id, icon: "<svg></svg>" });
 const barOn = (active: string, badge?: number): AppBar => ({
   items: [{ ...item("chats"), ...(badge ? { badge } : {}) }, item("drive")],
   active,
+  action: item("new"),
 });
 
 const calls: string[] = [];
@@ -90,7 +91,8 @@ describe("the bar the app draws", () => {
     raise(barOn("drive"), (id) => chosen.push(id));
     await settled();
     touch("drive");
-    expect(chosen).toEqual(["drive", "drive"]);
+    touch("new");
+    expect(chosen).toEqual(["drive", "drive", "new"]);
     expect(calls).toEqual(["chats 0"]);
   });
 

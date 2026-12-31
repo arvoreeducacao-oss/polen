@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { AddressInfo } from "node:net";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished } from "vitest";
 import WebSocket from "ws";
 import * as Y from "yjs";
 import * as syncProtocol from "y-protocols/sync";
@@ -179,6 +179,10 @@ async function until(check: () => Promise<boolean> | boolean, timeoutMs = 4_000)
   }
 }
 
+async function untilSeen(client: Client, blockId: string): Promise<void> {
+  await until(() => client.doc.getXmlFragment(documentRoomFragmentName).toString().includes(`id="${blockId}"`));
+}
+
 async function itemOf(itemId: string): Promise<DriveItem> {
   return (await drive.call("ada", "GET", `/items/${itemId}`)).json as unknown as DriveItem;
 }
@@ -266,13 +270,17 @@ describe("versions written by a document room", () => {
     const identity = await seeded(item);
     await running.close();
     await start(60_000);
+    onTestFinished(async () => {
+      await running.close();
+      await start(150);
+    });
     const ada = connect("ada", item.id, identity);
     const grace = connect("grace", item.id, identity);
     await Promise.all([ada.synced, grace.synced]);
     writeBlock(ada.doc, { id: "budget", words: "Budget: 2k" });
-    await new Promise((resolve) => setTimeout(resolve, 80));
+    await untilSeen(grace, "budget");
     writeBlock(grace.doc, { id: "venue1", words: "Venue: the north hall" });
-    await new Promise((resolve) => setTimeout(resolve, 80));
+    await untilSeen(ada, "venue1");
     expect((await itemOf(item.id)).currentVersion).toBe(1);
     ada.socket.close();
     grace.socket.close();
@@ -281,8 +289,6 @@ describe("versions written by a document room", () => {
     expect(versions).toHaveLength(2);
     expect(versions[0]).toMatchObject({ number: 2, author: { id: await drive.personId("grace") } });
     expect((await savedBlocks(item.id, 2)).blocks.map((block) => block.id)).toEqual(["intro1", "budget", "venue1"]);
-    await running.close();
-    await start(150);
   });
 
   it("writes nothing for a viewer or when nothing changed", async () => {

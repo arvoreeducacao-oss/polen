@@ -38,25 +38,55 @@
   --glass-pin-ring: #302e29;
 }
 
-.glass-bar {
+.glass-dock {
   position: fixed;
   z-index: 22;
   right: 14px;
   bottom: calc(max(env(safe-area-inset-bottom), 14px) - 2px);
   left: 14px;
+  display: flex;
+  gap: 10px;
   max-width: 520px;
   height: var(--glass-bar-height);
   margin: 0 auto;
-  padding: 7px;
-  border-radius: 34px;
-  box-shadow: 0 14px 34px var(--glass-drop);
-  touch-action: none;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
 
-.glass-bar::before {
+.glass-bar,
+.glass-bar-action {
+  position: relative;
+  border-radius: calc(var(--glass-bar-height) / 2);
+  box-shadow: 0 14px 34px var(--glass-drop);
+}
+
+.glass-bar {
+  flex: 1;
+  min-width: 0;
+  padding: 7px;
+  touch-action: none;
+}
+
+.glass-bar-action {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--glass-bar-height);
+  color: var(--glass-ink-on);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.glass-bar-action:active {
+  transform: scale(1.06);
+}
+
+.glass-bar-action > * {
+  position: relative;
+}
+
+.glass-bar::before,
+.glass-bar-action::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -117,7 +147,8 @@
   font-weight: 640;
 }
 
-.glass-bar-item:focus-visible {
+.glass-bar-item:focus-visible,
+.glass-bar-action:focus-visible {
   outline: 2px solid var(--glass-ink-on);
   outline-offset: -2px;
 }
@@ -177,7 +208,7 @@
   left: 50%;
   min-width: 17px;
   height: 17px;
-  margin-left: 5px;
+  margin-left: 9px;
   padding: 0 4px;
   border-radius: 9px;
   background: var(--glass-pin);
@@ -191,15 +222,27 @@
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-bar::before {
+  .glass-bar::before,
+  .glass-bar-action::before {
     background: var(--glass-solid);
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .glass-bar::before {
+  .glass-bar::before,
+  .glass-bar-action::before {
     background: var(--glass-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-bar-action {
+    transition: none;
+  }
+
+  .glass-bar-action:active {
+    transform: none;
   }
 }

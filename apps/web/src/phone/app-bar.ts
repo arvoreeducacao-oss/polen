@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
 import { onLayersChanged, openLayers } from "./back-guard.tsx";
 
-export type AppBarItem = { id: string; label: string; icon: string; iconOn?: string; badge?: number };
-export type AppBar = { items: AppBarItem[]; active: string | null };
+export type AppBarAction = { id: string; label: string; icon: string };
+export type AppBarItem = AppBarAction & { iconOn?: string; badge?: number };
+export type AppBar = { items: AppBarItem[]; active: string | null; action?: AppBarAction };
 
 declare global {
   interface Window {

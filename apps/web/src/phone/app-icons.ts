@@ -1,26 +1,69 @@
-import { rastroGrain, rastroTrail } from "@polen/shared/brand";
+export type IconName = "chats" | "chatsOn" | "agent" | "agentOn" | "agents" | "drive" | "driveOn" | "compose";
+export type IconPath = { d: string; line?: number; solid?: boolean; holes?: boolean };
 
-export const composeBox = "M12.2 4H9a5 5 0 0 0-5 5v6a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5v-3.2";
-export const composePen =
-  "M18.4 3.2a1.7 1.7 0 0 1 2.4 2.4l-7.9 7.9a2 2 0 0 1-.9.5l-2.3.6a.25.25 0 0 1-.3-.3l.6-2.3a2 2 0 0 1 .5-.9z";
+const line = (d: string): IconPath => ({ d, line: 2 });
+const solid = (d: string): IconPath => ({ d, solid: true });
 
-function solid(path: string): string {
-  return `<svg viewBox="0 0 256 256" fill="currentColor"><path d="${path}"/></svg>`;
+export const iconPaths: Record<IconName, IconPath[]> = {
+  chats: [
+    line(
+      "M9.40 8.40A6.1 6.1 0 1 1 6.69 19.96L4.57 20.56A0.76 0.76 0 0 1 3.64 19.63L3.94 17.21A6.1 6.1 0 0 1 9.40 8.40z",
+    ),
+    line("M11.28 5.39A5.1 5.1 0 1 1 18.48 12.47"),
+  ],
+  chatsOn: [
+    solid(
+      "M9.40 7.40A7.1 7.1 0 1 1 6.24 20.86L3.78 21.55A0.89 0.89 0 0 1 2.69 20.47L3.04 17.66A7.1 7.1 0 0 1 9.40 7.40z",
+    ),
+    solid("M9.97 5.62A6.1 6.1 0 1 1 18.27 13.78A8.9 8.9 0 0 0 9.97 5.62z"),
+  ],
+  agent: [
+    line("M12 3.8a8.2 8.2 0 1 0 0 16.4a8.2 8.2 0 0 0 0-16.4z"),
+    solid("M10 9.2a1 1 0 0 1 1 1v2.2a1 1 0 0 1-2 0v-2.2a1 1 0 0 1 1-1z"),
+    solid("M14.6 9.2a1 1 0 0 1 1 1v2.2a1 1 0 0 1-2 0v-2.2a1 1 0 0 1 1-1z"),
+  ],
+  agentOn: [
+    {
+      d: "M12 2.8a9.2 9.2 0 1 0 0 18.4a9.2 9.2 0 0 0 0-18.4zM10.15 8.3a1.15 1.15 0 0 1 1.15 1.15v2.5a1.15 1.15 0 0 1-2.3 0v-2.5a1.15 1.15 0 0 1 1.15-1.15zM15.35 8.3a1.15 1.15 0 0 1 1.15 1.15v2.5a1.15 1.15 0 0 1-2.3 0v-2.5a1.15 1.15 0 0 1 1.15-1.15z",
+      solid: true,
+      holes: true,
+    },
+  ],
+  agents: [
+    {
+      d: "M9.5 7.6a7.2 7.2 0 1 0 0 14.4a7.2 7.2 0 0 0 0-14.4zM8.35 12a.95.95 0 0 1 .95.95v2a.95.95 0 0 1-1.9 0v-2a.95.95 0 0 1 .95-.95zM12.45 12a.95.95 0 0 1 .95.95v2a.95.95 0 0 1-1.9 0v-2a.95.95 0 0 1 .95-.95z",
+      solid: true,
+      holes: true,
+    },
+    solid("M11 6A5.7 5.7 0 1 1 18.3 13.3 9.1 9.1 0 0 0 11 6z"),
+  ],
+  drive: [
+    line(
+      "M4 8.7a4 4 0 0 1 4-4h1.5c1 0 1.95.4 2.65 1.1l.55.55c.4.4.95.65 1.5.65H16a4 4 0 0 1 4 4v4.2a4.2 4.2 0 0 1-4.2 4.2H8.2A4.2 4.2 0 0 1 4 15.2z",
+    ),
+    line("M4.6 11.2h14.8"),
+  ],
+  driveOn: [
+    solid("M3 10V8.7a5 5 0 0 1 5-5h1.5c1.26 0 2.47.5 3.36 1.4l.55.54c.2.23.5.36.79.36H16a5 5 0 0 1 4.9 4z"),
+    solid("M3 11.9h18v3.3a5.2 5.2 0 0 1-5.2 5.2H8.2A5.2 5.2 0 0 1 3 15.2z"),
+  ],
+  compose: [
+    line("M12.2 4H9a5 5 0 0 0-5 5v6a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5v-3.2"),
+    {
+      d: "M18.4 3.2a1.7 1.7 0 0 1 2.4 2.4l-7.9 7.9a2 2 0 0 1-.9.5l-2.3.6a.25.25 0 0 1-.3-.3l.6-2.3a2 2 0 0 1 .5-.9z",
+      solid: true,
+      line: 1,
+    },
+  ],
+};
+
+function pathText({ d, line, solid, holes }: IconPath): string {
+  const stroke = line
+    ? ` stroke="currentColor" stroke-width="${line}" stroke-linecap="round" stroke-linejoin="round"`
+    : "";
+  return `<path d="${d}" fill="${solid ? "currentColor" : "none"}"${holes ? ' fill-rule="evenodd"' : ""}${stroke}/>`;
 }
 
-export const appIcons = {
-  chats: solid(
-    "M128,20A108,108,0,0,0,31.85,177.23L21,209.66A20,20,0,0,0,46.34,235l32.43-10.81A108,108,0,1,0,128,20Zm0,192a84,84,0,0,1-42.06-11.27,12,12,0,0,0-6-1.62,12.1,12.1,0,0,0-3.8.62l-29.79,9.93,9.93-29.79a12,12,0,0,0-1-9.81A84,84,0,1,1,128,212Z",
-  ),
-  chatsOn: solid(
-    "M232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Z",
-  ),
-  agent: `<svg viewBox="10 5 84 84" fill="none"><path d="${rastroTrail}" stroke="currentColor" stroke-width="8.6" stroke-linecap="round"/><circle cx="${rastroGrain.cx}" cy="${rastroGrain.cy}" r="9.5" fill="currentColor"/></svg>`,
-  drive: solid(
-    "M216,68H133.39l-26-29.29a20,20,0,0,0-15-6.71H40A20,20,0,0,0,20,52V200.62A19.41,19.41,0,0,0,39.38,220H216.89A19.13,19.13,0,0,0,236,200.89V88A20,20,0,0,0,216,68ZM44,56H90.61l10.67,12H44ZM212,196H44V92H212Z",
-  ),
-  driveOn: solid(
-    "M216,72H131.31L104,44.69A15.88,15.88,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.41,15.41,0,0,0,39.39,216h177.5A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40Z",
-  ),
-  compose: `<svg viewBox="0 0 24 24" fill="none"><path d="${composeBox}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="${composePen}" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>`,
-} as const;
+export function appIcon(name: IconName): string {
+  return `<svg viewBox="0 0 24 24" fill="none">${iconPaths[name].map(pathText).join("")}</svg>`;
+}

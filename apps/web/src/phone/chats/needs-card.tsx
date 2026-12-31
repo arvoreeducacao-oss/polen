@@ -2,10 +2,10 @@ import { CaretRightIcon, ChatCircleTextIcon, HandIcon, PlugsConnectedIcon, Wavef
 import { useState } from "react";
 import { Link } from "react-router";
 import { agentVoicePath } from "@polen/shared";
-import { RastroSeal } from "../../components/rastro.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { CallButton } from "../call/call-button.tsx";
-import { useAppCalls } from "../call/use-call.ts";
+import { useCanCall } from "../call/use-call.ts";
+import { AgentIcon } from "../icons.tsx";
 import type { NeedsYouItem } from "../needs-you.ts";
 import { feel } from "../touch.ts";
 import { NotifyLine } from "./notify-line.tsx";
@@ -13,8 +13,7 @@ import { NotifyLine } from "./notify-line.tsx";
 const closedRows = 3;
 
 function NeedsLead({ from }: { from: NeedsYouItem["from"] }) {
-  if (from === "agent") return <RastroSeal size={40} radius={999} />;
-  const Shape = from === "question" ? ChatCircleTextIcon : HandIcon;
+  const Shape = from === "agent" ? AgentIcon : from === "question" ? ChatCircleTextIcon : HandIcon;
   return (
     <span className="ph-tile" aria-hidden="true">
       <Shape size={22} weight="fill" />
@@ -57,7 +56,7 @@ function ConnectRow({ connect }: { connect: ConnectNeed }) {
 
 function TalkButton() {
   const { t } = useI18n();
-  if (useAppCalls()) return <CallButton hero />;
+  if (useCanCall()) return <CallButton hero />;
   return (
     <Link
       className="ph-bt round"
