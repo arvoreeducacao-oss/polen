@@ -1,3 +1,20 @@
+.ph-settings-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 var(--ph-gutter) 16px;
+}
+
+.ph-settings-person p {
+  margin: 0;
+}
+
+.ph-av.ph-av-big {
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+}
+
 .ph-settings-groups {
   display: grid;
   gap: 12px;

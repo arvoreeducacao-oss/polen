@@ -70,6 +70,17 @@ describe("the list of settings on the phone", () => {
     expect(html).toContain('href="/settings/browser"');
   });
 
+  it("starts with the person and says whether the computer is on", () => {
+    const html = render("/settings", <PhoneSettingsScreen />, (client) => {
+      client.setQueryData(companyKeys.me, {
+        company: { name: "Northwind" },
+        person: { id: "per_iara", name: "Iara Teles", role: "member" },
+      });
+    });
+    expect(html).toContain("Iara Teles");
+    expect(html).toContain("Computer on");
+  });
+
   it("names the company only for who belongs to one, and tells an admin what waits", () => {
     expect(render("/settings", <PhoneSettingsScreen />)).not.toContain("/settings/company");
     const admin = render("/settings", <PhoneSettingsScreen />, (client) => {

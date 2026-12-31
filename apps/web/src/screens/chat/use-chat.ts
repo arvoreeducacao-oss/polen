@@ -14,7 +14,6 @@ import { answerInWriting } from "../../lib/open-question.ts";
 import { handoffText, pendingView, type PendingTurn } from "../../lib/pending-turn.ts";
 import { keys, useModels, useSavePreferences } from "../../lib/queries.ts";
 import { useStickToBottom } from "../../lib/stick-to-bottom.ts";
-import { useNewChatPath } from "../../phone/new-chat.ts";
 import { useConversationApprovals } from "../approvals/pending.ts";
 import { useAttachFolder } from "../code/folder-attach.tsx";
 import { useNoAi } from "../connect/no-ai.tsx";
@@ -56,7 +55,6 @@ export function groupRows(messages: Message[]): ChatRow[] {
 export function useChat(conversationId: string | undefined) {
   const { t } = useI18n();
   const navigate = useNavigate();
-  const newChat = useNewChatPath();
   const location = useLocation();
   const client = useQueryClient();
   const conversation = useConversation(conversationId);
@@ -113,8 +111,7 @@ export function useChat(conversationId: string | undefined) {
   }, [limitHit, client]);
 
   if (conversation.isLoading) return { state: "loading" } as const;
-  if (conversation.error instanceof ApiError && conversation.error.status === 404)
-    return { state: "missing", newChat } as const;
+  if (conversation.error instanceof ApiError && conversation.error.status === 404) return { state: "missing" } as const;
   if (offline && conversation.error instanceof ApiError && conversation.error.status === 0)
     return { state: "offline" } as const;
   if (conversation.error || !data)
@@ -242,7 +239,7 @@ export function useChat(conversationId: string | undefined) {
       onDismissHint: (code: TurnHintCode) => void api.dismissHint(id, message.id, code).catch(() => undefined),
       onAsk: free ? say : undefined,
       onContinue: free && latest ? () => say(t("chat.stepLimitAsk")) : undefined,
-      onNewChat: latest ? () => navigate(newChat) : undefined,
+      onNewChat: latest ? () => navigate("/") : undefined,
     };
   };
 
@@ -280,7 +277,6 @@ export function useChat(conversationId: string | undefined) {
     continueAfterLimit: (option: ModelOption | null) => void continueAfterLimit(option),
     userProps,
     assistantProps,
-    newChat,
     markdownFile,
     exportMarkdown: () => downloadFile(markdownFile()),
     shareTarget: shareTargetOf(data.conversation, data.messages, title),

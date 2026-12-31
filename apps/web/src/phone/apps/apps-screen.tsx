@@ -11,7 +11,6 @@ import { useLibraryItems } from "../../screens/files/library-data.tsx";
 import { driveIsShown } from "../../screens/files/places.ts";
 import { queryWords } from "../../screens/search/merge.ts";
 import { useBackCloses } from "../back-guard.tsx";
-import { newChatPath } from "../destinations.ts";
 import { useDriveActions, type DriveActions } from "../drive/drive-actions.tsx";
 import { DriveOffline, DriveSection, DriveSkeleton } from "../drive/drive-parts.tsx";
 import { FileRows } from "../drive/file-list.tsx";
@@ -207,7 +206,7 @@ export function PhoneAppsScreen() {
           >
             <MagnifyingGlassIcon size={22} weight="bold" aria-hidden="true" />
           </button>
-          <Link to={newChatPath} aria-label={t("apps.page.ask")} onClick={() => feel("tap")}>
+          <Link to="/" aria-label={t("apps.page.ask")} onClick={() => feel("tap")}>
             <PlusIcon size={22} weight="bold" aria-hidden="true" />
           </Link>
         </div>
@@ -231,7 +230,7 @@ export function PhoneAppsScreen() {
           title={t("apps.page.empty")}
           text={t("apps.page.emptyHelp")}
         >
-          <Link className="ph-bt go" to={newChatPath} onClick={() => feel("tap")}>
+          <Link className="ph-bt go" to="/" onClick={() => feel("tap")}>
             {t("apps.page.ask")}
           </Link>
         </PhoneBlank>

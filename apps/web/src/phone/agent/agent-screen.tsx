@@ -9,7 +9,8 @@ import { AgentArtifactAside, useOpenArtifact } from "../../screens/agents/person
 import { ThemeRemoved } from "../../screens/agents/personal/themes.tsx";
 import { useUndo } from "../../screens/agents/personal/use-undo.ts";
 import { FileSheet } from "../file/file-sheet.tsx";
-import { AccountButton, PhoneTop } from "../phone-top.tsx";
+import { MenuOpener } from "../menu/menu-opener.tsx";
+import { PhoneTop } from "../phone-top.tsx";
 import { PhoneBlank, PhoneListError } from "../states.tsx";
 import { feel } from "../touch.ts";
 import { PhoneAgentLoading } from "./agent-loading.tsx";
@@ -125,7 +126,7 @@ export function PhoneAgentScreen() {
         />
       </WithBar>
     );
-  if (agent.isLoading) return <PhoneAgentLoading account={<AccountButton />} />;
+  if (agent.isLoading) return <PhoneAgentLoading menu={<MenuOpener />} />;
   return (
     <WithBar>
       <PhoneListError

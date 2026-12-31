@@ -272,7 +272,7 @@ function ChatMenuSheet({ chat, onShare, onClose }: { chat: Chat; onShare: () => 
                   row: t("nav.newChat"),
                   onPress: () => {
                     feel("tap");
-                    closeThen(() => void navigate(chat.newChat));
+                    closeThen(() => void navigate("/"));
                   },
                 },
               ]

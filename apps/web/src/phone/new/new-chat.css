@@ -1,0 +1,103 @@
+.ph-opening {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 0 var(--ph-gutter);
+  text-align: center;
+}
+
+.ph-notice + .ph-opening,
+.ph-note + .ph-opening {
+  min-height: 60%;
+}
+
+.ph-opening .rastro {
+  flex: none;
+  overflow: visible;
+}
+
+.ph-opening .rastro-trail {
+  fill: none;
+  stroke: var(--ph-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ph-opening .rastro-grain {
+  fill: var(--accent);
+}
+
+.ph-screen .ph-opening h1 {
+  margin-top: 18px;
+  font-size: 30px;
+  font-weight: 680;
+  letter-spacing: -0.022em;
+  line-height: 38px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ph-screen .ph-opening-line {
+  max-width: 320px;
+  margin-top: 6px;
+  color: var(--ph-ink2);
+  font-size: 15px;
+  line-height: 21px;
+  text-wrap: balance;
+}
+
+.ph-opening-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  height: 44px;
+  margin-top: 14px;
+  padding: 0 12px 0 16px;
+  border-radius: 22px;
+  background: var(--ph-card);
+  box-shadow: inset 0 0 0 0.5px var(--ph-hair);
+  color: var(--ph-ink);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.ph-opening-pill:active {
+  background: var(--ph-tile);
+}
+
+.ph-starts {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: 0 calc(-1 * max(14px, (100vw - 520px) / 2));
+  padding: 0 max(14px, calc((100vw - 520px) / 2)) 8px;
+  scrollbar-width: none;
+}
+
+.ph-starts::-webkit-scrollbar,
+:root[data-keyboard="open"] .ph-starts {
+  display: none;
+}
+
+.ph-screen button.ph-start {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px 0 14px;
+  border-radius: 22px;
+  background: var(--ph-tile);
+  color: var(--ph-ink);
+  font-size: 15px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.ph-screen button.ph-start:active {
+  background: var(--ph-row);
+}

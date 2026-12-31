@@ -34,7 +34,6 @@ import { ConversationMenu, ConversationRename } from "./conversation-menu.tsx";
 import { ConversationProjectDialog } from "./conversation-project-dialog.tsx";
 import { menuPointOf, type MenuPoint } from "./pointer-menu.tsx";
 import { releasePollen } from "./pollen-burst.tsx";
-import { useNewChatPath } from "../phone/new-chat.ts";
 import { RastroSeal } from "./rastro.tsx";
 import { SidebarPins } from "./sidebar-pins.tsx";
 import { SidebarResizeHandle } from "./sidebar-resize.tsx";
@@ -61,7 +60,6 @@ function RecentText({ title, folder }: { title: string; folder: ConversationFold
 export function Sidebar({ overlay = false }: { overlay?: boolean }) {
   const { t, plural } = useI18n();
   const navigate = useNavigate();
-  const newChat = useNewChatPath();
   const { conversationId } = useParams();
   const recents = useRecentConversations();
   const scheduled = useScheduledConversationIds();
@@ -196,7 +194,7 @@ export function Sidebar({ overlay = false }: { overlay?: boolean }) {
           aria-label={t("nav.newChat")}
           onClick={(event) => {
             releasePollen(event.currentTarget.querySelector<HTMLElement>(".plus") ?? event.currentTarget);
-            navigate(newChat);
+            navigate("/");
           }}
         >
           <span className="plus">

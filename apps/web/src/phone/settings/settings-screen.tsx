@@ -14,6 +14,7 @@ import { connectionName } from "../connection-name.ts";
 import { PhoneRoom } from "../room.tsx";
 import { GoRow, OpenRow } from "../rows.tsx";
 import { Sheet } from "../sheet.tsx";
+import { PersonHead } from "./person-head.tsx";
 import { settingsGroups } from "./settings-places.ts";
 import "./settings.css";
 
@@ -111,6 +112,7 @@ export function PhoneSettingsScreen() {
   return (
     <PhoneRoom>
       <h1 className="ph-room-name">{t("settings.title")}</h1>
+      <PersonHead />
       <nav className="ph-settings-groups" aria-label={t("settings.title")}>
         {settingsGroups(links).map((group) => (
           <div key={group[0]?.page} className="ph-group">

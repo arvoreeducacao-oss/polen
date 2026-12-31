@@ -6,19 +6,14 @@ import "./glass-bar.css";
 export type GlassBarItem = {
   id: string;
   label: string;
-  name?: string;
-  count?: number;
   to: string;
   icon: (on: boolean) => ReactNode;
 };
 
-export type GlassBarAction = { label: string; to: string; icon: ReactNode; onPick: () => void };
-
-function Face({ item: { label, count = 0, icon }, on }: { item: GlassBarItem; on: boolean }) {
+function Face({ item: { label, icon }, on }: { item: GlassBarItem; on: boolean }) {
   return (
     <>
       {icon(on)}
-      {count > 0 ? <span className="glass-bar-count">{count > 99 ? "99+" : count}</span> : null}
       <span>{label}</span>
     </>
   );
@@ -28,14 +23,12 @@ export function GlassBar({
   label,
   items,
   active,
-  action,
   onPick,
   onStep,
 }: {
   label: string;
   items: readonly GlassBarItem[];
   active: string;
-  action?: GlassBarAction;
   onPick: (id: string, dragged: boolean) => void;
   onStep: () => void;
 }) {
@@ -84,7 +77,6 @@ export function GlassBar({
               to={item.to}
               className="glass-bar-item"
               aria-current={item.id === active ? "page" : undefined}
-              aria-label={item.name}
               draggable={false}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -106,17 +98,6 @@ export function GlassBar({
           </div>
         </div>
       </nav>
-      {action ? (
-        <Link
-          to={action.to}
-          className="glass-bar-action"
-          aria-label={action.label}
-          draggable={false}
-          onClick={action.onPick}
-        >
-          {action.icon}
-        </Link>
-      ) : null}
     </div>
   );
 }

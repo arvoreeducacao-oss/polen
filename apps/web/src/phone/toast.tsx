@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 
 export type Toast = { id: number; text: string; action?: { label: string; run: () => void } };
 
@@ -39,7 +40,7 @@ export function ToastHost() {
     const timer = window.setTimeout(() => hideToast(toast.id), toast.action ? shownWithActionMs : shownMs);
     return () => window.clearTimeout(timer);
   }, [toast]);
-  return (
+  return createPortal(
     <div className="ph-toasts" role="status" aria-live="polite">
       {toast ? (
         <div key={toast.id} className="ph-toast ph-glass">
@@ -58,6 +59,7 @@ export function ToastHost() {
           ) : null}
         </div>
       ) : null}
-    </div>
+    </div>,
+    document.body,
   );
 }

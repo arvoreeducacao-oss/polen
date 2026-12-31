@@ -1,6 +1,6 @@
 import { CompassIcon, LockKeyIcon } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link, Navigate, Outlet, createBrowserRouter, useLocation, useNavigate } from "react-router";
 import { thisComputerQuestionPath, thisComputerSettingsPath } from "@polen/shared";
 import type { Locale } from "@polen/shared/i18n";
@@ -46,7 +46,6 @@ import { PhoneOnboarding } from "./screens/phone/phone-onboarding.tsx";
 import { PhoneShell, PhoneShellSkeleton } from "./phone/phone-shell.tsx";
 import { useAppliedPhoneScreens, usePhoneScreens } from "./phone/phone-screens.ts";
 import { HomeRoute, NewChatRoute, SearchRoute } from "./phone/routes.tsx";
-import { useNewChatPath } from "./phone/new-chat.ts";
 
 function SignedOut() {
   const { t } = useI18n();
@@ -70,7 +69,7 @@ function Shell() {
   const recent = useRecentConversations();
   const screensFullPage = useScreensFullPage();
   const phoneScreens = usePhoneScreens();
-  const newChat = useNewChatPath();
+  const page = useRef<HTMLDivElement>(null);
   const owner = me.data ? (me.data.person?.sub ?? me.data.mode) : null;
 
   useEffect(() => {
@@ -88,7 +87,7 @@ function Shell() {
       if (!(event.metaKey || event.ctrlKey)) return;
       if (isNewChatKey(event)) {
         event.preventDefault();
-        navigate(newChat);
+        navigate("/");
       }
       if (event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -97,7 +96,7 @@ function Shell() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [navigate, newChat]);
+  }, [navigate]);
 
   if (me.isLoading && !waking) return phoneScreens ? <PhoneShellSkeleton /> : <ShellSkeleton />;
   if (me.error instanceof ApiError && me.error.status === 401) return <SignedOut />;
@@ -121,13 +120,13 @@ function Shell() {
 
   return (
     <LayoutProvider>
-      <div className={screensFullPage ? "app full-page" : "app"}>
+      <div ref={page} className={screensFullPage ? "app full-page" : "app"}>
         <WaitingNotice />
         {phoneScreens ? null : <Sidebar overlay={screensFullPage} />}
         <Outlet />
         <AnalysisRunner />
         <PhoneOnboarding />
-        {phoneScreens ? <PhoneShell /> : null}
+        {phoneScreens ? <PhoneShell page={page} /> : null}
       </div>
     </LayoutProvider>
   );

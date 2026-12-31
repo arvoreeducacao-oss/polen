@@ -11,15 +11,19 @@ function greetingKey(): "home.greeting.morning" | "home.greeting.afternoon" | "h
   return "home.greeting.evening";
 }
 
+export function useGreeting(): string {
+  const { t } = useI18n();
+  const name = usePreferences().data?.name;
+  const greeting = t(greetingKey());
+  return name ? t("home.greetingNamed", { greeting, name }) : greeting;
+}
+
 export function HomeHead() {
   const { t } = useI18n();
-  const preferences = usePreferences();
-  const name = preferences.data?.name;
-  const greeting = t(greetingKey());
   return (
     <div className="home-head">
       <div className="home-head-text">
-        <p className="home-hello">{name ? t("home.greetingNamed", { greeting, name }) : greeting}</p>
+        <p className="home-hello">{useGreeting()}</p>
         <h1 className="home-greeting">
           <RichText template={t("home.headline")} parts={{ verb: <strong>{t("home.headlineVerb")}</strong> }} />
         </h1>

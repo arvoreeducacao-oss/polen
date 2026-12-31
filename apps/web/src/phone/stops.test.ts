@@ -37,21 +37,21 @@ describe("halfOf", () => {
 describe("speedOf", () => {
   it("reads only how the finger moved right before it let go", () => {
     const touches = [
-      { y: 0, at: 0 },
-      { y: 300, at: 200 },
-      { y: 304, at: 500 },
-      { y: 310, at: 560 },
+      { place: 0, at: 0 },
+      { place: 300, at: 200 },
+      { place: 304, at: 500 },
+      { place: 310, at: 560 },
     ];
     expect(speedOf(touches)).toBeCloseTo(0.1);
   });
 
   it("has no speed for a tap", () => {
     expect(speedOf([])).toBe(0);
-    expect(speedOf([{ y: 10, at: 5 }])).toBe(0);
+    expect(speedOf([{ place: 10, at: 5 }])).toBe(0);
     expect(
       speedOf([
-        { y: 10, at: 5 },
-        { y: 40, at: 5 },
+        { place: 10, at: 5 },
+        { place: 40, at: 5 },
       ]),
     ).toBe(0);
   });

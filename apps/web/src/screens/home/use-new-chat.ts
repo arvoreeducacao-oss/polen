@@ -20,8 +20,7 @@ import { useComposeLink } from "./compose-link.ts";
 export function useNewChat({
   projectId = null,
   projectModel = null,
-  replacesPage = false,
-}: { projectId?: string | null; projectModel?: ModelSelection | null; replacesPage?: boolean } = {}) {
+}: { projectId?: string | null; projectModel?: ModelSelection | null } = {}) {
   const navigate = useNavigate();
   const client = useQueryClient();
   const models = useModels();
@@ -72,7 +71,7 @@ export function useNewChat({
       incognito,
       ...(projectId && !incognito ? { projectId } : {}),
     });
-    navigate(`/c/${conversation.id}`, { replace: replacesPage, state: { pendingText: input.text } });
+    navigate(`/c/${conversation.id}`, { state: { pendingText: input.text } });
     try {
       const sent = await api.send(conversation.id, {
         text: input.text,
@@ -111,7 +110,7 @@ export function useNewChat({
       void client.invalidateQueries({ queryKey: codeKeys.sessions });
       void client.invalidateQueries({ queryKey: keys.conversations("recent") });
       if (projectId) void client.invalidateQueries({ queryKey: projectKeys.all });
-      navigate(`/c/${result.session.id}`, { replace: replacesPage });
+      navigate(`/c/${result.session.id}`);
     } catch (caught) {
       setCodeError(caught instanceof ApiError ? caught.code : "unknown");
       throw caught;

@@ -19,6 +19,7 @@ import { PhoneAgentsLoading } from "../../phone/agents/frame.tsx";
 import { agentParts, companyAgentsPath } from "../../phone/agents/parts.ts";
 import { CallStage } from "../../phone/call/call-stage.tsx";
 import { useAppCalls, useAppMayCall, useCallNow } from "../../phone/call/use-call.ts";
+import { MenuOpener } from "../../phone/menu/menu-opener.tsx";
 import { usePhoneScreens } from "../../phone/phone-screens.ts";
 import { PersonalAgentSkeleton } from "./personal/agent-skeleton.tsx";
 import { useAgentVoice } from "./voice/api.ts";
@@ -39,7 +40,7 @@ const AgentCallScreen = lazyNamed(() => import("../../phone/call/call-screen.tsx
 type PersonalMode = "all" | "subject" | "theme" | "list";
 
 const phonePages: Record<PersonalMode, { loading: ReactNode; screen: ReactNode }> = {
-  all: { loading: <PhoneAgentLoading />, screen: <PhoneAgentScreen /> },
+  all: { loading: <PhoneAgentLoading menu={<MenuOpener />} />, screen: <PhoneAgentScreen /> },
   list: { loading: <PhoneSubjectsLoading />, screen: <PhoneSubjectsScreen /> },
   subject: { loading: <InsideLoading />, screen: <PhoneSubjectScreen /> },
   theme: { loading: <InsideLoading />, screen: <PhoneThemeScreen /> },

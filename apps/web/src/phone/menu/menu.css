@@ -1,0 +1,235 @@
+.ph-menu-opener {
+  position: relative;
+}
+
+.ph-screen .ph-menu-opener:disabled {
+  opacity: 1;
+}
+
+.ph-menu-opener-count {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--ph-pin);
+  box-shadow: 0 0 0 2px var(--ph-page);
+  color: var(--ph-pin-ink);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  text-align: center;
+}
+
+:root[data-phone-screens] .app :is(.main.ph-screen, .ph-room-scroll) {
+  touch-action: pan-y pinch-zoom;
+}
+
+:root[data-phone-menu] {
+  background: var(--ph-under);
+}
+
+:root[data-phone-menu] .app {
+  position: relative;
+  z-index: 1;
+  border-radius: 44px;
+  box-shadow:
+    0 0 0 1px var(--ph-rim),
+    -4px 0 18px var(--ph-drop);
+  will-change: transform;
+}
+
+.ph-page-veil {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  visibility: hidden;
+  background: var(--ph-page-veil);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[data-phone-menu] .ph-page-veil {
+  visibility: visible;
+}
+
+.ph-under {
+  --ph-under-width: min(84.6vw, 360px);
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  visibility: hidden;
+  height: var(--ph-height, 100dvh);
+  outline: none;
+  background: var(--ph-under);
+  color: var(--ph-ink);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+:root[data-phone-menu] .ph-under {
+  visibility: visible;
+}
+
+.ph-under-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--ph-under-width);
+  height: 100%;
+}
+
+.ph-screen button.ph-under-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--ph-under-width);
+  padding: 0;
+}
+
+.ph-screen .ph-under-name {
+  flex: none;
+  padding: calc(env(safe-area-inset-top) + 9px) var(--ph-gutter) 14px;
+  font-size: 26px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 34px;
+}
+
+.ph-under-list {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  padding-bottom: 14px;
+  touch-action: pan-y;
+}
+
+.ph-under-list ul {
+  list-style: none;
+}
+
+.ph-under-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 32px;
+  margin: 0;
+  padding: 0 var(--ph-gutter) 4px;
+  color: var(--ph-ink3);
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 18px;
+}
+
+:is(.ph-screen, .ph-layer) .ph-under-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--ph-gutter);
+  color: var(--ph-ink);
+  font-size: 16px;
+  font-weight: 450;
+}
+
+:is(.ph-screen, .ph-layer) .ph-under-row.strong {
+  font-weight: 550;
+}
+
+:is(.ph-screen, .ph-layer) .ph-under-row.quiet {
+  color: var(--ph-ink3);
+  font-size: 15px;
+}
+
+.ph-under-row > svg {
+  flex: none;
+}
+
+:is(a, button).ph-under-row:active {
+  background: var(--ph-fill2);
+}
+
+:is(a, button).ph-under-row:focus-visible {
+  outline-offset: -3px;
+}
+
+.ph-under-end {
+  flex: none;
+  max-width: 44%;
+  color: var(--ph-ink3);
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.ph-under-list .ph-hero {
+  padding: 8px var(--ph-gutter) 12px;
+}
+
+.ph-under-foot {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 0 14px max(calc(env(safe-area-inset-bottom) + 4px), 14px);
+}
+
+.ph-under-foot::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 22px;
+  background: linear-gradient(transparent, var(--ph-under));
+  pointer-events: none;
+}
+
+.ph-screen .ph-under-round,
+.ph-screen .ph-under-find {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--ph-under-tile);
+  color: var(--ph-ink);
+}
+
+.ph-screen .ph-under-find {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  padding: 0 16px;
+  color: var(--ph-ink2);
+  font-size: 16px;
+}
+
+.ph-screen .ph-under-round.go {
+  background: var(--ph-action);
+  color: var(--ph-on-action);
+}
+
+:is(.ph-under-round, .ph-under-find):active {
+  filter: brightness(0.92);
+}
+
+.ph-under-layer .ph-lift {
+  right: auto;
+  left: 8px;
+  width: calc(min(84.6vw, 360px) - 16px);
+}
+
+.ph-under-layer .ph-lift .ph-under-row {
+  padding: 0 8px;
+}

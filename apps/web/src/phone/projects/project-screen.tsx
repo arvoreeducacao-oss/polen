@@ -11,7 +11,7 @@ import { useNewChat } from "../../screens/home/use-new-chat.ts";
 import type { ProjectDetail } from "../../screens/work/projects/api.ts";
 import { useChatActions, type ActedChat } from "../chats/chat-actions.tsx";
 import { ChatRow, ChatRowText } from "../chats/chat-row.tsx";
-import { ConnectFirst } from "../chats/first-time.tsx";
+import { ConnectFirst } from "../connect-first.tsx";
 import { FolderIcon } from "../icons.tsx";
 import { heldRowOf, ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { useLeave } from "../leave.ts";

@@ -4,7 +4,6 @@ import type { DriveItem } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
 import { shareableDriveUrl } from "../../screens/drive/share-link.ts";
 import { useCompanyAccount } from "../../screens/welcome/account.ts";
-import { newChatPath } from "../destinations.ts";
 
 const longestPassage = 600;
 
@@ -27,7 +26,7 @@ export function useAskAbout(item: DriveItem, on: boolean): (about?: About) => vo
         : "quote" in about
           ? t("phoneScreens.item.askPassage", { ...place, quote: shortPassage(about.quote) })
           : t("phoneScreens.item.askSlide", { ...place, index: about.slide });
-      void navigate(newChatPath, { state: { draft } });
+      void navigate("/", { state: { draft } });
     },
     [t, navigate, account, item],
   );
