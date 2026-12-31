@@ -539,6 +539,10 @@
   line-height: 21px;
 }
 
+.ph-room-dock:has(.ph-agent-dock[data-bar="true"]) {
+  padding-inline: max(14px, calc((100% - 520px) / 2));
+}
+
 :root:not([data-keyboard="open"]) .ph-room-dock:has(.ph-agent-dock[data-bar="true"]) {
   padding-bottom: calc(var(--ph-bar-top) + 8px);
 }
