@@ -102,6 +102,7 @@ const DeclaredFile = z.object({ icons: z.array(DeclaredIcon).max(maxDeclaredIcon
 
 const ResolvedFile = z.object({
   checkedAt: z.number(),
+  declared: z.string().default(""),
   icon: z.object({ contentType: z.string(), data: z.string() }).nullable(),
 });
 
@@ -228,6 +229,10 @@ export function declaredIconsOf(serverInfo: unknown): DeclaredIcon[] {
   return icons.sort((left, right) => rank(left) - rank(right)).slice(0, maxDeclaredIcons);
 }
 
+function fingerprintOf(icons: DeclaredIcon[]): string {
+  return icons.length === 0 ? "" : createHash("sha256").update(JSON.stringify(icons)).digest("hex");
+}
+
 function discard(response: Response): void {
   void response.body?.cancel().catch(() => undefined);
 }
@@ -274,7 +279,7 @@ export class ConnectorIcons implements DeclaredIconSink {
       const decoded = decodeDataUri(icon.src);
       if (decoded) return decoded;
     }
-    const cached = await this.readResolved(key);
+    const cached = await this.readResolved(key, declared);
     if (cached !== undefined) return this.declared.get(key) === declared ? cached : this.resolveKey(key);
     const url = new URL(key);
     const remote = declared.filter((icon) => icon.src.startsWith("https://")).slice(0, maxDeclaredFetches);
@@ -286,6 +291,7 @@ export class ConnectorIcons implements DeclaredIconSink {
     if (!found && url.protocol === "https:") found = await this.siteIcon(url);
     await this.writeJson(this.resolvedPath(key), {
       checkedAt: this.now(),
+      declared: fingerprintOf(declared),
       icon: found ? { contentType: found.contentType, data: Buffer.from(found.bytes).toString("base64") } : null,
     });
     if (this.declared.get(key) === declared) return found;
@@ -384,9 +390,9 @@ export class ConnectorIcons implements DeclaredIconSink {
     return icons;
   }
 
-  private async readResolved(key: string): Promise<ConnectorIcon | null | undefined> {
+  private async readResolved(key: string, declared: DeclaredIcon[]): Promise<ConnectorIcon | null | undefined> {
     const stored = await this.readJson(this.resolvedPath(key), ResolvedFile);
-    if (!stored) return undefined;
+    if (!stored || stored.declared !== fingerprintOf(declared)) return undefined;
     const age = this.now() - stored.checkedAt;
     if (age < 0 || age > (stored.icon ? hitLifetimeMs : missLifetimeMs)) return undefined;
     if (!stored.icon) return null;
