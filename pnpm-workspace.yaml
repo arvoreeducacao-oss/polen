@@ -12,10 +12,19 @@ onlyBuiltDependencies:
   - node-pty
 
 overrides:
+  "@arvoreeducacao/screenbook>zod": "^4.6.7"
+  "@arvoretech/canopy>zod": "^4.6.7"
+  "@electron/rebuild>node-gyp": "^13.2.0"
+  "@electron/universal>minimatch": "^11.0.13"
+  "@esbuild-kit/core-utils>esbuild": "^0.28.2"
   "@huggingface/transformers>onnxruntime-node": "-"
   "@huggingface/transformers>sharp": "-"
+  "app-builder-lib>minimatch": "^11.0.13"
   "app-builder-lib>semver": "^7.8.6"
+  "app-builder-lib>tar": "^8.1.9"
   "image-size@<2.0.3": "^2.0.3"
   "lodash-es@<4.18.0": "^4.18.1"
+  "mermaid@11>katex": "^0.18.10"
+  "micromark-extension-math>katex": "^0.18.10"
   "nanoid@<3.3.18": "^3.3.20"
   "nanoid@4": "^5.1.16"
