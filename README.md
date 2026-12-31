@@ -6,6 +6,8 @@
 
 <p align="center"><b>An AI assistant with no vendor lock-in.</b></p>
 
+https://github.com/user-attachments/assets/188f98ee-4ee3-439a-9111-6a0da9f6bf81
+
 - **Bring any AI.** An API key, the Claude or ChatGPT plan you already pay for, or a model running on your own computer.
 - **Switch in the middle of a chat.** The next AI picks up with the whole history. When a plan hits its limit, Pólen can switch by itself.
 - **Do the whole job in one place.** Projects, artifacts, deep research, voice, and a coding agent that asks before it runs a command.
@@ -13,9 +15,11 @@
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 22.18 or newer and [pnpm](https://pnpm.io) 10. In a copy of this repository:
+You need [Node.js](https://nodejs.org) 22.18 or newer and [pnpm](https://pnpm.io) 10. Then:
 
 ```sh
+git clone https://github.com/arvoreeducacao-oss/polen
+cd polen
 pnpm install
 pnpm local
 ```
