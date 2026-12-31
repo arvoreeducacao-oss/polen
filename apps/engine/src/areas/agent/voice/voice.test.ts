@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   AgentVoiceError,
   agentToolNames,
@@ -403,7 +403,7 @@ describe("AgentVoice news", () => {
     const created = { ...card("apr_6", home), messageId: "msg_run" };
     pending.push(created);
     voice.approvalChanged(created);
-    await new Promise((resolve) => setTimeout(resolve, 5));
+    await vi.waitFor(() => expect(heard).toHaveLength(1));
     expect(heard).toEqual([{ messages: ["Ana Souza asked for the Northwind proposal."], cards: ["apr_6"] }]);
     const ended = { kind: "needs_you" as const, messageId: "msg_run", titles: [], path: "/agents" };
     expect(await voice.announce(ended)).toBe(true);
@@ -418,7 +418,7 @@ describe("AgentVoice news", () => {
     const created = card("apr_9", home);
     pending.push(created);
     voice.approvalChanged(created);
-    await new Promise((resolve) => setTimeout(resolve, 5));
+    await vi.waitFor(() => expect(heard).toHaveLength(1));
     expect(heard).toEqual([
       { messageId: "msg_run", messages: ["Ana Souza asked for the Northwind proposal.", "Can I send the reply?"] },
     ]);
