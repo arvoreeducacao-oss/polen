@@ -4,7 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { strToU8 } from "fflate";
 import { describe, expect, it } from "vitest";
-import { defaultCompanyPolicies, type CompanySkillBody, type MyCompany } from "@polen/shared";
+import {
+  defaultCompanyPolicies,
+  maxAgentInstructionsChars,
+  type CompanySkillBody,
+  type MyCompany,
+} from "@polen/shared";
 import type { ToolHandler } from "../../../chat/turn-runner.ts";
 import { openDatabase } from "../../../db/client.ts";
 import { SettingsService } from "../../../settings/service.ts";
@@ -114,6 +119,24 @@ describe("the company's skills on the engine", () => {
     });
     await contributor("chat_1", request);
     expect(fetched.filter((id) => id === "skl_brand_voice_1")).toHaveLength(1);
+  });
+
+  it("gives the model the longest instructions an agent can have without cutting them", async () => {
+    const { contributor } = await setup(() => company());
+    const longest = "a".repeat(maxAgentInstructionsChars);
+    const before = bodies["skl_brand_voice_1"]!;
+    bodies["skl_brand_voice_1"] = longest;
+    try {
+      const { tools } = await contributor("chat_1", request);
+      const load = tools.find((tool) => tool.definition.name === "load_skill");
+      const loaded = await load?.run(
+        { name: "brand-voice" },
+        { conversationId: "chat_1", signal: new AbortController().signal },
+      );
+      expect(loaded?.output).toBe(longest);
+    } finally {
+      bodies["skl_brand_voice_1"] = before;
+    }
   });
 
   it("hides the person's own skills and refuses new ones when the company turned own skills off", async () => {

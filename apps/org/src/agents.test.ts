@@ -8,6 +8,7 @@ import {
   MyCompany,
   MyCompanyAgents,
   companyAllowsBrowser,
+  maxAgentInstructionsChars,
 } from "@polen/shared";
 import { monthAndDay } from "./month.ts";
 import { agentsDomain, domain, openTestOrg, type TestOrg } from "./test-org.ts";
@@ -159,6 +160,15 @@ describe("company agents in the admin API", () => {
     );
     const change = (await events(org)).find((event) => event.action === "agent_changed");
     expect(change?.detail).toMatchObject({ fields: "instructions,dailyCapMicros", dailyCapTo: 2_000_000 });
+  });
+
+  it("keeps instructions up to the limit whole and refuses one character more", async () => {
+    const { org, agent } = await withAgent();
+    const longest = "é".repeat(maxAgentInstructionsChars);
+    const kept = await org.call("davi", "PATCH", `/admin/agents/${agent.id}`, { instructions: longest });
+    expect(CompanyAgent.parse(kept.json).instructions).toBe(longest);
+    const tooLong = await org.call("davi", "PATCH", `/admin/agents/${agent.id}`, { instructions: `${longest}.` });
+    expect([tooLong.status, tooLong.json]).toEqual([400, { error: "invalid" }]);
   });
 
   it("lists for a member the agents they look after, with the prompt for the owner, and names members who signed in", async () => {

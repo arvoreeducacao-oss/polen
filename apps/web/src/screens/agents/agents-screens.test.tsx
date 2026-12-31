@@ -292,7 +292,7 @@ describe("an agent page", () => {
   it("shows the prompt with its size and a way to edit it", () => {
     const html = render("/agents/tech-requests", "en");
     expect(html).toContain("## Who you are");
-    expect(html).toMatch(/Saved · 39 of 32[.,]000/);
+    expect(html).toMatch(/Saved · 39 of 48[.,]000/);
     expect(html).toContain('href="/agents/tech-requests/prompt"');
   });
 
