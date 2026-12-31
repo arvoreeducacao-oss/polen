@@ -28,3 +28,7 @@ On macOS the installer is signed and notarized only when these variables are set
 | `APPLE_API_KEY_ID`, `APPLE_API_ISSUER` | The id and the issuer of that key          |
 
 The desktop workflow sets them from the repository secrets, on macOS only.
+
+## Release it from a fork
+
+Push a tag such as `v1.2.3`. The desktop workflow builds the app for macOS, Windows and Linux and puts the installers in a draft release, which you publish by hand. [How releases and update notices work](architecture.md#desktop-releases).
