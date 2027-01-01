@@ -1549,3 +1549,135 @@ tr:has(.document-check.on) .document-date.late svg {
     padding-left: 8px;
   }
 }
+
+.document-view .bn-block-outer {
+  scroll-margin-top: 28px;
+}
+
+.document-outline {
+  position: sticky;
+  z-index: 4;
+  top: 20px;
+  display: none;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+.drive-editable-preview .document-outline {
+  display: block;
+}
+
+.document-outline-nav {
+  position: absolute;
+  top: 24px;
+  left: 12px;
+  pointer-events: auto;
+}
+
+.document-outline-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 32px;
+  max-height: 60vh;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  overflow: hidden;
+}
+
+.document-outline-rail > span {
+  display: flex;
+  flex: 0 1 12px;
+  align-items: center;
+  width: calc(18px - var(--depth) * 4px);
+  min-height: 3px;
+}
+
+.document-outline-rail > span::before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--faint) 45%, transparent);
+}
+
+.document-outline-rail > span.on::before {
+  background: var(--text);
+}
+
+.document-outline-list {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: 272px;
+  max-height: 60vh;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--pop-shadow);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+.document-outline-nav[data-open="true"] > .document-outline-list {
+  display: block;
+}
+
+.document-outline-list button {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px 4px calc(8px + var(--depth) * 12px);
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.document-outline-list button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.document-outline-list button[aria-current="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (hover: none) {
+  .document-outline-list button {
+    min-height: 44px;
+  }
+}
+
+@container (min-width: 1220px) {
+  .document-outline-rail {
+    display: none;
+  }
+
+  .document-outline-list {
+    position: static;
+    display: block;
+    width: min(240px, calc((100cqw - 760px) / 2 - 76px));
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    animation: none;
+  }
+}

@@ -54,6 +54,7 @@ import { findExtension } from "./find-extension.ts";
 import { noHiddenRows, sameHiddenRows, type HiddenRows } from "./find-text.ts";
 import { fromEditorBlocks, sameBlocks, toEditorBlocks } from "./editor-blocks.ts";
 import { useKeptScroll } from "./kept-scroll.ts";
+import { DocumentOutline } from "./outline.tsx";
 import { MentionMenu, mentionCandidates, type MentionCandidate } from "./mention.tsx";
 import {
   ColumnTypeIcons,
@@ -434,6 +435,7 @@ export default function DocumentEditor({
           </button>
         </div>
       ) : null}
+      {Tools ? null : <DocumentOutline editor={editor} host={host} />}
       <DocumentFind editor={editor} host={host} artifactId={artifactId} locked={locked} hidden={hiddenRows} />
       <BlockNoteView
         editor={editor}
@@ -470,6 +472,7 @@ export default function DocumentEditor({
       </BlockNoteView>
       {Tools ? (
         <Tools
+          artifactId={artifactId}
           editor={editor}
           host={host}
           locked={locked}

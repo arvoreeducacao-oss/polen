@@ -13,7 +13,7 @@ function scrollerOf(element: Element): Element {
   return document.documentElement;
 }
 
-function sightOf(element: Element): { top: number; bottom: number } {
+export function sightOf(element: Element): { top: number; bottom: number } {
   const box = scrollerOf(element).getBoundingClientRect();
   const screen = window.visualViewport;
   const screenTop = screen?.offsetTop ?? 0;
@@ -45,4 +45,13 @@ export function revealFound(host: Element | null): void {
   const bar = host.querySelector(".document-find-box")?.getBoundingClientRect().bottom ?? sight.top;
   const visible = box.top >= Math.max(sight.top, bar) + roomAround && box.bottom <= sight.bottom - roomAround;
   found.scrollIntoView({ block: visible ? "nearest" : "center", inline: "nearest" });
+}
+
+const gentle = "(prefers-reduced-motion: no-preference)";
+
+export function goToBlock(host: Element, blockId: string): void {
+  const block = host.querySelector(`.bn-block-outer[data-id="${CSS.escape(blockId)}"]`);
+  if (!block) return;
+  openToggles(block);
+  block.scrollIntoView({ block: "start", behavior: window.matchMedia(gentle).matches ? "smooth" : "auto" });
 }

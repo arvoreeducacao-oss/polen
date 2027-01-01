@@ -169,6 +169,7 @@ describe("Pólen guide", () => {
     expect(guideTopic("documents", "en")).toContain(`"Ask ${brand.name}"`);
     expect(guideTopic("documents", "en")).toContain('"Word (.docx)"');
     expect(guideTopic("documents", "en")).toContain('"Find in document"');
+    expect(guideTopic("documents", "pt-BR")).toContain('"Sumário"');
     expect(guideTopic("documents", "pt-BR")).toContain('"Substituir tudo"');
     expect(guideTopic("documents", "pt-BR")).toContain("the number of a deleted row is not given again");
     expect(guideTopic("documents", "pt-BR")).toContain(`"Perguntar ao ${brand.name}"`);

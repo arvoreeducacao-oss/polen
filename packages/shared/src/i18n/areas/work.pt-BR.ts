@@ -95,6 +95,8 @@ export const workPtBR: Record<keyof typeof workEn, string> = {
   "work.document.row.untitled": "Linha {number}",
   "work.document.block.comment": "Comentar aqui",
   "work.document.block.comments": "Comentários aqui ({count})",
+  "work.document.outline": "Sumário",
+  "work.document.outlineEmpty": "Os títulos do documento aparecem aqui.",
   "work.document.find.open": "Buscar no documento",
   "work.document.find.search": "Buscar",
   "work.document.find.withReplace": "Buscar e substituir",

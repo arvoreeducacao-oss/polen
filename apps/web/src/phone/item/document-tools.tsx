@@ -40,6 +40,7 @@ import { showToast } from "../toast.tsx";
 import { feel } from "../touch.ts";
 import { holdWriting } from "../writing.ts";
 import { headingOf, isTextBlock, linkAddress, nextHeading, nextKind, type TextBlockKind } from "./block-shape.ts";
+import { AskedOutline } from "./outline-sheet.tsx";
 import { PassageBar } from "./passage-bar.tsx";
 
 type TextStyle = "bold" | "italic" | "underline" | "strike";
@@ -311,7 +312,16 @@ function useKeptInSight(editor: DocumentBlockEditor, on: boolean) {
   }, [editor, on]);
 }
 
-export function DocumentTools({ editor, host, locked, comments, onAsk, problem, onProblemSeen }: DocumentToolsProps) {
+export function DocumentTools({
+  artifactId,
+  editor,
+  host,
+  locked,
+  comments,
+  onAsk,
+  problem,
+  onProblemSeen,
+}: DocumentToolsProps) {
   const { t } = useI18n();
   const [focused, setFocused] = useState(() => editor.isFocused());
   const [sheet, setSheet] = useState<ToolSheet | null>(null);
@@ -398,6 +408,7 @@ export function DocumentTools({ editor, host, locked, comments, onAsk, problem, 
             document.body,
           )
         : null}
+      <AskedOutline artifactId={artifactId} editor={editor} host={host} />
       {sheet === "link" ? <LinkSheet editor={editor} onClose={closeSheet} /> : null}
       {sheet === "caption" ? <CaptionSheet editor={editor} onClose={closeSheet} /> : null}
     </>

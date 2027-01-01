@@ -20,7 +20,7 @@ import { printHtml, saveBlob } from "../artifacts/export.ts";
 import { ArtifactProgress } from "../motion/artifact-progress.tsx";
 import { usePolenChangePhase } from "../motion/change-highlight.ts";
 import { useAppliedThemeName, usePopover } from "../shared/hooks.ts";
-import { askToFind } from "./document/find-request.ts";
+import { askDocument } from "./document/document-requests.ts";
 import { EditorLeadContext } from "./editor-lead.ts";
 import { UnsupportedKind, type EditableKindEntry } from "./kind-view.tsx";
 import { editableKindViewFor } from "./registry.ts";
@@ -75,7 +75,7 @@ export function EditableFindButton({
       className="btn sm"
       aria-label={label}
       title={`${label} (${shortcutText("Mod+F")})`}
-      onClick={() => askToFind(shownId)}
+      onClick={() => askDocument(shownId, "find")}
     >
       <MagnifyingGlassIcon size={15} />
     </button>

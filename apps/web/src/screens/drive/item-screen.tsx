@@ -59,7 +59,7 @@ import { shortcutText } from "../../lib/keyboard.ts";
 import { usePhoneWidth } from "../../lib/layout.tsx";
 import { ScreenHead } from "../../phone/plain-screen.tsx";
 import { CodeView } from "../work/artifacts/code-view.tsx";
-import { askToFind } from "../work/editable/document/find-request.ts";
+import { askDocument } from "../work/editable/document/document-requests.ts";
 import { editableKindViewFor } from "../work/editable/registry.ts";
 import { videoDownloads } from "../work/editable/video/downloads.ts";
 import { useAppliedThemeName } from "../work/shared/hooks.ts";
@@ -997,6 +997,7 @@ export type ItemParts = {
   changes: Switch | null;
   code: Switch | null;
   find: (() => void) | null;
+  outline: (() => void) | null;
   editing: ReturnType<typeof useEditInPolen>;
   proceed: Continuing;
   localChatId: string | null;
@@ -1755,10 +1756,10 @@ export function ItemView({
   const presentable =
     keptAt === null && manifest?.kind === "artifact" && editableKindViewFor(manifest.artifactKind)?.Presenter != null;
   const pageShowable = page !== null && pagePresentable(page.manifest, page.selection);
-  const find =
-    artifactManifest?.artifactKind === "document" && artifactPreviewMode(artifactManifest, tab) === "editor"
-      ? () => askToFind(item.id)
-      : null;
+  const readsDocument =
+    artifactManifest?.artifactKind === "document" && artifactPreviewMode(artifactManifest, tab) === "editor";
+  const find = readsDocument ? () => askDocument(item.id, "find") : null;
+  const outline = readsDocument ? () => askDocument(item.id, "outline") : null;
   const moreRows: MoreRow[] = [];
   if (find) {
     moreRows.push({
@@ -1889,6 +1890,7 @@ export function ItemView({
             : null
         }
         find={find}
+        outline={outline}
         editing={editing}
         proceed={proceed}
         localChatId={localChatId}
