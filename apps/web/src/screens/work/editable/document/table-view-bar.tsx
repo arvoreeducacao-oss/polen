@@ -22,6 +22,7 @@ import {
 } from "@polen/shared";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { useDriveStatus } from "../../../drive/api.ts";
+import type { HiddenRows } from "./find-text.ts";
 import { tableColumnsOf } from "./table-column-cells.ts";
 import { formatCellDate } from "./table-columns.tsx";
 import {
@@ -709,11 +710,13 @@ export function TableViewBars({
   host,
   artifactId,
   onRows,
+  onHiddenRows,
 }: {
   editor: ViewEditor;
   host: RefObject<HTMLElement | null>;
   artifactId: string;
   onRows: (rows: TableRowsById) => void;
+  onHiddenRows: (rows: HiddenRows) => void;
 }) {
   const status = useDriveStatus();
   const me = status.data?.state === "ready" ? status.data.person.id : null;
@@ -744,6 +747,14 @@ export function TableViewBars({
     }
     return next;
   }, [tables, view, shownRows]);
+  useEffect(() => {
+    const hidden = new Map<string, ReadonlySet<number>>();
+    for (const [id, rows] of shownRows) {
+      const unseen = [...rows.hidden, ...(plans.get(id)?.layout.hidden ?? [])];
+      if (unseen.length > 0) hidden.set(id, new Set(unseen));
+    }
+    onHiddenRows(hidden);
+  }, [shownRows, plans, onHiddenRows]);
   const style = useMemo(
     () =>
       tables

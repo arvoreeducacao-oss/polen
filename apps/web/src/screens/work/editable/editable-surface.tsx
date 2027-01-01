@@ -4,6 +4,7 @@ import {
   CornersOutIcon,
   ExportIcon,
   FileArrowDownIcon,
+  MagnifyingGlassIcon,
   PrinterIcon,
   ProjectorScreenIcon,
   WarningCircleIcon,
@@ -12,12 +13,14 @@ import { Suspense, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { artifactFileName, type ArtifactActivity, type ArtifactSummary, type MessageSelection } from "@polen/shared";
 import { useI18n } from "../../../lib/i18n.tsx";
+import { shortcutText } from "../../../lib/keyboard.ts";
 import { useBackCloses } from "../../../phone/back-guard.tsx";
 import { useArtifactVersion } from "../artifacts/api.ts";
 import { printHtml, saveBlob } from "../artifacts/export.ts";
 import { ArtifactProgress } from "../motion/artifact-progress.tsx";
 import { usePolenChangePhase } from "../motion/change-highlight.ts";
 import { useAppliedThemeName, usePopover } from "../shared/hooks.ts";
+import { askToFind } from "./document/find-request.ts";
 import { EditorLeadContext } from "./editor-lead.ts";
 import { UnsupportedKind, type EditableKindEntry } from "./kind-view.tsx";
 import { editableKindViewFor } from "./registry.ts";
@@ -54,6 +57,29 @@ export function DraftState({ status }: { status: DraftStatus }) {
     );
   }
   return null;
+}
+
+export function EditableFindButton({
+  artifact,
+  shownId = artifact.id,
+}: {
+  artifact: ArtifactSummary;
+  shownId?: string;
+}) {
+  const { t } = useI18n();
+  if (artifact.kind !== "document") return null;
+  const label = t("work.document.find.open");
+  return (
+    <button
+      type="button"
+      className="btn sm"
+      aria-label={label}
+      title={`${label} (${shortcutText("Mod+F")})`}
+      onClick={() => askToFind(shownId)}
+    >
+      <MagnifyingGlassIcon size={15} />
+    </button>
+  );
 }
 
 export function EditableExportMenu({ artifact, raw }: { artifact: ArtifactSummary; raw: string }) {

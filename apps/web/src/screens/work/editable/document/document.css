@@ -1403,3 +1403,149 @@ tr:has(.document-check.on) .document-date.late svg {
   color: #fff;
   font-family: var(--font);
 }
+
+.document-find {
+  position: sticky;
+  z-index: 50;
+  top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  height: 0;
+  padding-inline: 12px;
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+.document-find-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(440px, 100%);
+  height: max-content;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--pop-shadow);
+  font-size: 14px;
+  pointer-events: auto;
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+.document-find-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.document-find-row.replace {
+  padding-left: 36px;
+}
+
+.document-find-field {
+  flex: 1;
+  height: 36px;
+}
+
+.document-find-count {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.document-find-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding-inline: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.document-find-note.aligned {
+  padding-left: 37px;
+}
+
+.document-found {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--sky) 28%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sky) 30%, transparent);
+}
+
+.document-found.document-found-on,
+.document-found.document-found-on :is(.document-date, .document-date-label, .document-person, .document-mention) {
+  background: var(--sky);
+  color: #fff;
+}
+
+@media (min-width: 641px) {
+  @container (max-width: 400px) {
+    .document-find-row {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .document-find-row.replace,
+    .document-find-note.aligned {
+      padding-left: 0;
+    }
+
+    .document-find-field {
+      flex-basis: 100%;
+      order: -1;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .document-find {
+    position: fixed;
+    top: max(env(safe-area-inset-top), 8px);
+    right: 0;
+    left: 0;
+    padding-inline: 8px;
+  }
+
+  .document-find-box {
+    width: 100%;
+    border-radius: 22px;
+  }
+
+  .document-find-field {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .document-find-box .ib {
+    width: 44px;
+    height: 44px;
+  }
+
+  .document-find-row {
+    gap: 0;
+  }
+
+  .document-find-row.replace {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-left: 0;
+  }
+
+  .document-find-row.replace > .document-find-field {
+    flex-basis: calc(100% - 52px);
+  }
+
+  .document-find-row.replace > .btn.sm {
+    flex: 1;
+    height: 44px;
+  }
+
+  .document-find-note.aligned {
+    padding-left: 8px;
+  }
+}
