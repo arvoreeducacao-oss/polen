@@ -54,7 +54,7 @@ gateway:
       cpu: 50m
       memory: 96Mi
     limits:
-      memory: 256Mi
+      memory: 512Mi
   nodeSelector: {}
   tolerations: []
   affinity: {}
