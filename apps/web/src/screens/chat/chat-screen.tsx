@@ -7,7 +7,7 @@ import {
   ExportIcon,
 } from "@phosphor-icons/react";
 import { useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router";
+import { Navigate, useNavigate, useParams, useSearchParams } from "react-router";
 import { modelDisplayName, type Message } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { ProviderLogo, modelLogo } from "../../components/brand.tsx";
@@ -35,6 +35,7 @@ import { ShareChatButton } from "../drive/save-dialog.tsx";
 import { FolderPlusMenu } from "../code/folder-attach.tsx";
 import { FolderDialog } from "../code/folder-dialog.tsx";
 import { NoAiComposer } from "../connect/no-ai.tsx";
+import { composeParam, keepingCompose } from "../home/compose-link.ts";
 import { PhoneChatLoading, PhoneChatScreen } from "../../phone/chat/chat-screen.tsx";
 import { usePhoneScreens } from "../../phone/phone-screens.ts";
 import { LimitNotice } from "./limit-notice.tsx";
@@ -45,8 +46,9 @@ export function ChatScreen() {
   const phone = usePhoneScreens();
   const conversation = useConversation(conversationId);
   const agentRoute = useAgentConversationRoute(conversationId);
-  if (agentRoute) return <Navigate to={agentRoute} replace />;
-  if (conversation.isLoading) {
+  const [params] = useSearchParams();
+  if (agentRoute) return <Navigate to={keepingCompose(agentRoute, params)} replace />;
+  if (conversation.isLoading || (agentRoute === undefined && params.has(composeParam))) {
     return phone && conversationId ? <PhoneChatLoading conversationId={conversationId} /> : <ConversationSkeleton />;
   }
   if (conversation.data?.conversation.kind === "code" && conversationId) {
@@ -239,6 +241,8 @@ function ChatConversation() {
               picker={picker}
               onPickerChange={chat.changePicker}
               insert={chat.askedText}
+              opening={chat.opening}
+              shared={chat.shared}
               onSubmit={chat.send}
               extra={
                 selection || viewState ? (

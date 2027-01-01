@@ -17,6 +17,7 @@ import { useStickToBottom } from "../../lib/stick-to-bottom.ts";
 import { useConversationApprovals } from "../approvals/pending.ts";
 import { useAttachFolder } from "../code/folder-attach.tsx";
 import { useNoAi } from "../connect/no-ai.tsx";
+import { useComposeLink } from "../home/compose-link.ts";
 import {
   clearSelection,
   flushEdits,
@@ -62,6 +63,7 @@ export function useChat(conversationId: string | undefined) {
   const savePreferences = useSavePreferences();
   const selection = usePendingSelection(conversationId ?? "");
   const askedText = useAskedText(conversationId ?? "");
+  const { opening, shared } = useComposeLink();
   useEffect(() => {
     if (askedText && conversationId) takeAskedText(conversationId);
   }, [askedText, conversationId]);
@@ -255,6 +257,8 @@ export function useChat(conversationId: string | undefined) {
     data,
     rows,
     awaiting,
+    opening,
+    shared,
     startedHere: handoff !== null,
     offline,
     noAi,

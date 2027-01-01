@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import { useI18n } from "../../lib/i18n.tsx";
 import type { useAgentThread } from "../../screens/agents/personal/use-agent-thread.tsx";
+import { useComposeLink } from "../../screens/home/compose-link.ts";
 import { useCanCall, useOpenCall } from "../call/use-call.ts";
 import { PhoneComposer } from "../composer/phone-composer.tsx";
 import { feel } from "../touch.ts";
@@ -30,6 +31,7 @@ export function AgentDock({
   const { draft, quote } = chat;
   const canCall = useCanCall();
   const openCall = useOpenCall();
+  const { opening, shared } = useComposeLink();
   const jumps = chat.away && !acting;
   return (
     <>
@@ -60,6 +62,8 @@ export function AgentDock({
               hideTools
               ready
               insert={draft.key > 0 ? { id: draft.key, text: draft.text } : null}
+              opening={opening}
+              shared={shared}
               onSubmit={chat.submit}
               quote={quote ? <Quoting quote={quote} onClear={chat.clearQuote} /> : undefined}
               running={(chat.data?.running ?? false) && !chat.own}

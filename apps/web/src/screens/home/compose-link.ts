@@ -23,6 +23,11 @@ export function withoutCompose(params: URLSearchParams): URLSearchParams {
   return next;
 }
 
+export function keepingCompose(path: string, params: URLSearchParams): string {
+  const asked = params.get(composeParam);
+  return asked === null ? path : `${path}?${new URLSearchParams({ [composeParam]: asked })}`;
+}
+
 export function useComposeLink(): { opening: ComposerOpening | null; shared: ComposerShared | null } {
   const [params, setParams] = useSearchParams();
   const [opening, setOpening] = useState<ComposerOpening | null>(null);

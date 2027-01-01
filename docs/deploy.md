@@ -404,6 +404,8 @@ A phone app or a home screen widget can open a new chat with the message box rea
 - `/?compose=dictate` starts the dictation, as if the person had tapped the microphone. It does this only inside the app whose user agent has the text in `phoneApp.userAgent`. In any other browser, or when dictation is not ready on that device, it only puts the cursor in the message box, so a link from another site never opens the microphone.
 - `/?compose=share` waits for text and files the person shared into the app, puts the text in the message box and attaches the files. It also works only inside that app; anywhere else it puts the cursor in the message box.
 
+The same three work at `/c/<id>`, the address of a chat that is already going: `/c/<id>?compose=share` attaches what was shared to the message box of that chat.
+
 For `share`, the page tells the app it is ready with `window.ReactNativeWebView.postMessage('{"type":"polen-share-ready"}')`. The app then dispatches `polen-shared-content` events on `window`, each with one part in `detail`, in this order:
 
 | `detail`                                                            | What it is                                                               |
@@ -414,6 +416,15 @@ For `share`, the page tells the app it is ready with `window.ReactNativeWebView.
 | `{ "kind": "end" }`                                                 | Nothing else comes. The files go up now, with the usual limits.          |
 
 Pólen takes `compose` out of the address as soon as it reads it, so going back or reloading does not start again. Nothing is sent: the person always sends the message. The user agent is not a proof of who is asking, and nothing else depends on it.
+
+So the app can offer those chats, the page tells it which ones the person has. It sends `window.ReactNativeWebView.postMessage('{"type":"tools-app-recents","items":[...]}')` when the list changes, with at most 30 items, the last one to move first:
+
+| Field   | What it is                                                                            |
+| ------- | ------------------------------------------------------------------------------------- |
+| `id`    | The id of the chat, for `/c/<id>?compose=share`.                                      |
+| `title` | Its title. Temporary and archived chats stay out.                                     |
+| `at`    | When it last moved, in milliseconds, rounded down to the minute.                      |
+| `state` | `waits` when it waits for the person, `works` when it works. Left out in other cases. |
 
 When the person puts a widget on the phone inside that app, the page asks the app to add it to the home screen:
 
