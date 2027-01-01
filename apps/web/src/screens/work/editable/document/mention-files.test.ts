@@ -33,7 +33,7 @@ describe("files offered for a name typed after @", () => {
         result("file_0001", "Relaunch notes"),
         result("file_0002", "Spring launch"),
         result("file_0003", "Launch plan"),
-        result("file_0004", "Launch", { kind: "folder", artifactKind: null }),
+        result("file_0004", "Launch", { kind: "folder", artifactKind: undefined }),
       ],
       "launch",
       null,
@@ -60,7 +60,7 @@ describe("files offered for a name typed after @", () => {
 
   it("keeps a place for the folder when many files have the name", () => {
     const files = ["1", "2", "3", "4", "5", "6"].map((at) => result(`file_000${at}`, `Launch plan ${at}`));
-    const folder = result("folder_0001", "Launch", { kind: "folder", artifactKind: null });
+    const folder = result("folder_0001", "Launch", { kind: "folder", artifactKind: undefined });
     expect(titles(namedFiles([...files, folder], "la", null, "ada"))).toEqual([
       "Launch plan 1",
       "Launch plan 2",
