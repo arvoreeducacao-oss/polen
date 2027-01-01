@@ -16,9 +16,14 @@ type AgentForApp = Pick<PersonalAgentState, "status" | "homeConversationId" | "s
 
 const at = (time: string) => Math.floor(Date.parse(time) / minute) * minute;
 
-function agentRow(agent: AgentForApp, title: string, waiting: boolean): RecentForApp | null {
+function agentRow(
+  agent: AgentForApp,
+  title: string,
+  waiting: boolean,
+  home: Conversation | undefined,
+): RecentForApp | null {
   if (agent.status === "off" || !agent.homeConversationId) return null;
-  const last = agent.subjects.reduce((newest, subject) => Math.max(newest, at(subject.updatedAt)), 0);
+  const last = Math.max(home ? at(home.updatedAt) : 0, ...agent.subjects.map((subject) => at(subject.updatedAt)));
   const state = waiting ? "waits" : agent.now.length > 0 ? "works" : undefined;
   return { id: agent.homeConversationId, title, at: last, ...(state ? { state } : {}) };
 }
@@ -38,7 +43,8 @@ export function recentsForApp(input: {
       at: at(chat.updatedAt),
       ...(waiting.has(chat.id) ? { state: "waits" } : {}),
     }));
-  const own = agent ? agentRow(agent, agentTitle, waiting.has(agent.homeConversationId ?? "")) : null;
+  const home = conversations.find((chat) => chat.id === agent?.homeConversationId);
+  const own = agent ? agentRow(agent, agentTitle, waiting.has(agent.homeConversationId ?? ""), home) : null;
   return [...(own ? [own] : []), ...chats.filter((chat) => chat.id !== own?.id)]
     .sort((a, b) => b.at - a.at)
     .slice(0, kept);
