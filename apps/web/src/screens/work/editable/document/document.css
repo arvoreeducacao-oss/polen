@@ -151,8 +151,11 @@
 }
 
 .document-mention-menu {
-  width: 300px;
+  width: 320px;
   max-width: calc(100vw - 32px);
+  max-height: min(420px, 50vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 6px;
   border-radius: 14px;
   background: var(--surface);
@@ -161,6 +164,49 @@
     var(--pop-shadow);
   color: var(--text);
   font-size: 14px;
+}
+
+.document-mention-head {
+  padding: 8px 8px 4px;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.document-mention-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.document-file-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+
+.document-file-icon > .files-type {
+  display: contents;
+  color: inherit;
+}
+
+.document-view a[data-inline-content-type="link"] {
+  position: relative;
+  padding-left: var(--file-room, 0);
+}
+
+.document-view a[data-inline-content-type="link"]::before {
+  content: var(--file-mark, none);
+  position: absolute;
+  top: 0.1em;
+  left: 0;
+  width: 1.1em;
+  height: 1.1em;
+  background: var(--file-ink);
+  mask: var(--file-icon) center / contain no-repeat;
 }
 
 .document-mention-option {
@@ -173,8 +219,11 @@
   cursor: pointer;
 }
 
-.document-mention-option.on,
 .document-mention-option:hover {
+  background: color-mix(in srgb, var(--hover) 45%, transparent);
+}
+
+.document-mention-option.on {
   background: var(--hover);
 }
 
@@ -205,6 +254,16 @@
   flex: none;
   margin-top: 1px;
   color: var(--faint);
+}
+
+@media (max-width: 760px) {
+  .document-mention-menu {
+    max-height: 40vh;
+  }
+
+  .document-mention-option {
+    min-height: 44px;
+  }
 }
 
 .document-option {
