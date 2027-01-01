@@ -22,7 +22,7 @@ export function shareableFrameUrl(
   return `${shareableDriveUrl(item, account, currentOrigin)}?frame=${encodeURIComponent(frameId)}`;
 }
 
-const driveItemPathPattern = /^\/drive\/i\/([^/]+)\/?$/;
+const drivePathPattern = /^\/drive\/([if])\/([^/]+)\/?$/;
 
 function originOf(address: string): string | null {
   try {
@@ -32,11 +32,13 @@ function originOf(address: string): string | null {
   }
 }
 
-export function driveItemIdOfLink(
+export type DrivePlace = { folder: boolean; id: string; path: string };
+
+export function drivePlaceOfLink(
   link: string,
   account: CompanyAccount | undefined,
   currentOrigin: string,
-): string | null {
+): DrivePlace | null {
   let parsed: URL;
   try {
     parsed = new URL(link);
@@ -48,6 +50,16 @@ export function driveItemIdOfLink(
     account?.status === "linked" && account.server ? originOf(account.server) : null,
   ];
   if (!driveOrigins.includes(parsed.origin)) return null;
-  const id = driveItemPathPattern.exec(parsed.pathname)?.[1];
-  return id !== undefined && DriveId.safeParse(id).success ? id : null;
+  const [, place, id] = drivePathPattern.exec(parsed.pathname) ?? [];
+  if (id === undefined || !DriveId.safeParse(id).success) return null;
+  return { folder: place === "f", id, path: `${parsed.pathname}${parsed.search}${parsed.hash}` };
+}
+
+export function driveItemIdOfLink(
+  link: string,
+  account: CompanyAccount | undefined,
+  currentOrigin: string,
+): string | null {
+  const place = drivePlaceOfLink(link, account, currentOrigin);
+  return place && !place.folder ? place.id : null;
 }

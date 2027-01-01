@@ -55,7 +55,9 @@ import { noHiddenRows, sameHiddenRows, type HiddenRows } from "./find-text.ts";
 import { fromEditorBlocks, sameBlocks, toEditorBlocks } from "./editor-blocks.ts";
 import { useKeptScroll } from "./kept-scroll.ts";
 import { DocumentOutline } from "./outline.tsx";
-import { MentionMenu, mentionCandidates, type MentionCandidate } from "./mention.tsx";
+import { FileLinkIcons, openLinkElsewhere, useFileLinkOpening, usePlaceOfLink } from "./file-links.tsx";
+import { useMentionChoices, type MentionChoice } from "./mention-choices.ts";
+import { MentionMenu } from "./mention-menu.tsx";
 import {
   ColumnTypeIcons,
   TypedCellPopover,
@@ -71,6 +73,8 @@ import { typingFromInput, typingFromKey, typingFromTransfer } from "./person-cel
 import { seedColumnCells, tableColumnsOf } from "./table-column-cells.ts";
 import { seedRowIds, tableRowIdsOf } from "./table-row-ids.ts";
 import { useDriveLink, useDriveStatus } from "../../../drive/api.ts";
+import { shareableDriveUrl } from "../../../drive/share-link.ts";
+import { useCompanyAccount } from "../../../welcome/account.ts";
 import { TableViewBars, type TableRowsById } from "./table-view-bar.tsx";
 import { RowCommentMarks, useRowComments } from "./row-comments.tsx";
 import { BlockCommentMarks, useBlockComments } from "./block-comments.tsx";
@@ -198,10 +202,17 @@ export default function DocumentEditor({
   const host = useRef<HTMLDivElement>(null);
   const [imageProblem, setImageProblem] = useState<ImageProblem | null>(null);
   const forgetProblem = useCallback(() => setImageProblem(null), []);
+  const placeOfLink = usePlaceOfLink();
+  const openFileLink = useFileLinkOpening(placeOfLink);
+  const openFileLinkNow = useRef(openFileLink);
+  openFileLinkNow.current = openFileLink;
   const editorOptions = {
     schema,
     dictionary: locale.startsWith("pt") ? pt : en,
-    links: { isValidLink: isSafeDocumentLink },
+    links: {
+      isValidLink: isSafeDocumentLink,
+      onClick: (event: MouseEvent) => openFileLinkNow.current(event) || openLinkElsewhere(event),
+    },
     tables: { headers: true },
     resolveFileUrl: async (url: string) => {
       const fileId = polenFileIdOf(url);
@@ -249,19 +260,27 @@ export default function DocumentEditor({
   const driveItemId = room ? artifactId : (driveLink.data?.itemId ?? null);
   const driveStatus = useDriveStatus();
   const selfId = driveStatus.data?.state === "ready" ? driveStatus.data.person.id : null;
-  const findMentions = useCallback(
-    (query: string) => mentionCandidates(query, driveItemId, selfId),
-    [driveItemId, selfId],
-  );
+  const account = useCompanyAccount(selfId !== null).data;
   const mention = useCallback(
-    (person: MentionCandidate) => {
-      editor.insertInlineContent([
-        { type: "mention", props: { personId: person.personId, name: person.name, variant: "" } },
-        " ",
-      ]);
+    (choice: MentionChoice | string) => {
+      if (typeof choice === "string") return editor.insertInlineContent([choice]);
+      const { person, file } = choice;
+      const chosen = person
+        ? { type: "mention" as const, props: { personId: person.personId, name: person.name, variant: "" } }
+        : {
+            type: "link" as const,
+            href: shareableDriveUrl(
+              { id: file.id, kind: file.folder ? "folder" : "file" },
+              account,
+              window.location.origin,
+            ),
+            content: file.title,
+          };
+      editor.insertInlineContent([chosen, " "]);
     },
-    [editor],
+    [editor, account],
   );
+  const mentions = useMentionChoices(driveItemId, selfId, mention);
   const [shownRows, setShownRows] = useState<TableRowsById>(() => new Map());
   const [hiddenRows, setHiddenRows] = useState<HiddenRows>(noHiddenRows);
   const keepHiddenRows = useCallback(
@@ -412,6 +431,7 @@ export default function DocumentEditor({
       className="document-editor"
       ref={host}
       onClick={(event) => {
+        if (locked && openFileLink(event.nativeEvent)) return;
         openCell(event.target);
       }}
       onKeyDown={(event) => {
@@ -436,6 +456,7 @@ export default function DocumentEditor({
         </div>
       ) : null}
       {Tools ? null : <DocumentOutline editor={editor} host={host} />}
+      <FileLinkIcons editor={editor} placeOf={placeOfLink} />
       <DocumentFind editor={editor} host={host} artifactId={artifactId} locked={locked} hidden={hiddenRows} />
       <BlockNoteView
         editor={editor}
@@ -453,9 +474,9 @@ export default function DocumentEditor({
         {locked ? null : (
           <SuggestionMenuController
             triggerCharacter="@"
-            getItems={findMentions}
+            getItems={mentions.find}
             suggestionMenuComponent={MentionMenu}
-            onItemClick={mention}
+            onItemClick={mentions.pick}
           />
         )}
         {Tools ? null : (

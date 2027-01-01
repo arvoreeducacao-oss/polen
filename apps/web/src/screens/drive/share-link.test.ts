@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CompanyAccount } from "@polen/shared";
-import { driveItemIdOfLink, shareableDriveUrl, shareableFrameUrl } from "./share-link.ts";
+import { driveItemIdOfLink, drivePlaceOfLink, shareableDriveUrl, shareableFrameUrl } from "./share-link.ts";
 
 const linked: CompanyAccount = {
   status: "linked",
@@ -56,5 +56,29 @@ describe("Drive item behind a page link", () => {
     expect(driveItemIdOfLink(`${here}/drive/i/design_0001/more`, undefined, here)).toBeNull();
     expect(driveItemIdOfLink(`${here}/drive/i/a`, undefined, here)).toBeNull();
     expect(driveItemIdOfLink("not a link", undefined, here)).toBeNull();
+  });
+});
+
+describe("Drive place behind a link in a document", () => {
+  const here = "https://polen.northwind.example.com";
+
+  it("reads files and folders, with what the address points at inside the file", () => {
+    expect(drivePlaceOfLink(`${here}/drive/i/design_0001?tab=screens#frame`, undefined, here)).toEqual({
+      folder: false,
+      id: "design_0001",
+      path: "/drive/i/design_0001?tab=screens#frame",
+    });
+    expect(drivePlaceOfLink(`${here}/drive/f/folder_0001`, undefined, here)).toEqual({
+      folder: true,
+      id: "folder_0001",
+      path: "/drive/f/folder_0001",
+    });
+  });
+
+  it("knows a link to the company server on a linked desktop, and no other site", () => {
+    expect(drivePlaceOfLink(`${here}/drive/i/design_0001`, linked, "http://127.0.0.1:4310")?.id).toBe("design_0001");
+    expect(drivePlaceOfLink("https://elsewhere.example.com/drive/i/design_0001", linked, here)).toBeNull();
+    expect(drivePlaceOfLink("javascript:alert(1)//drive/i/design_0001", linked, here)).toBeNull();
+    expect(drivePlaceOfLink(`${here}/drive/i/a"]{}`, undefined, here)).toBeNull();
   });
 });
