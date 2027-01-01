@@ -57,7 +57,9 @@ export function fewerHeadings(headings: readonly OutlineHeading[], most: number)
   let shown = headings;
   for (let depth = deepest; depth > 0 && shown.length > most; depth -= 1)
     shown = shown.filter((heading) => heading.depth < depth);
-  return shown;
+  if (shown.length <= most) return shown;
+  const share = most / shown.length;
+  return shown.filter((_, index) => Math.floor(index * share) !== Math.floor((index - 1) * share));
 }
 
 export function shownFor(

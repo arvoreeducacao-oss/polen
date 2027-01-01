@@ -102,14 +102,23 @@ describe("the short outline of a long document", () => {
   const headings = [0, 1, 2, 1, 0, 1].map((depth, index) => ({ id: `h${index}`, depth, text: `Part ${index}` }));
   const ids = (most: number) => fewerHeadings(headings, most).map((heading) => heading.id);
 
-  it("drops the deepest levels first and always keeps the highest", () => {
+  it("is spread over the document when even the highest level is too long", () => {
+    const many = Array.from({ length: 500 }, (_, index) => ({ id: `h${index}`, depth: 0, text: `Part ${index}` }));
+    const short = fewerHeadings(many, 60);
+    expect(short).toHaveLength(60);
+    expect(short[0]?.id).toBe("h0");
+    expect(Number(short.at(-1)?.id.slice(1))).toBeGreaterThan(480);
+    expect(fewerHeadings(headings, 1)).toHaveLength(1);
+  });
+
+  it("drops the deepest levels first", () => {
     expect(ids(6)).toHaveLength(6);
     expect(ids(5)).toEqual(["h0", "h1", "h3", "h4", "h5"]);
-    expect(ids(1)).toEqual(["h0", "h4"]);
+    expect(ids(2)).toEqual(["h0", "h4"]);
   });
 
   it("marks the closest heading it shows above the one being read", () => {
-    const short = fewerHeadings(headings, 1);
+    const short = fewerHeadings(headings, 2);
     expect(shownFor(headings, short, "h3")).toBe("h0");
     expect(shownFor(headings, short, "h5")).toBe("h4");
     expect(shownFor(headings, short, null)).toBeNull();

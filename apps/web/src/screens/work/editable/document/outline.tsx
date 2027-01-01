@@ -15,7 +15,7 @@ import {
 const readingLine = 120;
 const blockClass = ".bn-block-outer";
 const fewest = 2;
-const mostLines = 36;
+const mostLines = 60;
 const closeDelayMs = 180;
 const settleMs = 120;
 const takeoverEvents = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
