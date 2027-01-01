@@ -36,7 +36,10 @@ export function FilesFrame({
   const [count, setCount] = useState<HTMLElement | null>(null);
   const [actions, setActions] = useState<HTMLElement | null>(null);
   const scroll = useRef<HTMLDivElement>(null);
+  const shown = useRef(place);
   useLayoutEffect(() => {
+    if (shown.current === place) return;
+    shown.current = place;
     if (scroll.current) scroll.current.scrollTop = 0;
   }, [place]);
   return (

@@ -46,7 +46,7 @@ export function useNewFolder(parentId: string | null) {
   const start = () => setDialogState((current) => ({ open: true, session: current.session + 1 }));
   const dialog = (
     <DriveNameDialog
-      key={dialogState.session}
+      key={`folder-${dialogState.session}`}
       open={dialogState.open}
       title={t("drive.newFolder")}
       initial=""
@@ -69,7 +69,7 @@ export function useNewScreensFile(parentId: string | null) {
   const start = () => setDialogState((current) => ({ open: true, session: current.session + 1 }));
   const dialog = (
     <DriveNameDialog
-      key={dialogState.session}
+      key={`screens-${dialogState.session}`}
       open={dialogState.open}
       title={t("drive.newScreens")}
       initial=""
