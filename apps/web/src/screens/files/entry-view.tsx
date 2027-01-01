@@ -696,7 +696,7 @@ export function EntryTable({
   const [opened, setOpened] = useState<Set<string>>(new Set());
   const { pathname, search } = useLocation();
   const shownStacks = sections.flatMap((section) => section.stacks);
-  const { rows, end } = useDrawnRows(`${pathname}${search}`, shownStacks.length);
+  const { rows, end } = useDrawnRows(`${pathname}${search}`, folders.length + shownStacks.length);
   const shown = shownStacks.flatMap((stack) =>
     opened.has(stack.head.key) ? [stack.head, ...stack.copies] : [stack.head],
   );
@@ -787,7 +787,7 @@ export function EntryTable({
             <div className="files-row files-when-row" aria-hidden="true">
               <span className="files-when">{t("files.folders")}</span>
             </div>
-            {folders.map((folder) => (
+            {folders.slice(0, rows).map((folder) => (
               <div
                 key={folder.id}
                 role="row"
@@ -828,7 +828,7 @@ export function EntryTable({
             ))}
           </div>
         ) : null}
-        {drawnSections(sections, rows).map((section) => (
+        {drawnSections(sections, rows - folders.length).map((section) => (
           <div key={section.group} role="rowgroup" aria-label={t(dateGroupLabel[section.group])}>
             <div className="files-row files-when-row" aria-hidden="true">
               <span className="files-when">{t(dateGroupLabel[section.group])}</span>

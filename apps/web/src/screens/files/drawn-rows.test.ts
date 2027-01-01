@@ -39,6 +39,11 @@ describe("rows drawn of a long list", () => {
     expect(drawnSections(sections, 13).map(({ group }) => group)).toEqual(["today", "week"]);
   });
 
+  it("draws no file while the folders above them still fill the rows", () => {
+    expect(drawnSections(sections, -40)).toEqual([]);
+    expect(drawnSections(sections, 0)).toEqual([]);
+  });
+
   it("draws everything when the list is short, without copying the groups", () => {
     const drawn = drawnSections(sections, 5_000);
     expect(drawnCount(drawn)).toBe(2_013);
