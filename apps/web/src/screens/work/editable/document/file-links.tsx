@@ -57,7 +57,7 @@ export function useFileLinkOpening(placeOf: PlaceOfLink): (event: MouseEvent) =>
 export function openLinkElsewhere(event: MouseEvent): boolean {
   const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>(linkSelector) : null;
   if (!link?.href) return false;
-  window.open(link.href, link.target);
+  window.open(link.href, link.target, "noopener");
   return true;
 }
 
