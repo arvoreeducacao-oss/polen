@@ -878,6 +878,7 @@
 }
 
 .files-table {
+  container: files-table / inline-size;
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--line);
   border-radius: 18px;
@@ -1103,13 +1104,22 @@ a.files-from:hover span {
   margin-bottom: 12px;
 }
 
-@media (max-width: 900px) {
+.drive-page:has(.files-details) .files-row {
+  grid-template-columns: 24px minmax(0, 1fr) 150px 96px 36px;
+}
+
+.drive-page:has(.files-details) .files-table.no-select .files-row {
+  grid-template-columns: minmax(0, 1fr) 150px 96px 36px;
+}
+
+@container files-table (max-width: 600px) {
   .files-row,
-  .files-table.no-readers .files-row {
-    grid-template-columns: 24px minmax(0, 1fr) 96px 36px;
+  .files-table.no-readers .files-row,
+  .drive-page:has(.files-details) .files-row {
+    grid-template-columns: 18px minmax(0, 1fr) 96px 28px;
   }
 
-  .files-col-readers {
+  .files-row > .files-col-readers {
     display: none;
   }
 }
@@ -1126,9 +1136,10 @@ a.files-from:hover span {
   grid-template-columns: minmax(0, 1fr) 110px 36px;
 }
 
-@media (max-width: 900px) {
+@container files-table (max-width: 600px) {
   .files-table.no-select .files-row,
-  .files-table.no-select.no-readers .files-row {
+  .files-table.no-select.no-readers .files-row,
+  .drive-page:has(.files-details) .files-table.no-select .files-row {
     grid-template-columns: minmax(0, 1fr) 96px 36px;
   }
 }
@@ -1287,14 +1298,6 @@ a.files-from:hover span {
   .drive-page:has(.files-details) {
     padding-right: 32px;
   }
-}
-
-.drive-page:has(.files-details) .files-row {
-  grid-template-columns: 24px minmax(0, 1fr) 150px 96px 36px;
-}
-
-.drive-page:has(.files-details) .files-table.no-select .files-row {
-  grid-template-columns: minmax(0, 1fr) 150px 96px 36px;
 }
 
 .files-row.files-when-row {
@@ -1725,7 +1728,7 @@ a.files-tree-row.on:hover {
   }
 }
 
-@media (max-width: 900px) {
+@container files-table (max-width: 600px) {
   .files-trash .files-row {
     grid-template-columns: 18px minmax(0, 1fr) 120px 28px;
   }
@@ -1820,7 +1823,7 @@ a.files-tree-row.on:hover {
   gap: 8px;
 }
 
-@media (max-width: 900px) {
+@container files-table (max-width: 600px) {
   .files-results-table .files-row {
     grid-template-columns: 18px minmax(0, 1fr) 96px 28px;
   }
