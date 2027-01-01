@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { useSearchParams } from "react-router";
-import { Loading } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useCompanyMe } from "../company/queries.ts";
 import { DriveSharedBody } from "../drive/shared.tsx";
 import { useDebounced } from "../drive/sharing.ts";
+import { EntryTableLoading } from "./entry-view.tsx";
 import { FilesFrame, type FilesFramePlace } from "./files-frame.tsx";
 import { MyFilesPlace } from "./my-files-place.tsx";
 import { RecentPlace } from "./recent-place.tsx";
@@ -27,7 +27,7 @@ export function FilesScreen() {
   };
 
   const pages: Record<FilesFramePlace, { title: string; help: string; body: ReactNode }> = {
-    pending: { title: t("files.title"), help: "", body: <Loading /> },
+    pending: { title: t("files.title"), help: "", body: <EntryTableLoading showEditor={false} /> },
     recent: { title: t("drive.recent.title"), help: t("drive.recent.help"), body: <RecentPlace /> },
     shared: { title: t("drive.shared.title"), help: t("drive.subtitle"), body: <DriveSharedBody /> },
     all: {

@@ -9,7 +9,7 @@ export type SkeletonShape = "document" | "sheet" | "slides" | "video" | "board";
 export function skeletonShapeFor(kind: ArtifactKind | null): SkeletonShape | null {
   if (kind === "document" || kind === "markdown") return "document";
   if (kind === "spreadsheet") return "sheet";
-  if (kind === "presentation") return "slides";
+  if (kind === "presentation" || kind === "deck") return "slides";
   if (kind === "video") return "video";
   if (kind === "board" || kind === "design") return "board";
   return null;
@@ -42,9 +42,46 @@ function DocumentGhost() {
   );
 }
 
-const sheetColumns = 7;
-const sheetRows = 14;
+const sheetColumns = 6;
+const sheetFilledRows = 14;
+const sheetRows = 40;
 const cellFill = [76, 52, 0, 88, 34, 64, 0, 46, 70, 0, 58, 82];
+
+function SheetCellGhost({ row, column }: { row: number; column: number }) {
+  const fill = row === 0 ? 70 : (cellFill[(row * 5 + column * 3) % cellFill.length] ?? 0);
+  return (
+    <span className="sk-cell">
+      {fill ? (
+        <Ghost className={row === 0 ? "sk-cell-bar sk-strong" : "sk-cell-bar"} style={{ width: `${fill}%` }} />
+      ) : null}
+    </span>
+  );
+}
+
+export function SheetGridGhost({ formula = true }: { formula?: boolean }) {
+  return (
+    <>
+      {formula ? (
+        <div className="sk-sheet-formula">
+          <Ghost className="sk-pill" style={{ width: 28 }} />
+          <Ghost className="sk-line" style={{ width: 120 }} />
+        </div>
+      ) : null}
+      <div className="sk-grid">
+        <div className="sk-grid-rows">
+          {Array.from({ length: sheetRows }, (_, row) => (
+            <Ghost key={row} className="sk-letter" />
+          ))}
+        </div>
+        <div className="sk-grid-cells" style={{ gridTemplateColumns: `repeat(${sheetColumns}, 88px)` }}>
+          {Array.from({ length: sheetFilledRows * sheetColumns }, (_, index) => (
+            <SheetCellGhost key={index} row={Math.floor(index / sheetColumns)} column={index % sheetColumns} />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
 
 function SheetGhost() {
   return (
@@ -54,36 +91,7 @@ function SheetGhost() {
           <Ghost key={index} className="sk-pill" style={{ width }} />
         ))}
       </div>
-      <div className="sk-sheet-formula">
-        <Ghost className="sk-pill" style={{ width: 36 }} />
-        <Ghost className="sk-line" style={{ width: "38%" }} />
-      </div>
-      <div className="sk-grid" style={{ gridTemplateColumns: `36px repeat(${sheetColumns}, minmax(0, 1fr))` }}>
-        <span className="sk-corner" />
-        {Array.from({ length: sheetColumns }, (_, column) => (
-          <span key={`head-${column}`} className="sk-head">
-            <Ghost className="sk-letter" />
-          </span>
-        ))}
-        {Array.from({ length: sheetRows }, (_, row) => [
-          <span key={`row-${row}`} className="sk-head sk-row-head">
-            <Ghost className="sk-letter" />
-          </span>,
-          ...Array.from({ length: sheetColumns }, (_, column) => {
-            const fill = row === 0 ? 70 : (cellFill[(row * 5 + column * 3) % cellFill.length] ?? 0);
-            return (
-              <span key={`cell-${row}-${column}`} className="sk-cell">
-                {fill ? (
-                  <Ghost
-                    className={row === 0 ? "sk-cell-bar sk-strong" : "sk-cell-bar"}
-                    style={{ width: `${fill}%` }}
-                  />
-                ) : null}
-              </span>
-            );
-          }),
-        ])}
-      </div>
+      <SheetGridGhost />
     </div>
   );
 }

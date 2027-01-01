@@ -3,13 +3,12 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { DriveMe, DriveSearchResult } from "@polen/shared";
 import { RastroSeal } from "../../components/rastro.tsx";
-import { Loading } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useDriveSearch, useDriveStatus } from "../drive/api.ts";
 import { useDriveSavedTargets } from "../drive/save-dialog.tsx";
 import { queryWords } from "../search/merge.ts";
 import { Highlighted } from "../search/search-result.tsx";
-import { EntryFilters, EntryIcon, entryTypeLabel } from "./entry-view.tsx";
+import { EntryFilters, EntryIcon, NamedTableLoading, entryTypeLabel } from "./entry-view.tsx";
 import { FilesHeadCount } from "./files-frame.tsx";
 import { driveKey, useLibraryItems } from "./library-data.tsx";
 import {
@@ -180,7 +179,11 @@ export function FilesSearchResults({ query, onClear }: { query: string; onClear:
       ) : null}
       {library.error ? <ResultsProblem text={t("files.results.chatsFailed")} onRetry={library.retry} /> : null}
       {waiting ? (
-        <Loading />
+        <NamedTableLoading
+          className="files-results-table"
+          personLabel="files.column.where"
+          dateLabel="files.column.modified"
+        />
       ) : found.length === 0 ? (
         driveFailed || library.error ? null : (
           <NoResults query={query} onClear={onClear} />

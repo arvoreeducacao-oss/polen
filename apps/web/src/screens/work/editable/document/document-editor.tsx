@@ -50,6 +50,7 @@ import { roomUndoExtension } from "./room-undo.ts";
 import { documentSchema } from "./document-schema.ts";
 import { DocumentToolsContext } from "./document-tools.ts";
 import { fromEditorBlocks, sameBlocks, toEditorBlocks } from "./editor-blocks.ts";
+import { useKeptScroll } from "./kept-scroll.ts";
 import { MentionMenu, mentionCandidates, type MentionCandidate } from "./mention.tsx";
 import {
   ColumnTypeIcons,
@@ -236,6 +237,7 @@ export default function DocumentEditor({
         },
     [room],
   );
+  useKeptScroll(host, editor);
   const shown = useRef(content.blocks);
   const replacing = useRef(false);
   const driveLink = useDriveLink("artifact", artifactId, !readOnly && !room);

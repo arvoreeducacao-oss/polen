@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import type {
   ArtifactPreviewTheme,
   DriveAccessList,
@@ -285,8 +285,14 @@ export async function downloadDriveFile(itemId: string, ref: DriveBlobRef): Prom
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+export const driveStatusQuery = queryOptions({
+  queryKey: driveKeys.status,
+  queryFn: driveApi.status,
+  staleTime: 30_000,
+});
+
 export function useDriveStatus() {
-  return useQuery({ queryKey: driveKeys.status, queryFn: driveApi.status, staleTime: 30_000 });
+  return useQuery(driveStatusQuery);
 }
 
 export function useCanCreateScreensFiles(): boolean {
@@ -294,12 +300,14 @@ export function useCanCreateScreensFiles(): boolean {
   return status.data?.state === "ready" && status.data.person.screensReadOnly !== true;
 }
 
-export function useDriveList(parentId: string | null, enabled = true) {
-  return useQuery({
+export const driveListQuery = (parentId: string | null) =>
+  queryOptions({
     queryKey: driveKeys.list(parentId),
     queryFn: async () => (parentId === null ? await driveApi.mine() : await driveApi.children(parentId)).items,
-    enabled,
   });
+
+export function useDriveList(parentId: string | null, enabled = true) {
+  return useQuery({ ...driveListQuery(parentId), enabled });
 }
 
 export function useDriveTrash(enabled = true) {
@@ -329,23 +337,23 @@ export function useDriveOffline(enabled: boolean) {
   return useQuery({ queryKey: driveKeys.offline, queryFn: driveApi.offline, enabled, retry: false });
 }
 
+export const driveItemQuery = (itemId: string) =>
+  queryOptions({ queryKey: driveKeys.item(itemId), queryFn: () => driveApi.item(itemId), retry: false });
+
 export function useDriveItem(itemId: string | undefined) {
-  return useQuery({
-    queryKey: driveKeys.item(itemId ?? ""),
-    queryFn: () => driveApi.item(itemId ?? ""),
-    enabled: Boolean(itemId),
-    retry: false,
-  });
+  return useQuery({ ...driveItemQuery(itemId ?? ""), enabled: Boolean(itemId) });
 }
 
-export function useDriveVersion(itemId: string, number: number) {
-  return useQuery({
+export const driveVersionQuery = (itemId: string, number: number) =>
+  queryOptions({
     queryKey: driveKeys.version(itemId, number),
     queryFn: () => driveApi.version(itemId, number),
-    enabled: number > 0,
     staleTime: Infinity,
     retry: false,
   });
+
+export function useDriveVersion(itemId: string, number: number) {
+  return useQuery({ ...driveVersionQuery(itemId, number), enabled: number > 0 });
 }
 
 export function useDriveVersions(itemId: string, currentVersion: number) {
@@ -441,14 +449,16 @@ export function useDriveItemStatus(itemId: string, enabled: boolean) {
   });
 }
 
-export function useDriveFileText(itemId: string, ref: DriveBlobRef, enabled: boolean) {
-  return useQuery({
+export const driveFileTextQuery = (itemId: string, ref: DriveBlobRef) =>
+  queryOptions({
     queryKey: driveKeys.file(itemId, ref.sha256),
     queryFn: async () => await (await fetchDriveFile(itemId, ref)).text(),
-    enabled,
     staleTime: Infinity,
     retry: false,
   });
+
+export function useDriveFileText(itemId: string, ref: DriveBlobRef, enabled: boolean) {
+  return useQuery({ ...driveFileTextQuery(itemId, ref), enabled });
 }
 
 export function useDriveFileBlob(itemId: string, ref: DriveBlobRef, enabled: boolean) {

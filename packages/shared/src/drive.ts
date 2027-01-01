@@ -313,6 +313,7 @@ export type DriveItemReaders = z.infer<typeof DriveItemReaders>;
 export const DriveItem = z.object({
   id: DriveId,
   kind: DriveItemKind,
+  artifactKind: ArtifactKind.optional(),
   title: DriveTitle,
   parentId: DriveId.nullable(),
   ownerId: DriveId.nullable(),
@@ -819,6 +820,9 @@ export const DocumentRoomTicketRequest = z.object({ identity: DocumentRoomIdenti
 
 export const DocumentRoomTicket = z.object({ ticket: z.string().min(20).max(200) }).strict();
 export type DocumentRoomTicket = z.infer<typeof DocumentRoomTicket>;
+
+export const DocumentRoomEntry = DocumentRoomStatus.extend({ ticket: DocumentRoomTicket.shape.ticket.optional() });
+export type DocumentRoomEntry = z.infer<typeof DocumentRoomEntry>;
 export type DriveErrorCode = z.infer<typeof DriveErrorCode>;
 
 export const DriveError = z.object({ error: DriveErrorCode });

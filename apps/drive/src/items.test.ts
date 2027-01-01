@@ -151,6 +151,15 @@ describe("folders and items", () => {
     expect((await call("lin", "GET", `/items/${id}`)).status).toBe(404);
   });
 
+  it("says what kind of file an artifact is, in a list and on its own", async () => {
+    const children = (await call("ada", "GET", `/folders/${pricing.id}/children`)).json.items as DriveItem[];
+    expect(children.find((item) => item.id === calculator.id)).toMatchObject({ artifactKind: "html" });
+    expect((await call("ada", "GET", `/items/${calculator.id}`)).json).toMatchObject({ artifactKind: "html" });
+    const others = children.filter((item) => item.kind !== "artifact");
+    expect(others.length).toBeGreaterThan(0);
+    for (const item of others) expect(item.artifactKind).toBeUndefined();
+  });
+
   it("says who changed each item last and how many items each folder holds", async () => {
     const children = (await call("ada", "GET", `/folders/${pricing.id}/children`)).json.items as DriveItem[];
     const graceDraft = children.find((item) => item.title === "Grace draft");

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  ArtifactKind,
   DesignFrameChanges,
   DriveItemKind,
   DriveManifest,
@@ -54,6 +55,7 @@ export const ItemRow = z.object({
   editor_name: z.string().nullable().optional(),
   editor_picture: StoredPicture.optional(),
   child_count: z.coerce.number().int().nullable().optional(),
+  artifact_kind: ArtifactKind.nullable().optional().catch(null),
   team_folder: z.boolean(),
   current_version: z.coerce.number().int(),
   created_at: z.coerce.date(),
@@ -130,6 +132,9 @@ export const selectItemWithAccess = `
       WHERE v.item_id = i.id AND v.number = i.current_version) AS editor_name,
     (SELECT e.picture FROM versions v JOIN people e ON e.id = v.author_id
       WHERE v.item_id = i.id AND v.number = i.current_version) AS editor_picture,
+    CASE WHEN i.kind = 'artifact' THEN
+      (SELECT v.manifest->>'artifactKind' FROM versions v
+        WHERE v.item_id = i.id AND v.number = i.current_version) END AS artifact_kind,
     CASE WHEN i.kind = 'folder' THEN
       (SELECT count(*) FROM items c WHERE c.parent_id = i.id AND c.trashed_at IS NULL) END AS child_count,
     CASE WHEN i.owner_id = $1 THEN ${heldCondition("i")} ELSE false END AS held,
@@ -183,6 +188,7 @@ export function toDriveItem(row: ItemRow): DriveItem {
     ...(row.owner_picture ? { ownerPicture: row.owner_picture } : {}),
     ...(row.editor_id ? { editorId: row.editor_id, editorName: row.editor_name ?? null } : {}),
     ...(row.editor_id && row.editor_picture ? { editorPicture: row.editor_picture } : {}),
+    ...(row.artifact_kind ? { artifactKind: row.artifact_kind } : {}),
     ...(row.child_count === null || row.child_count === undefined ? {} : { childCount: row.child_count }),
     teamFolder: row.team_folder,
     currentVersion: row.current_version,

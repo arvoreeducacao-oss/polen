@@ -1,12 +1,13 @@
 import { ArrowClockwiseIcon, StopIcon, WifiSlashIcon } from "@phosphor-icons/react";
-import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   Deck,
   Design,
   HtmlDeck,
   DocumentContent,
   documentWidth,
+  DocumentRoomEntry,
   DocumentRoomSeeded,
   DocumentRoomStatus,
   DocumentRoomTicket,
@@ -21,6 +22,7 @@ import { DrivePersonAvatar } from "../../components/company-person-avatar.tsx";
 import { RastroSeal } from "../../components/rastro.tsx";
 import { ApiError, request } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
+import { driveKeys } from "./api.ts";
 import {
   DocumentRoomConnection,
   RoomEditorBridge,
@@ -36,12 +38,15 @@ import {
 } from "../work/editable/document/document-room.ts";
 
 const maxStartsOver = 3;
+const spareTicketMs = 45_000;
 export const offlineLockMs = 30_000;
 export const reconnectingGraceMs = 2_000;
 
 const roomApi = {
   status: async (itemId: string) =>
     DocumentRoomStatus.parse(await request<unknown>(`/api/drive/items/${encodeURIComponent(itemId)}/room`)),
+  enter: async (itemId: string) =>
+    DocumentRoomEntry.parse(await request<unknown>(`/api/drive/items/${encodeURIComponent(itemId)}/room?enter=1`)),
   seed: async (itemId: string, body: DocumentRoomSeed) =>
     DocumentRoomSeeded.parse(
       await request<unknown>(`/api/drive/items/${encodeURIComponent(itemId)}/room/seed`, {
@@ -108,10 +113,7 @@ export function seedStateOf(kind: RoomKind, raw: string): Uint8Array | null {
   return content.success ? roomStateOf(content.data.blocks, documentWidth(content.data)) : null;
 }
 
-async function joinableIdentity(itemId: string, version: number, raw: string, canSeed: boolean, kind: RoomKind) {
-  const status = await roomApi.status(itemId);
-  if (status.identity) return status.identity;
-  if (!canSeed || status.currentVersion !== version) return null;
+async function seededIdentity(itemId: string, version: number, raw: string, kind: RoomKind): Promise<string | null> {
   const state = seedStateOf(kind, raw);
   if (!state) return null;
   try {
@@ -135,23 +137,29 @@ export function useRoomStatus(itemId: string | null) {
   });
 }
 
+type RoomHealth = {
+  offlineMs: number | null;
+  reconnecting: boolean;
+  locked: boolean;
+  pending: boolean;
+  retry: () => void;
+};
+
 export type DocumentRoomState =
   | { state: "off" }
-  | { state: "joining" }
-  | {
+  | ({ state: "joining" } & RoomHealth)
+  | ({
       state: "ready";
       binding: DocumentRoomBinding;
       link: RoomLink;
       people: RoomUser[];
       modelWork: ModelWork | null;
       stopModel: (round: string) => void;
-      offlineMs: number | null;
-      reconnecting: boolean;
-      locked: boolean;
-      pending: boolean;
-      retry: () => void;
-    };
+    } & RoomHealth);
 
+type Found = { identity: string; version: number };
+type Unseeded = { currentVersion: number; version: number };
+type SpareTicket = { identity: string; ticket: string; at: number };
 type Joined = { connection: DocumentRoomConnection; binding: DocumentRoomBinding };
 
 function othersIn(connection: DocumentRoomConnection, me: string): RoomUser[] {
@@ -177,6 +185,7 @@ export function useDocumentRoom({
   itemId,
   version,
   raw,
+  enabled = raw !== null,
   canWrite,
   person,
   seed = true,
@@ -185,31 +194,37 @@ export function useDocumentRoom({
   itemId: string;
   version: number;
   raw: string | null;
+  enabled?: boolean;
   canWrite: boolean;
   person: { id: string; name: string } | null;
   seed?: boolean;
   kind?: RoomKind;
 }): DocumentRoomState {
-  const [identity, setIdentity] = useState<string | null>(null);
+  const client = useQueryClient();
+  const [found, setFound] = useState<Found | null>(null);
+  const [unseeded, setUnseeded] = useState<Unseeded | null>(null);
   const [off, setOff] = useState(false);
   const [startsOver, setStartsOver] = useState(0);
   const [joined, setJoined] = useState<Joined | null>(null);
+  const [synced, setSynced] = useState(false);
   const [link, setLink] = useState<RoomLink>("connecting");
   const [people, setPeople] = useState<RoomUser[]>([]);
   const [modelWork, setModelWork] = useState<ModelWork | null>(null);
   const [pending, setPending] = useState(false);
   const [offlineSince, setOfflineSince] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const wanted = raw !== null && person !== null && !off;
+  const spareTicket = useRef<SpareTicket | null>(null);
+  const wanted = enabled && person !== null && !off;
   const personId = person?.id ?? null;
   const personName = person?.name ?? null;
-  const hasRaw = raw !== null;
   const canSeed = canWrite && seed;
+  const identity = found?.identity ?? null;
+  const askedFor = found?.version ?? version;
 
   useEffect(() => {
     setOff(false);
     setStartsOver(0);
-  }, [itemId, version, hasRaw]);
+  }, [itemId, version, enabled]);
 
   useEffect(() => {
     if (startsOver >= maxStartsOver) setOff(true);
@@ -227,13 +242,46 @@ export function useDocumentRoom({
   }, [offlineSince]);
 
   useEffect(() => {
-    if (!wanted || raw === null) return;
+    if (!wanted) return;
     let live = true;
-    setIdentity(null);
-    joinableIdentity(itemId, version, raw, canSeed, kind)
+    roomApi
+      .enter(itemId)
+      .then((entry) => {
+        if (!live) return;
+        if (!entry.identity) {
+          setUnseeded({ currentVersion: entry.currentVersion, version: askedFor });
+          return;
+        }
+        if (entry.ticket) {
+          spareTicket.current = { identity: entry.identity, ticket: entry.ticket, at: Date.now() };
+        }
+        setFound({ identity: entry.identity, version: askedFor });
+      })
+      .catch(() => {
+        if (live) setOff(true);
+      });
+    return () => {
+      live = false;
+      setFound(null);
+      setUnseeded(null);
+    };
+  }, [wanted, itemId, askedFor, startsOver]);
+
+  useEffect(() => {
+    if (!wanted || !unseeded || unseeded.version !== version) return;
+    if (!canSeed || unseeded.currentVersion !== version) {
+      if (unseeded.currentVersion > version) {
+        void client.invalidateQueries({ queryKey: driveKeys.item(itemId), exact: true });
+      }
+      setOff(true);
+      return;
+    }
+    if (raw === null) return;
+    let live = true;
+    seededIdentity(itemId, version, raw, kind)
       .then((next) => {
         if (!live) return;
-        if (next) setIdentity(next);
+        if (next) setFound({ identity: next, version });
         else setOff(true);
       })
       .catch(() => {
@@ -242,22 +290,28 @@ export function useDocumentRoom({
     return () => {
       live = false;
     };
-  }, [wanted, itemId, version, raw, canSeed, kind, startsOver]);
+  }, [wanted, unseeded, itemId, version, raw, canSeed, kind, client]);
 
   useEffect(() => {
     if (!wanted || !identity || personId === null || personName === null) return;
     const user = roomUserOf(personId, personName);
     const connection = new DocumentRoomConnection({
-      ticket: async () => (await roomApi.ticket(itemId, identity)).ticket,
+      ticket: async () => {
+        const spare = spareTicket.current;
+        spareTicket.current = null;
+        if (spare?.identity === identity && Date.now() - spare.at < spareTicketMs) return spare.ticket;
+        return (await roomApi.ticket(itemId, identity)).ticket;
+      },
       socketUrl: roomSocketUrl,
       onLink: (next) => {
         setLink(next);
         setOfflineSince((since) => (next === "offline" ? (since ?? Date.now()) : null));
       },
       onPending: setPending,
+      onSynced: () => setSynced(true),
       onEnd: (end) => {
         setJoined(null);
-        setIdentity(null);
+        setFound(null);
         if (end === "access_lost") setOff(true);
         else setStartsOver((count) => count + 1);
       },
@@ -279,6 +333,7 @@ export function useDocumentRoom({
         bridge: new RoomEditorBridge(),
       },
     });
+    setSynced(false);
     setPeople([]);
     setModelWork(null);
     setPending(false);
@@ -288,12 +343,20 @@ export function useDocumentRoom({
       connection.awareness.off("change", refresh);
       connection.stop();
       setJoined(null);
+      setOfflineSince(null);
     };
   }, [wanted, identity, itemId, personId, personName, canWrite]);
 
   if (!wanted) return { state: "off" };
-  if (!joined) return { state: "joining" };
   const offlineMs = offlineSince === null ? null : Math.max(0, now - offlineSince);
+  const health: RoomHealth = {
+    offlineMs,
+    reconnecting: offlineMs !== null && offlineMs >= reconnectingGraceMs && offlineMs < offlineLockMs,
+    locked: offlineMs !== null && offlineMs >= offlineLockMs,
+    pending,
+    retry: () => joined?.connection.retryNow(),
+  };
+  if (!joined || !synced) return { state: "joining", ...health };
   return {
     state: "ready",
     binding: joined.binding,
@@ -301,11 +364,7 @@ export function useDocumentRoom({
     people,
     modelWork,
     stopModel: (round) => joined.connection.awareness.setLocalStateField("stopRound", round),
-    offlineMs,
-    reconnecting: offlineMs !== null && offlineMs >= reconnectingGraceMs && offlineMs < offlineLockMs,
-    locked: offlineMs !== null && offlineMs >= offlineLockMs,
-    pending,
-    retry: () => joined.connection.retryNow(),
+    ...health,
   };
 }
 

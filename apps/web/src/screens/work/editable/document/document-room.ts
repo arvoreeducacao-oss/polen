@@ -166,6 +166,7 @@ export type RoomConnectionOptions = {
   onLink: (link: RoomLink) => void;
   onEnd: (end: RoomEnd) => void;
   onPending?: (pending: boolean) => void;
+  onSynced?: () => void;
   createSocket?: (url: string) => WebSocket;
   retryMs?: (attempt: number) => number;
 };
@@ -186,6 +187,7 @@ export class DocumentRoomConnection {
   private stopped = false;
   private retry: ReturnType<typeof setTimeout> | null = null;
   private pending = false;
+  private synced = false;
   private lastLocalChange = 0;
   private readonly options: RoomConnectionOptions;
 
@@ -228,6 +230,12 @@ export class DocumentRoomConnection {
     if (this.pending === pending) return;
     this.pending = pending;
     this.options.onPending?.(pending);
+  }
+
+  private markSynced(): void {
+    if (this.synced) return;
+    this.synced = true;
+    this.options.onSynced?.();
   }
 
   stop(): void {
@@ -310,7 +318,8 @@ export class DocumentRoomConnection {
     if (kind === messageSync) {
       const reply = encoding.createEncoder();
       encoding.writeVarUint(reply, messageSync);
-      syncProtocol.readSyncMessage(decoder, reply, this.doc, this);
+      const step = syncProtocol.readSyncMessage(decoder, reply, this.doc, this);
+      if (step === syncProtocol.messageYjsSyncStep2) this.markSynced();
       if (encoding.length(reply) > 1 && this.socket?.readyState === WebSocket.OPEN) {
         this.socket.send(encoding.toUint8Array(reply));
         this.markPending(false);

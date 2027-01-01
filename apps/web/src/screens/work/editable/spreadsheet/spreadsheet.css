@@ -156,6 +156,15 @@
   min-height: 0;
 }
 
+.sheet-drawing {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
 .sheet-editor.read-only [data-u-comp="sheet-bar-append-button"],
 .sheet-editor.read-only footer [data-u-command] {
   display: none;

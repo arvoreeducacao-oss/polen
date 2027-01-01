@@ -3,14 +3,14 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { DriveItem, DriveTrash } from "@polen/shared";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { driveApi, driveKeys, useDriveStatus, useDriveTrash } from "./api.ts";
 import { DriveGate } from "./drive-gate.tsx";
 import { kindLabel } from "./drive-list.tsx";
 import { PersonAvatar } from "../../components/person-avatar.tsx";
-import { EntryIcon, FolderShape } from "../files/entry-view.tsx";
+import { EntryIcon, FolderShape, NamedTableLoading } from "../files/entry-view.tsx";
 import { driveEntry } from "../files/my-files.ts";
 import { DrivePage } from "./drive-page.tsx";
 import { trashDaysLeft } from "./trash-days.ts";
@@ -189,6 +189,10 @@ function TrashList({ trash, meId }: { trash: DriveTrash; meId: string | null }) 
   );
 }
 
+const trashLoading = (
+  <NamedTableLoading className="files-trash" personLabel="drive.trash.column.by" dateLabel="drive.trash.column.left" />
+);
+
 export function DriveTrashScreen() {
   const { t, plural } = useI18n();
   const status = useDriveStatus();
@@ -198,9 +202,9 @@ export function DriveTrashScreen() {
       {trash.data ? (
         <p className="sub2 drive-subtitle">{plural("drive.trash.subtitle", trash.data.trashDays)}</p>
       ) : null}
-      <DriveGate>
+      <DriveGate loading={trashLoading}>
         {() => {
-          if (trash.isLoading) return <Loading />;
+          if (trash.isLoading) return trashLoading;
           if (trash.error || !trash.data)
             return <ErrorState error={trash.error} onRetry={() => void trash.refetch()} />;
           return <TrashList trash={trash.data} meId={status.data?.state === "ready" ? status.data.person.id : null} />;

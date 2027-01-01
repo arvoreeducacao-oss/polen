@@ -261,6 +261,16 @@ describe("pages and status in the lists", () => {
     expect(entries.map((entry) => entry.category)).toEqual(["page", "page", "page", "app"]);
   });
 
+  it("files an artifact under what it is, whatever its name says", () => {
+    const typed = (artifactKind: DriveItem["artifactKind"]) =>
+      driveEntry(driveItem("item_budget", "Budget", { artifactKind }), null).category;
+    expect([typed("spreadsheet"), typed("presentation"), typed("document")]).toEqual([
+      "spreadsheet",
+      "presentation",
+      "document",
+    ]);
+  });
+
   it("offers only the statuses present, in their order", () => {
     expect(entryStatuses(entries)).toEqual(["in-review", "decided"]);
     expect(entryStatuses(entries.slice(3))).toEqual([]);

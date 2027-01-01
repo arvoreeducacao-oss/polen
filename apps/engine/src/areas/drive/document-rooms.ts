@@ -5,7 +5,7 @@ import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import WebSocket, { WebSocketServer, type RawData } from "ws";
 import type { z } from "zod";
-import type { DocumentRoomTicket } from "@polen/shared";
+import type { DocumentRoomEntry, DocumentRoomTicket } from "@polen/shared";
 import {
   DocumentRoomSeed,
   DocumentRoomSeeded,
@@ -231,7 +231,10 @@ export function documentRoomRoutes(client: DocumentRoomClient, sockets: Document
   app.get("/items/:id/room", async (c) => {
     const id = itemOf(c.req.param("id"));
     if (!id.success) return c.json({ error: "not_found" }, 404);
-    return reply(await client.status(id.data));
+    const status = await client.status(id.data);
+    if (!status.ok || !status.data.identity || c.req.query("enter") !== "1") return reply(status);
+    const entry: DocumentRoomEntry = { ...status.data, ticket: sockets.issue(id.data, status.data.identity) };
+    return reply({ ok: true, data: entry });
   });
 
   app.post(

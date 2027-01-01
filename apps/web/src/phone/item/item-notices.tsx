@@ -6,7 +6,7 @@ import { modelWorkLabel, offlineSince, type DocumentRoomState } from "../../scre
 import { Sheet } from "../sheet.tsx";
 import { feel } from "../touch.ts";
 
-type ReadyRoom = Extract<DocumentRoomState, { state: "ready" }>;
+type OpenRoom = Exclude<DocumentRoomState, { state: "off" }>;
 
 function Notice({ icon, act, children }: { icon: ReactNode; act?: ReactNode; children: ReactNode }) {
   return (
@@ -34,11 +34,10 @@ function NoticeAct({ label, disabled, onClick }: { label: string; disabled?: boo
   );
 }
 
-function RoomNotice({ room }: { room: ReadyRoom }) {
+function RoomNotice({ room }: { room: OpenRoom }) {
   const words = useI18n();
   const { t } = words;
   const [stopping, setStopping] = useState<string | null>(null);
-  const { modelWork: work } = room;
   const cut = <WifiSlashIcon size={20} weight="bold" aria-hidden="true" />;
   if (room.locked && room.offlineMs !== null)
     return (
@@ -48,7 +47,8 @@ function RoomNotice({ room }: { room: ReadyRoom }) {
       </Notice>
     );
   if (room.reconnecting) return <Notice icon={cut}>{t("drive.room.reconnecting")}</Notice>;
-  if (!work) return null;
+  if (room.state !== "ready" || !room.modelWork) return null;
+  const work = room.modelWork;
   const stops = stopping === work.round;
   return (
     <Notice
@@ -145,7 +145,7 @@ export function ItemNotices({
           {t("phoneScreens.item.offlineCopy", { when: relativeTime(keptAt) })}
         </Notice>
       ) : null}
-      {room.state === "ready" ? <RoomNotice room={room} /> : null}
+      {room.state === "off" ? null : <RoomNotice room={room} />}
       {copy ? <CopyNotice pending={copy} /> : null}
     </>
   );

@@ -23,6 +23,7 @@ describe("ArtifactSkeleton", () => {
     expect(skeletonShapeFor("markdown")).toBe("document");
     expect(skeletonShapeFor("spreadsheet")).toBe("sheet");
     expect(skeletonShapeFor("presentation")).toBe("slides");
+    expect(skeletonShapeFor("deck")).toBe("slides");
     expect(skeletonShapeFor("video")).toBe("video");
     expect(skeletonShapeFor("board")).toBe("board");
     expect(skeletonShapeFor("html")).toBeNull();

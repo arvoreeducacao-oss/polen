@@ -21,7 +21,7 @@ const itemId = "abc123def456ghi789jkl012";
 const identity = "AAAAAAAAAAAAAAAA";
 const appOrigin = "http://127.0.0.1:4391";
 
-async function setup(options: { closeWith?: number; holdUpgrade?: boolean } = {}) {
+async function setup(options: { closeWith?: number; holdUpgrade?: boolean; seeded?: boolean } = {}) {
   const seen: { method: string; url: string; signature: string; body: string }[] = [];
   const sockets = new WebSocketServer({ noServer: true });
   const rooms = createServer((request, response) => {
@@ -35,7 +35,11 @@ async function setup(options: { closeWith?: number; holdUpgrade?: boolean } = {}
         body,
       });
       response.writeHead(200, { "content-type": "application/json" });
-      response.end(JSON.stringify(request.method === "POST" ? { identity } : { identity: null, currentVersion: 3 }));
+      response.end(
+        JSON.stringify(
+          request.method === "POST" ? { identity } : { identity: options.seeded ? identity : null, currentVersion: 3 },
+        ),
+      );
     });
   });
   rooms.on("upgrade", (request, socket, head) => {
@@ -103,6 +107,26 @@ describe("document rooms through the engine", () => {
       ["POST", `${roomApiPrefix}/documents/${itemId}/seed`, `signed:POST:${roomApiPrefix}/documents/${itemId}/seed`],
     ]);
     expect((await routes.request(`/items/not-an-id!/room/seed`, { method: "POST", body: "{}" })).status).toBe(400);
+  });
+
+  it("hands a ticket over with the status to who is entering a room that exists, and only then", async () => {
+    const { routes, engineUrl } = await setup({ seeded: true });
+    const entering = await routes.request(`/items/${itemId}/room?enter=1`);
+    expect(entering.headers.get("cache-control")).toBe("no-store");
+    const entry = (await entering.json()) as { identity: string; currentVersion: number; ticket: string };
+    expect(entry).toEqual({ identity, currentVersion: 3, ticket: expect.any(String) });
+    const browser = open(engineUrl, entry.ticket);
+    await new Promise((resolve, reject) => {
+      browser.on("open", resolve);
+      browser.on("error", reject);
+    });
+    expect(await refusal(open(engineUrl, entry.ticket))).toBe(401);
+    expect(await (await routes.request(`/items/${itemId}/room`)).json()).toEqual({ identity, currentVersion: 3 });
+    const empty = await setup();
+    expect(await (await empty.routes.request(`/items/${itemId}/room?enter=1`)).json()).toEqual({
+      identity: null,
+      currentVersion: 3,
+    });
   });
 
   it("carries the browser's messages to the room and back, once per ticket", async () => {

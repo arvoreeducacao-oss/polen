@@ -1,7 +1,7 @@
 import { CompassIcon, LockKeyIcon } from "@phosphor-icons/react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, type ReactNode } from "react";
-import { Link, Navigate, Outlet, createBrowserRouter, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, Outlet, createBrowserRouter, matchPath, useLocation, useNavigate } from "react-router";
 import { thisComputerQuestionPath, thisComputerSettingsPath } from "@polen/shared";
 import type { Locale } from "@polen/shared/i18n";
 import { Sidebar } from "./components/sidebar.tsx";
@@ -31,7 +31,9 @@ import { aiSetupLater, noAiRedirect } from "./screens/connect/no-ai.tsx";
 import { filesRoutes } from "./screens/files/routes.tsx";
 import { codeRoutes } from "./screens/code/routes.tsx";
 import { useScreensFullPage } from "./screens/drive/full-page.ts";
+import { DriveItemLoading } from "./screens/drive/item-skeleton.tsx";
 import { driveRoutes } from "./screens/drive/routes.tsx";
+import { warmDriveLinks } from "./screens/drive/warm-item.ts";
 import { personalizeRoutes } from "./screens/personalize/routes.tsx";
 import { QuickAskScreen } from "./screens/quick/quick-screen.tsx";
 import { ThisComputerLayout, thisComputerRoutes } from "./screens/this-mac/this-computer-layout.tsx";
@@ -59,6 +61,7 @@ function SignedOut() {
 function Shell() {
   const navigate = useNavigate();
   const location = useLocation();
+  const client = useQueryClient();
   const me = useQuery({ queryKey: keys.me, queryFn: api.me, retry: false });
   const computer = useComputerState();
   useKeepCurrent();
@@ -75,6 +78,8 @@ function Shell() {
   useEffect(() => {
     if (owner) void claimOfflineCopies(owner);
   }, [owner]);
+
+  useEffect(() => warmDriveLinks(client, document), [client]);
 
   const offlineChats = company.data?.policies.privacy.offlineChats;
 
@@ -98,13 +103,15 @@ function Shell() {
     return () => window.removeEventListener("keydown", onKey);
   }, [navigate]);
 
-  if (me.isLoading && !waking) return phoneScreens ? <PhoneShellSkeleton /> : <ShellSkeleton />;
+  const itemId = matchPath("/drive/i/:itemId", location.pathname)?.params.itemId;
+  const shellSkeleton = <ShellSkeleton page={itemId ? <DriveItemLoading itemId={itemId} /> : undefined} />;
+  if (me.isLoading && !waking) return phoneScreens ? <PhoneShellSkeleton /> : shellSkeleton;
   if (me.error instanceof ApiError && me.error.status === 401) return <SignedOut />;
-  if (me.error instanceof ApiError && computerStateOf(me.error.code) && !waking) return <ShellSkeleton />;
+  if (me.error instanceof ApiError && computerStateOf(me.error.code) && !waking) return shellSkeleton;
   if (me.error && !waking) return <ErrorState error={me.error} onRetry={() => void me.refetch()} />;
   if (local && location.pathname === "/welcome") return <WelcomeScreen />;
   if (me.data && me.data.connections === 0) {
-    if ([company, account, recent].some(waitsForFirstAnswer)) return <ShellSkeleton />;
+    if ([company, account, recent].some(waitsForFirstAnswer)) return shellSkeleton;
     const setup = noAiRedirect({
       pathname: location.pathname,
       conversations: recent.data?.length ?? 0,

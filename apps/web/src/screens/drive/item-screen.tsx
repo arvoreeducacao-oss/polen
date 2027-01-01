@@ -119,7 +119,7 @@ import {
   type VersionFrame,
 } from "../work/editable/design/version-frame.tsx";
 import { oldDesignFrame, restoreDesignFrame, roomHasDesign } from "../work/editable/design/restore-frame.ts";
-import { roomKindOf } from "./chat-room.ts";
+import { listedRoomKind, roomKindOf } from "./chat-room.ts";
 import type { CommentsFocus } from "./comments.tsx";
 import {
   CommentsBar,
@@ -159,11 +159,10 @@ import { offlineViewer } from "./offline.tsx";
 import type { PagePassageMark, PagePassages, PagePieceMark } from "./page-passages.ts";
 import { PassagePins, SelectionComment, usePassagePins, type PassageMark } from "./passages.tsx";
 import { DriveShareDialog } from "./share-dialog.tsx";
-import { useKnownItemKind } from "./full-page.ts";
 import { attachmentMediaKind, baseMime } from "./media-preview.ts";
-import { ScreensSkeleton } from "./screens-chrome.tsx";
-import { ArtifactLoading, ItemSkeleton } from "./item-skeleton.tsx";
+import { ArtifactLoading, DriveItemLoading, ItemContentLoading } from "./item-skeleton.tsx";
 import { knownArtifactKind, rememberArtifactKind } from "./known-artifact-kind.ts";
+import { useSettledVersion } from "./warm-version.ts";
 import { ScreensItemView } from "./screens-view.tsx";
 import { accessKey, kindLabel, ownerLabel } from "./drive-list.tsx";
 import {
@@ -570,7 +569,7 @@ function FilesView({ item, manifest }: { item: DriveItem; manifest: DriveManifes
 
 function ImagePreview({ item, file }: { item: DriveItem; file: DriveBlobRef }) {
   const media = useDriveMediaUrl(item.id, file, true);
-  if (media.isLoading) return <Loading />;
+  if (media.isLoading) return <ArtifactLoading kind={null} />;
   if (media.error) return <ErrorState error={media.error} onRetry={() => void media.refetch()} />;
   return (
     <div className="artifact-stage">
@@ -581,7 +580,7 @@ function ImagePreview({ item, file }: { item: DriveItem; file: DriveBlobRef }) {
 
 function FilmPreview({ item, file, comments }: { item: DriveItem; file: DriveBlobRef; comments: FilmComments | null }) {
   const media = useDriveMediaUrl(item.id, file, true);
-  if (media.isLoading) return <Loading />;
+  if (media.isLoading) return <ArtifactLoading kind={null} />;
   if (media.error) return <ErrorState error={media.error} onRetry={() => void media.refetch()} />;
   return media.url ? <Film key={media.url} url={media.url} name={file.name} comments={comments} /> : null;
 }
@@ -589,7 +588,7 @@ function FilmPreview({ item, file, comments }: { item: DriveItem; file: DriveBlo
 function TextPreview({ item, file, markdown }: { item: DriveItem; file: DriveBlobRef; markdown: boolean }) {
   const theme = useAppliedThemeName();
   const text = useDriveFileText(item.id, file, true);
-  if (text.isLoading) return <Loading />;
+  if (text.isLoading) return <ArtifactLoading kind={null} />;
   if (text.error || text.data === undefined) {
     return <ErrorState error={text.error} onRetry={() => void text.refetch()} />;
   }
@@ -1061,7 +1060,8 @@ export function ItemView({
   const [presenting, setPresenting] = useState<{ from: string | null } | null>(null);
   const [showChanges, setShowChanges] = useState(false);
   const [liveFrom, setLiveFrom] = useState<number | null>(null);
-  const latest = liveFrom ?? item.currentVersion;
+  const settled = useSettledVersion(item.id, item.currentVersion);
+  const latest = liveFrom ?? settled;
   const showingLive = viewing === null || viewing >= item.currentVersion;
   const shown = viewing !== null && viewing < item.currentVersion ? viewing : latest;
   const version = useDriveVersion(item.id, shown);
@@ -1087,10 +1087,6 @@ export function ItemView({
       ? { to: `/drive/f/${item.parentId}`, label: parent.data?.title ?? "…" }
       : { to: driveHomePath, label: t("files.title") };
   const manifest = version.data?.manifest;
-  const shownArtifactKind = manifest?.kind === "artifact" ? manifest.artifactKind : null;
-  useEffect(() => {
-    if (shownArtifactKind) rememberArtifactKind(item.id, shownArtifactKind);
-  }, [item.id, shownArtifactKind]);
   const pins = usePinActions();
   const pageManifest = manifest?.kind === "page" ? manifest : null;
   const page: PageTrailState | null = pageManifest
@@ -1104,8 +1100,9 @@ export function ItemView({
   const linkEntry =
     page && linkTab && drivePageLinkTabs.includes(linkTab) ? pageEntry(page.manifest, page.selection) : null;
   const pageLink = linkEntry?.content.type === "link" ? linkEntry.content.url : null;
-  const account = useCompanyAccount(pageLink !== null);
-  const linkedId = pageLink ? driveItemIdOfLink(pageLink, account.data, window.location.origin) : null;
+  const linkedHere = pageLink ? driveItemIdOfLink(pageLink, undefined, window.location.origin) : null;
+  const account = useCompanyAccount(pageLink !== null && linkedHere === null);
+  const linkedId = linkedHere ?? (pageLink ? driveItemIdOfLink(pageLink, account.data, window.location.origin) : null);
   const linked = useDriveItem(linkedId !== null && linkedId !== item.id ? linkedId : undefined);
   const linkedArtifact = linked.data?.kind === "artifact" ? linked.data : null;
   const linkedVersion = useDriveVersion(linkedArtifact?.id ?? "", linkedArtifact?.currentVersion ?? 0);
@@ -1118,6 +1115,11 @@ export function ItemView({
     (account.isLoading ||
       (linkedId !== null && linked.isLoading) ||
       (linkedArtifact !== null && linkedVersion.isLoading));
+  const firstPageKind = page && pageChoice === null && !linkWaiting ? (linkedHosted ? hostedKind : "html") : null;
+  const shownArtifactKind = manifest?.kind === "artifact" ? manifest.artifactKind : firstPageKind;
+  useEffect(() => {
+    if (shownArtifactKind) rememberArtifactKind(item.id, shownArtifactKind);
+  }, [item.id, shownArtifactKind]);
   const pageTrail = host?.page ?? page;
   const shell = host?.item ?? item;
   const crumbBack = host?.back ?? back;
@@ -1625,28 +1627,28 @@ export function ItemView({
     changeKinds.has(manifest.artifactKind) &&
     shown > 1;
   const changesShown = showChanges && changesAvailable;
-  const roomKind = manifest?.kind === "artifact" ? roomKindOf(manifest) : null;
-  const roomContent =
+  const artifactManifest = manifest?.kind === "artifact" ? manifest : undefined;
+  const roomKind = manifest ? roomKindOf(artifactManifest) : listedRoomKind(item);
+  const roomWanted =
     keptAt === null &&
     !changesShown &&
     showingLive &&
-    manifest?.kind === "artifact" &&
     roomKind !== null &&
-    artifactPreviewMode(manifest, tab) === "editor"
-      ? manifest.content
-      : null;
+    !version.error &&
+    (artifactManifest ? artifactPreviewMode(artifactManifest, tab) === "editor" : tab === "preview");
+  const roomContent = roomWanted && artifactManifest ? artifactManifest.content : null;
   const roomSource = useDriveFileText(item.id, roomContent ?? noContent, roomContent !== null);
   const room = useDocumentRoom({
     itemId: item.id,
     version: shown,
     raw: roomContent !== null ? (roomSource.data ?? null) : null,
+    enabled: roomWanted,
     canWrite: canDo(item.access, "write", item.kind),
     person: { id: me.id, name: me.name ?? me.email },
     kind: roomKind ?? "document",
   });
   const roomBinding = room.state === "ready" ? room.binding : null;
-  const roomSettling =
-    version.isLoading || (roomContent !== null && (roomSource.isLoading || room.state === "joining"));
+  const roomSettling = version.isLoading || (roomWanted && (roomSource.isLoading || room.state === "joining"));
   const designRoom = roomKind === "design" ? roomBinding : null;
   const roomLocked = room.state === "ready" && room.locked;
   useEffect(() => {
@@ -1681,7 +1683,7 @@ export function ItemView({
   const comparingCopy = comparing && pendingCopy !== null;
   let content: ReactNode;
   if (version.isLoading)
-    content = item.kind === "artifact" ? <ArtifactLoading kind={knownArtifactKind(item.id)} /> : <Loading />;
+    content = <ItemContentLoading kind={item.kind} artifactKind={item.artifactKind ?? knownArtifactKind(item.id)} />;
   else if (version.error || !manifest) {
     content = <ErrorState error={version.error} onRetry={() => void version.refetch()} />;
   } else if (manifest.kind === "conversation") {
@@ -1715,6 +1717,7 @@ export function ItemView({
                             showChanges={changesShown}
                             room={roomBinding}
                             roomLocked={room.state === "ready" && room.locked}
+                            opening={room.state === "joining" && canDo(item.access, "write", item.kind)}
                             passages={pagePassages}
                           />
                         </VideoCommentsContext.Provider>
@@ -1732,7 +1735,7 @@ export function ItemView({
     content = <FileView item={item} manifest={manifest} filmComments={filmComments} />;
   } else if (manifest.kind === "page" && page) {
     content = linkWaiting ? (
-      <Loading />
+      <ArtifactLoading kind={hostedKind} />
     ) : (
       <PageView item={item} version={shown} manifest={manifest} selection={page.selection} passages={pagePassages} />
     );
@@ -1941,7 +1944,7 @@ export function ItemView({
             </button>
           )
         ) : null}
-        {room.state === "ready" && room.reconnecting ? <RoomReconnecting /> : null}
+        {room.state !== "off" && room.reconnecting ? <RoomReconnecting /> : null}
         {room.state === "ready" && room.modelWork ? (
           <RoomModelWork
             work={room.modelWork}
@@ -2055,7 +2058,7 @@ export function ItemView({
         <MoreMenu rows={moreRows} />
       </div>
       {pins.toast}
-      {room.state === "ready" && room.locked && room.offlineMs !== null ? (
+      {room.state !== "off" && room.locked && room.offlineMs !== null ? (
         <RoomOfflineNotice offlineMs={room.offlineMs} pending={room.pending} onRetry={room.retry} />
       ) : null}
       {pendingCopy && !comparingCopy ? (
@@ -2241,18 +2244,12 @@ export function DriveItemScreen() {
   const { itemId = "" } = useParams();
   const item = useDriveItem(itemId);
   useRecordOpen(item.data);
-  const knownKind = useKnownItemKind(itemId);
   const [sideFor, setSideFor] = useState<{ itemId: string; tab: SideTab } | null>(null);
   const missing = item.error instanceof ApiError && (item.error.status === 404 || item.error.status === 403);
   if (item.data?.kind === "folder") return <Navigate to={`/drive/f/${item.data.id}`} replace />;
   const side = sideFor?.itemId === itemId ? sideFor.tab : null;
   const onSide = (tab: SideTab | null) => setSideFor(tab ? { itemId, tab } : null);
-  const skeleton =
-    knownKind === "screens" ? (
-      <ScreensSkeleton />
-    ) : (
-      <ItemSkeleton kind={knownKind} artifactKind={knownArtifactKind(itemId)} />
-    );
+  const skeleton = <DriveItemLoading itemId={itemId} />;
   const view = (data: DriveItem, me: DriveMe) =>
     data.kind === "screens" ? (
       <ScreensItemView key={data.id} item={data} />

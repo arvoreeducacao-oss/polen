@@ -110,12 +110,18 @@ class FakeRoom {
   }
 }
 
-function join(room: FakeRoom, events: { links: RoomLink[]; ends: RoomEnd[] }, tickets = { count: 0 }) {
+function join(
+  room: FakeRoom,
+  events: { links: RoomLink[]; ends: RoomEnd[] },
+  tickets = { count: 0 },
+  onSynced?: () => void,
+) {
   const connection = new DocumentRoomConnection({
     ticket: async () => `ticket-${++tickets.count}`,
     socketUrl: (ticket) => `wss://polen.northwind.example.com/api/drive/room-socket?ticket=${ticket}`,
     onLink: (link) => events.links.push(link),
     onEnd: (end) => events.ends.push(end),
+    onSynced,
     createSocket: (url) => room.connect(url),
     retryMs: () => 1,
   });
@@ -158,6 +164,20 @@ describe("a connection to a document room", () => {
     expect(events.links).toContain("live");
     ada.stop();
     grace.stop();
+  });
+
+  it("says once that the whole document arrived, and only when its text is there", async () => {
+    const room = new FakeRoom(roomStateOf(launchTasks()));
+    const arrived: string[] = [];
+    const tickets = { count: 0 };
+    const ada = join(room, { links: [], ends: [] }, tickets, () => arrived.push(ada.fragment.toString()));
+    await until(() => arrived.length === 1);
+    expect(arrived[0]).toContain("Write the brief");
+    for (const socket of room.sockets) socket.end(1006);
+    await until(() => tickets.count === 2 && room.sockets.size === 1);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(arrived).toHaveLength(1);
+    ada.stop();
   });
 
   it("asks for a new ticket after a drop and stops for good when the room starts over", async () => {
