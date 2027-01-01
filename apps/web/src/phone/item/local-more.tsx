@@ -6,6 +6,7 @@ import {
   FolderSimpleDashedIcon,
   HardDrivesIcon,
   InfoIcon,
+  MagnifyingGlassIcon,
   TrashIcon,
 } from "@phosphor-icons/react";
 import { flushSync } from "react-dom";
@@ -18,6 +19,7 @@ import { useI18n } from "../../lib/i18n.tsx";
 import { useDriveLink, useDriveStatus } from "../../screens/drive/api.ts";
 import { entryTypeLabel } from "../../screens/files/entry-view.tsx";
 import type { LibraryItem } from "../../screens/files/library.ts";
+import { askToFind } from "../../screens/work/editable/document/find-request.ts";
 import { editableKindViewFor } from "../../screens/work/editable/registry.ts";
 import { useProject } from "../../screens/work/projects/api.ts";
 import { useAppliedThemeName } from "../../screens/work/shared/hooks.ts";
@@ -179,6 +181,17 @@ export function LocalMore({
         if (page === "about") return <AboutLocal local={local} go={go} />;
         return (
           <div className="ph-sheet-rows">
+            {made?.artifact.kind === "document" && !code?.on ? (
+              <OpenRow
+                icon={MagnifyingGlassIcon}
+                label={t("work.document.find.open")}
+                acts
+                onOpen={() => {
+                  close();
+                  askToFind(made.artifact.id);
+                }}
+              />
+            ) : null}
             {versions && versions.list.length > 1 ? (
               <OpenRow
                 icon={ClockCounterClockwiseIcon}

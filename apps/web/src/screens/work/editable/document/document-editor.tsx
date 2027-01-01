@@ -49,6 +49,9 @@ import { renderRoomCursor } from "./document-room.ts";
 import { roomUndoExtension } from "./room-undo.ts";
 import { documentSchema } from "./document-schema.ts";
 import { DocumentToolsContext } from "./document-tools.ts";
+import { DocumentFind } from "./find-bar.tsx";
+import { findExtension } from "./find-extension.ts";
+import { noHiddenRows, sameHiddenRows, type HiddenRows } from "./find-text.ts";
 import { fromEditorBlocks, sameBlocks, toEditorBlocks } from "./editor-blocks.ts";
 import { useKeptScroll } from "./kept-scroll.ts";
 import { MentionMenu, mentionCandidates, type MentionCandidate } from "./mention.tsx";
@@ -222,7 +225,7 @@ export default function DocumentEditor({
     room
       ? withCollaboration({
           ...editorOptions,
-          extensions: [roomUndoExtension],
+          extensions: [roomUndoExtension, findExtension],
           collaboration: {
             fragment: room.fragment,
             user: room.user,
@@ -233,6 +236,7 @@ export default function DocumentEditor({
         })
       : {
           ...editorOptions,
+          extensions: [findExtension],
           initialContent: content.blocks.length > 0 ? toEditorBlocks<EditorBlock>(content.blocks) : undefined,
         },
     [room],
@@ -258,6 +262,11 @@ export default function DocumentEditor({
     [editor],
   );
   const [shownRows, setShownRows] = useState<TableRowsById>(() => new Map());
+  const [hiddenRows, setHiddenRows] = useState<HiddenRows>(noHiddenRows);
+  const keepHiddenRows = useCallback(
+    (rows: HiddenRows) => setHiddenRows((known) => (sameHiddenRows(known, rows) ? known : rows)),
+    [],
+  );
   const rowComments = useRowComments();
   const blockComments = useBlockComments();
   const [cellTarget, setCellTarget] = useState<CellTarget | null>(null);
@@ -425,6 +434,7 @@ export default function DocumentEditor({
           </button>
         </div>
       ) : null}
+      <DocumentFind editor={editor} host={host} artifactId={artifactId} locked={locked} hidden={hiddenRows} />
       <BlockNoteView
         editor={editor}
         editable={!locked}
@@ -469,7 +479,13 @@ export default function DocumentEditor({
           onProblemSeen={forgetProblem}
         />
       ) : null}
-      <TableViewBars editor={editor} host={host} artifactId={artifactId} onRows={setShownRows} />
+      <TableViewBars
+        editor={editor}
+        host={host}
+        artifactId={artifactId}
+        onRows={setShownRows}
+        onHiddenRows={keepHiddenRows}
+      />
       <ColumnTypeIcons editor={editor} host={host} shownRows={shownRows} />
       {rowComments ? <RowCommentMarks editor={editor} host={host} comments={rowComments} /> : null}
       {blockComments ? <BlockCommentMarks editor={editor} host={host} comments={blockComments} /> : null}

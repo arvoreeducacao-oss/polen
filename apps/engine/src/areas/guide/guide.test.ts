@@ -168,6 +168,8 @@ describe("Pólen guide", () => {
   it("walks through editing a document with the labels of its buttons", () => {
     expect(guideTopic("documents", "en")).toContain(`"Ask ${brand.name}"`);
     expect(guideTopic("documents", "en")).toContain('"Word (.docx)"');
+    expect(guideTopic("documents", "en")).toContain('"Find in document"');
+    expect(guideTopic("documents", "pt-BR")).toContain('"Substituir tudo"');
     expect(guideTopic("documents", "pt-BR")).toContain("the number of a deleted row is not given again");
     expect(guideTopic("documents", "pt-BR")).toContain(`"Perguntar ao ${brand.name}"`);
     expect(guideTopic("documents", "pt-BR")).toContain('"Editar como documento"');

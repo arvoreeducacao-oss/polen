@@ -14,6 +14,7 @@ import {
   HardDrivesIcon,
   InfoIcon,
   LockSimpleIcon,
+  MagnifyingGlassIcon,
   PencilSimpleIcon,
   PlayIcon,
   ShieldCheckIcon,
@@ -54,9 +55,11 @@ import { Markdown } from "../../components/markdown.tsx";
 import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
+import { shortcutText } from "../../lib/keyboard.ts";
 import { usePhoneWidth } from "../../lib/layout.tsx";
 import { ScreenHead } from "../../phone/plain-screen.tsx";
 import { CodeView } from "../work/artifacts/code-view.tsx";
+import { askToFind } from "../work/editable/document/find-request.ts";
 import { editableKindViewFor } from "../work/editable/registry.ts";
 import { videoDownloads } from "../work/editable/video/downloads.ts";
 import { useAppliedThemeName } from "../work/shared/hooks.ts";
@@ -993,6 +996,7 @@ export type ItemParts = {
   };
   changes: Switch | null;
   code: Switch | null;
+  find: (() => void) | null;
   editing: ReturnType<typeof useEditInPolen>;
   proceed: Continuing;
   localChatId: string | null;
@@ -1751,7 +1755,20 @@ export function ItemView({
   const presentable =
     keptAt === null && manifest?.kind === "artifact" && editableKindViewFor(manifest.artifactKind)?.Presenter != null;
   const pageShowable = page !== null && pagePresentable(page.manifest, page.selection);
+  const find =
+    artifactManifest?.artifactKind === "document" && artifactPreviewMode(artifactManifest, tab) === "editor"
+      ? () => askToFind(item.id)
+      : null;
   const moreRows: MoreRow[] = [];
+  if (find) {
+    moreRows.push({
+      key: "find",
+      Icon: MagnifyingGlassIcon,
+      label: t("work.document.find.open"),
+      hint: shortcutText("Mod+F"),
+      onClick: find,
+    });
+  }
   if (!keptAt && roomBinding && item.kind === "artifact" && canDo(item.access, "write", item.kind)) {
     moreRows.push({
       key: "edit",
@@ -1871,6 +1888,7 @@ export function ItemView({
             ? { on: tab === "code", onToggle: () => setTab(tab === "code" ? "preview" : "code") }
             : null
         }
+        find={find}
         editing={editing}
         proceed={proceed}
         localChatId={localChatId}

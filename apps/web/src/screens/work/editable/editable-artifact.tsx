@@ -23,6 +23,7 @@ import {
   DraftState,
   EditableDownload,
   EditableExportMenu,
+  EditableFindButton,
   EditablePresentButton,
   EditableSurface,
 } from "./editable-surface.tsx";
@@ -193,6 +194,9 @@ export function EditableArtifactPanel({
               <ChangesToggle showing={showingChanges} onToggle={() => onShowChanges(!showingChanges)} />
             ) : null}
             <EditablePresentButton artifact={artifact} raw={shownRaw} startTarget={focus} />
+            {showingChanges ? null : (
+              <EditableFindButton artifact={artifact} shownId={live ? live.item.id : artifact.id} />
+            )}
             <EditableExportMenu artifact={artifact} raw={shownRaw} />
             <ArtifactFileActions artifact={artifact} />
             <EditableDownload
@@ -299,6 +303,7 @@ export function EditableArtifactFile({
         <DraftState status={draft.status} />
         <span className="sp" />
         <EditablePresentButton artifact={artifact} raw={draft.raw} startTarget={focus} />
+        <EditableFindButton artifact={artifact} />
         <EditableExportMenu artifact={artifact} raw={draft.raw} />
         <EditableDownload artifact={artifact} raw={draft.raw} onSend={onSend} />
       </div>

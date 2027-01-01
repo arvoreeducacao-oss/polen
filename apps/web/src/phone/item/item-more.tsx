@@ -10,6 +10,7 @@ import {
   InfoIcon,
   LinkIcon,
   LockSimpleIcon,
+  MagnifyingGlassIcon,
   PencilSimpleIcon,
   PushPinIcon,
   PushPinSlashIcon,
@@ -121,6 +122,7 @@ export function ItemMore({
           {item.kind === "artifact" && canDo(item.access, "write", item.kind) && !parts.editing.busy
             ? act(PencilSimpleIcon, t("drive.edit.button"), parts.editing.start)
             : null}
+          {parts.find ? act(MagnifyingGlassIcon, t("work.document.find.open"), parts.find) : null}
           {shell.status ? (
             <OpenRow
               icon={FlagIcon}
