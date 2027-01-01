@@ -13,8 +13,18 @@ import {
   IconContext,
 } from "@phosphor-icons/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Fragment, useState, type DragEvent, type MouseEvent, type ReactNode } from "react";
-import { Link } from "react-router";
+import {
+  Fragment,
+  memo,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type DragEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import { Link, useLocation } from "react-router";
 import { canDo, type DriveItem, type DriveItemStatus } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { SelectMenu, type SelectOption } from "../../components/select-menu.tsx";
@@ -34,6 +44,7 @@ import {
   categoryFilterLabel,
   categoryTypeLabel,
 } from "./library-item.tsx";
+import { drawnSections, useDrawnRows } from "./drawn-rows.ts";
 import { folderLine } from "./folder-line.ts";
 import {
   personOf,
@@ -154,14 +165,14 @@ export function useDriveItemDialogs() {
       {moveTo.dialog}
       {sharing.item ? (
         <DriveShareDialog
-          key={sharing.session}
+          key={`share-${sharing.session}`}
           open={sharing.open}
           item={sharing.item}
           onClose={() => setSharing((current) => ({ ...current, open: false }))}
         />
       ) : null}
       <DriveNameDialog
-        key={renaming.session}
+        key={`rename-${renaming.session}`}
         open={renaming.open}
         title={t("drive.renameTitle", { title: renaming.item?.title ?? "" })}
         initial={renaming.item?.title ?? ""}
@@ -517,6 +528,144 @@ export function EntryTableLoading(props: Parameters<typeof EntryTableSkeleton>[0
   );
 }
 
+type RowActs = {
+  choose: (event: MouseEvent<HTMLInputElement>, itemId: string) => void;
+  toggle: (stackKey: string) => void;
+  focus: (entry: FileEntry) => void;
+  dragStart: (event: DragEvent<HTMLElement>, item: DriveItem) => void;
+  dragEnd: () => void;
+  rename: (item: DriveItem) => void;
+  share: (item: DriveItem) => void;
+  move: (item: DriveItem) => void;
+  trash: (itemIds: string[]) => Promise<boolean>;
+};
+
+function useSteadyActs(acts: RowActs): RowActs {
+  const latest = useRef(acts);
+  useLayoutEffect(() => {
+    latest.current = acts;
+  });
+  return useMemo<RowActs>(
+    () => ({
+      choose: (event, itemId) => latest.current.choose(event, itemId),
+      toggle: (stackKey) => latest.current.toggle(stackKey),
+      focus: (entry) => latest.current.focus(entry),
+      dragStart: (event, item) => latest.current.dragStart(event, item),
+      dragEnd: () => latest.current.dragEnd(),
+      rename: (item) => latest.current.rename(item),
+      share: (item) => latest.current.share(item),
+      move: (item) => latest.current.move(item),
+      trash: (itemIds) => latest.current.trash(itemIds),
+    }),
+    [],
+  );
+}
+
+function dragPropsOf(item: DriveItem, acts: RowActs) {
+  if (!canDo(item.access, "move", item.kind) || item.teamFolder) return {};
+  return {
+    draggable: true,
+    onDragStart: (event: DragEvent<HTMLElement>) => acts.dragStart(event, item),
+    onDragEnd: acts.dragEnd,
+  };
+}
+
+function RowCheck({ item, selected, acts }: { item: DriveItem; selected: boolean; acts: RowActs }) {
+  const { t } = useI18n();
+  return (
+    <input
+      type="checkbox"
+      className="drive-check"
+      aria-label={t("drive.select", { title: item.title })}
+      checked={selected}
+      onClick={(event) => acts.choose(event, item.id)}
+      readOnly
+    />
+  );
+}
+
+const EntryRow = memo(function EntryRow({
+  entry,
+  stackKey,
+  copies,
+  copy,
+  open,
+  selected,
+  focused,
+  showEditor,
+  personColumn,
+  meId,
+  acts,
+}: {
+  entry: FileEntry;
+  stackKey: string;
+  copies: number;
+  copy: boolean;
+  open: boolean;
+  selected: boolean;
+  focused: boolean | null;
+  showEditor: boolean;
+  personColumn: PersonColumn;
+  meId: string | null;
+  acts: RowActs;
+}) {
+  const { t, plural, relativeTime } = useI18n();
+  const item = entry.drive;
+  const rowClasses = ["files-row"];
+  if (selected) rowClasses.push("selected");
+  if (focused) rowClasses.push("focused");
+  if (copy) rowClasses.push("copy");
+  return (
+    <div
+      role="row"
+      className={rowClasses.join(" ")}
+      aria-selected={focused ?? undefined}
+      onClick={(event) => {
+        if (focused !== null && !fromControl(event.target)) acts.focus(entry);
+      }}
+      {...(item ? dragPropsOf(item, acts) : {})}
+    >
+      <span role="cell" className="files-cell-control">
+        {item ? <RowCheck item={item} selected={selected} acts={acts} /> : null}
+      </span>
+      <span role="cell" className="files-name">
+        <EntryIcon category={entry.category} />
+        <Link to={entry.href} className="files-title" title={entry.title} draggable={false}>
+          {entry.title}
+        </Link>
+        {item?.held ? <span className="tag drive-held-tag">{t("drive.held.tag")}</span> : null}
+        {item?.status ? <StatusPill status={item.status} label={item.statusLabel} /> : null}
+        <OriginChip entry={entry} />
+        <CompanyChip entry={entry} />
+        {copies > 0 ? (
+          <button
+            type="button"
+            className={`files-copies${open ? " open" : ""}`}
+            aria-expanded={open}
+            aria-label={plural(open ? "files.copies.hide" : "files.copies.show", copies)}
+            onClick={() => acts.toggle(stackKey)}
+          >
+            +{copies}
+            <CaretDownIcon size={11} aria-hidden="true" />
+          </button>
+        ) : null}
+        <span className="sr-only">{t(entryTypeLabel(entry.category))}</span>
+      </span>
+      {showEditor ? (
+        <span role="cell" className="files-col-readers">
+          <PersonCell entry={entry} column={personColumn} meId={meId} />
+        </span>
+      ) : null}
+      <span role="cell" className="files-col-modified muted num">
+        {relativeTime(entry.updatedAt)}
+      </span>
+      <span role="cell" className="files-cell-control">
+        <EntryMenu entry={entry} onRename={acts.rename} onShare={acts.share} onTrash={acts.trash} onMove={acts.move} />
+      </span>
+    </div>
+  );
+});
+
 export function EntryTable({
   sections,
   folders = [],
@@ -545,7 +694,9 @@ export function EntryTable({
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [anchor, setAnchor] = useState<string | null>(null);
   const [opened, setOpened] = useState<Set<string>>(new Set());
+  const { pathname, search } = useLocation();
   const shownStacks = sections.flatMap((section) => section.stacks);
+  const { rows, end } = useDrawnRows(`${pathname}${search}`, shownStacks.length);
   const shown = shownStacks.flatMap((stack) =>
     opened.has(stack.head.key) ? [stack.head, ...stack.copies] : [stack.head],
   );
@@ -564,107 +715,45 @@ export function EntryTable({
   if (order.length === 0) classes.push("no-select");
   if (selected.size > 0) classes.push("selecting");
 
-  const choose = (event: MouseEvent<HTMLInputElement>, itemId: string) => {
-    setSelected((current) =>
-      event.shiftKey ? selectRange(order, current, anchor, itemId) : toggleSelection(current, itemId),
-    );
-    setAnchor(itemId);
-  };
+  const acts = useSteadyActs({
+    choose: (event, itemId) => {
+      setSelected((current) =>
+        event.shiftKey ? selectRange(order, current, anchor, itemId) : toggleSelection(current, itemId),
+      );
+      setAnchor(itemId);
+    },
+    toggle: (key) =>
+      setOpened((current) => {
+        const next = new Set(current);
+        if (next.has(key)) next.delete(key);
+        else next.add(key);
+        return next;
+      }),
+    focus: (entry) => onFocus?.(entry),
+    dragStart: (event, item) => drop.start(event, itemsToDrag(selected, item.id)),
+    dragEnd: drop.end,
+    rename: dialogs.rename,
+    share: dialogs.share,
+    move: dialogs.move,
+    trash: onTrash,
+  });
 
-  const toggleStack = (stack: EntryStack) =>
-    setOpened((current) => {
-      const next = new Set(current);
-      if (next.has(stack.head.key)) next.delete(stack.head.key);
-      else next.add(stack.head.key);
-      return next;
-    });
-
-  const checkbox = (item: DriveItem) => (
-    <input
-      type="checkbox"
-      className="drive-check"
-      aria-label={t("drive.select", { title: item.title })}
-      checked={selected.has(item.id)}
-      onClick={(event) => choose(event, item.id)}
-      readOnly
+  const row = (entry: FileEntry, stack: EntryStack, copy: boolean) => (
+    <EntryRow
+      key={entry.key}
+      entry={entry}
+      stackKey={stack.head.key}
+      copies={copy ? 0 : stack.copies.length}
+      copy={copy}
+      open={opened.has(stack.head.key)}
+      selected={entry.drive !== null && selected.has(entry.drive.id)}
+      focused={onFocus ? focusedKey === entry.key : null}
+      showEditor={showEditor}
+      personColumn={personColumn}
+      meId={meId}
+      acts={acts}
     />
   );
-
-  const dragProps = (item: DriveItem) => {
-    const draggable = canDo(item.access, "move", item.kind) && !item.teamFolder;
-    return draggable
-      ? {
-          draggable: true,
-          onDragStart: (event: DragEvent<HTMLElement>) => drop.start(event, itemsToDrag(selected, item.id)),
-          onDragEnd: drop.end,
-        }
-      : {};
-  };
-
-  const row = (entry: FileEntry, stack: EntryStack, copy: boolean) => {
-    const item = entry.drive;
-    const open = opened.has(stack.head.key);
-    const rowClasses = ["files-row"];
-    if (item && selected.has(item.id)) rowClasses.push("selected");
-    if (focusedKey === entry.key) rowClasses.push("focused");
-    if (copy) rowClasses.push("copy");
-    return (
-      <div
-        key={entry.key}
-        role="row"
-        className={rowClasses.join(" ")}
-        aria-selected={onFocus ? focusedKey === entry.key : undefined}
-        onClick={(event) => {
-          if (onFocus && !fromControl(event.target)) onFocus(entry);
-        }}
-        {...(item ? dragProps(item) : {})}
-      >
-        <span role="cell" className="files-cell-control">
-          {item ? checkbox(item) : null}
-        </span>
-        <span role="cell" className="files-name">
-          <EntryIcon category={entry.category} />
-          <Link to={entry.href} className="files-title" title={entry.title} draggable={false}>
-            {entry.title}
-          </Link>
-          {item?.held ? <span className="tag drive-held-tag">{t("drive.held.tag")}</span> : null}
-          {item?.status ? <StatusPill status={item.status} label={item.statusLabel} /> : null}
-          <OriginChip entry={entry} />
-          <CompanyChip entry={entry} />
-          {!copy && stack.copies.length > 0 ? (
-            <button
-              type="button"
-              className={`files-copies${open ? " open" : ""}`}
-              aria-expanded={open}
-              aria-label={plural(open ? "files.copies.hide" : "files.copies.show", stack.copies.length)}
-              onClick={() => toggleStack(stack)}
-            >
-              +{stack.copies.length}
-              <CaretDownIcon size={11} aria-hidden="true" />
-            </button>
-          ) : null}
-          <span className="sr-only">{t(entryTypeLabel(entry.category))}</span>
-        </span>
-        {showEditor ? (
-          <span role="cell" className="files-col-readers">
-            <PersonCell entry={entry} column={personColumn} meId={meId} />
-          </span>
-        ) : null}
-        <span role="cell" className="files-col-modified muted num">
-          {relativeTime(entry.updatedAt)}
-        </span>
-        <span role="cell" className="files-cell-control">
-          <EntryMenu
-            entry={entry}
-            onRename={dialogs.rename}
-            onShare={dialogs.share}
-            onTrash={onTrash}
-            onMove={dialogs.move}
-          />
-        </span>
-      </div>
-    );
-  };
 
   return (
     <>
@@ -703,11 +792,11 @@ export function EntryTable({
                 key={folder.id}
                 role="row"
                 className={`files-row${selected.has(folder.id) ? " selected" : ""}${drop.target === folder.id ? " drop-target" : ""}`}
-                {...dragProps(folder)}
+                {...dragPropsOf(folder, acts)}
                 {...drop.targetProps(folder, () => setSelected(new Set()))}
               >
                 <span role="cell" className="files-cell-control">
-                  {checkbox(folder)}
+                  <RowCheck item={folder} selected={selected.has(folder.id)} acts={acts} />
                 </span>
                 <span role="cell" className="files-name">
                   <span className="files-folder-icon" aria-hidden="true">
@@ -739,7 +828,7 @@ export function EntryTable({
             ))}
           </div>
         ) : null}
-        {sections.map((section) => (
+        {drawnSections(sections, rows).map((section) => (
           <div key={section.group} role="rowgroup" aria-label={t(dateGroupLabel[section.group])}>
             <div className="files-row files-when-row" aria-hidden="true">
               <span className="files-when">{t(dateGroupLabel[section.group])}</span>
@@ -753,6 +842,7 @@ export function EntryTable({
           </div>
         ))}
       </div>
+      <div ref={end} aria-hidden="true" />
       <p id="files-drag-hint" className="sr-only">
         {t("drive.dragHint")}
       </p>
