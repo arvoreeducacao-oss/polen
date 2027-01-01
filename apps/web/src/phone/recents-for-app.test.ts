@@ -45,8 +45,9 @@ describe("the chats the phone app can share into", () => {
     const agent = { status: "on" as const, homeConversationId: "home", subjects: [], now: [] };
     const input = { conversations: [chat("home", "2027-01-04T10:00:00.000Z")], agentTitle: "Your agent" };
     expect(recentsForApp({ ...input, agent, waiting: new Set() })).toEqual([
-      { id: "home", title: "Your agent", at: 0 },
+      { id: "home", title: "Your agent", at: minuteOf("2027-01-04T10:00:00.000Z") },
     ]);
+    expect(recentsForApp({ ...input, conversations: [], agent, waiting: new Set() })[0]?.at).toBe(0);
     expect(recentsForApp({ ...input, agent, waiting: new Set(["home"]) })[0]?.state).toBe("waits");
     expect(recentsForApp({ ...input, agent: { ...agent, status: "off" }, waiting: new Set() })[0]?.title).toBe("home");
   });
