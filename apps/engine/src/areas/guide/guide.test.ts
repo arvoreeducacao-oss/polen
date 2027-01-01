@@ -177,7 +177,7 @@ describe("Pólen guide", () => {
     expect(guideTopic("documents", "pt-BR")).toContain('"Editar opções"');
     expect(guideTopic("documents", "en")).toContain('"Person"');
     expect(guideTopic("documents", "pt-BR")).toContain('"Caixa de seleção"');
-    expect(guideTopic("documents", "en")).toContain("a table of four or more columns takes the whole width");
+    expect(guideTopic("documents", "en")).toContain("A table is as wide as the text and starts at its left edge");
     expect(guideTopic("documents", "pt-BR")).toContain('"Só os meus"');
     expect(guideTopic("documents", "en")).toContain('"Add condition"');
     expect(guideTopic("documents", "pt-BR")).toContain('"Desagrupar"');
