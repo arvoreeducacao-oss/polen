@@ -224,7 +224,7 @@ export function agentConversationPath(
   return theme ? agentThemeLink(theme.id) : null;
 }
 
-export function useAgentConversationRoute(conversationId: string | undefined): string | null {
+export function useAgentConversationRoute(conversationId: string | undefined): string | null | undefined {
   const agent = useQuery({
     queryKey: personalAgentKeys.state,
     queryFn: personalAgentApi.state,
@@ -232,6 +232,7 @@ export function useAgentConversationRoute(conversationId: string | undefined): s
     retry: false,
     enabled: Boolean(conversationId),
   });
-  if (!conversationId || !agent.data) return null;
-  return agentConversationPath(agent.data, conversationId);
+  if (!conversationId) return null;
+  if (agent.isPending) return undefined;
+  return agent.data ? agentConversationPath(agent.data, conversationId) : null;
 }

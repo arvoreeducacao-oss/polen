@@ -257,6 +257,8 @@ function Dock({ chat }: { chat: Chat }) {
           picker={chat.picker}
           onPickerChange={chat.changePicker}
           insert={chat.askedText}
+          opening={chat.opening}
+          shared={chat.shared}
           onSubmit={chat.send}
           running={data.running && !openQuestion}
           onStop={chat.stop}

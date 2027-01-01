@@ -12,6 +12,7 @@ import { MenuOpenerView } from "./menu/menu-opener.tsx";
 import { PhoneMenu } from "./menu/phone-menu.tsx";
 import { PhoneNewChatLoading } from "./new/new-chat-loading.tsx";
 import { PhoneTop } from "./phone-top.tsx";
+import { useRecentsForApp } from "./recents-for-app.ts";
 import { PhoneListSkeleton } from "./states.tsx";
 import { PhoneTabBar, PhoneTabBarView } from "./tab-bar.tsx";
 import { ToastHost } from "./toast.tsx";
@@ -19,6 +20,7 @@ import { ToastHost } from "./toast.tsx";
 export function PhoneShell({ page }: { page: RefObject<HTMLElement | null> }) {
   useKeyboardRoom(true);
   usePlainAppKeyboard();
+  useRecentsForApp();
   return (
     <>
       <PhoneBackGuard />
