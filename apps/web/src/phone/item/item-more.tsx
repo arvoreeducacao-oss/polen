@@ -9,6 +9,7 @@ import {
   GitDiffIcon,
   InfoIcon,
   LinkIcon,
+  ListDashesIcon,
   LockSimpleIcon,
   MagnifyingGlassIcon,
   PencilSimpleIcon,
@@ -122,6 +123,7 @@ export function ItemMore({
           {item.kind === "artifact" && canDo(item.access, "write", item.kind) && !parts.editing.busy
             ? act(PencilSimpleIcon, t("drive.edit.button"), parts.editing.start)
             : null}
+          {parts.outline ? act(ListDashesIcon, t("work.document.outline"), parts.outline) : null}
           {parts.find ? act(MagnifyingGlassIcon, t("work.document.find.open"), parts.find) : null}
           {shell.status ? (
             <OpenRow

@@ -92,6 +92,8 @@ export const workEn = {
   "work.document.row.untitled": "Row {number}",
   "work.document.block.comment": "Comment here",
   "work.document.block.comments": "Comments here ({count})",
+  "work.document.outline": "Outline",
+  "work.document.outlineEmpty": "The headings of the document show up here.",
   "work.document.find.open": "Find in document",
   "work.document.find.search": "Find",
   "work.document.find.withReplace": "Find and replace",

@@ -5,6 +5,7 @@ import type { documentSchema } from "./document-schema.ts";
 export type DocumentBlockEditor = typeof documentSchema.BlockNoteEditor;
 
 export type DocumentToolsProps = {
+  artifactId: string;
   editor: DocumentBlockEditor;
   host: RefObject<HTMLDivElement | null>;
   locked: boolean;

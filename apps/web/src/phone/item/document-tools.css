@@ -129,3 +129,21 @@
 .ph-layer button.ph-bt.full.ph-unlink {
   margin-top: 8px;
 }
+
+.ph-outline > .ph-outline-row {
+  padding-left: calc(var(--depth) * 16px);
+  color: var(--ph-ink2);
+  text-align: left;
+}
+
+.ph-outline > .ph-outline-row .ph-item-title {
+  font-weight: 500;
+}
+
+.ph-outline > .ph-outline-row[aria-current="true"] {
+  color: var(--ph-ink);
+}
+
+.ph-outline > .ph-outline-row[aria-current="true"] .ph-item-title {
+  font-weight: 680;
+}

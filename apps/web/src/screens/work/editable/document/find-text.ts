@@ -1,5 +1,6 @@
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { cellRangesOf } from "./id-cells.ts";
+import { mentionText } from "./mention-text.ts";
 
 export type FindQuery = { text: string; matchCase: boolean };
 
@@ -43,12 +44,6 @@ function lowered(text: string): string {
   }).join("");
 }
 
-function mentionText(mention: ProseMirrorNode): string {
-  const { name, variant } = mention.attrs as { name?: unknown; variant?: unknown };
-  if (typeof name !== "string" || !name) return gap;
-  return variant === "person" ? name : `@${name}`;
-}
-
 function indexOfText(block: ProseMirrorNode, dateText: DateText): TextIndex {
   const pieces: Piece[] = [];
   let text = "";
@@ -67,7 +62,7 @@ function indexOfText(block: ProseMirrorNode, dateText: DateText): TextIndex {
   };
   block.forEach((child, offset) => {
     if (child.type.name === "mention") {
-      add(mentionText(child), offset, child.nodeSize, { whole: true, kept: true });
+      add(mentionText(child) || gap, offset, child.nodeSize, { whole: true, kept: true });
       return;
     }
     const names = new Set(child.marks.map((mark) => mark.type.name));

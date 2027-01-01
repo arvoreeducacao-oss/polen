@@ -14,8 +14,8 @@ import { parseCellDate } from "@polen/shared";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { usePhoneWidth } from "../../../../lib/layout.tsx";
 import { keyboardPlatform, shortcutText } from "../../../../lib/keyboard.ts";
+import { onDocumentAsked } from "./document-requests.ts";
 import type { DocumentBlockEditor } from "./document-tools.ts";
-import { onFindAsked } from "./find-request.ts";
 import {
   findStateOf,
   hideRows,
@@ -26,7 +26,7 @@ import {
   stopFinding,
 } from "./find-extension.ts";
 import { findShortcut } from "./find-shortcut.ts";
-import { revealFound, searchStart } from "./find-place.ts";
+import { revealFound, searchStart } from "./document-place.ts";
 import type { HiddenRows } from "./find-text.ts";
 import { formatCellDate } from "./table-columns.tsx";
 
@@ -349,7 +349,7 @@ export function DocumentFind({
       cameFrom.current.focus({ preventScroll: true });
   }, [editor, locked]);
 
-  useEffect(() => onFindAsked(artifactId, () => open(false)), [artifactId, open]);
+  useEffect(() => onDocumentAsked(artifactId, "find", () => open(false)), [artifactId, open]);
   useEffect(() => {
     const view = editor.prosemirrorView;
     if (!view.isDestroyed) view.dispatch(hideRows(view.state, hidden));
