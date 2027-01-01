@@ -5,6 +5,9 @@ export const requestMarkerValue = "1";
 export const signInHeader = "x-polen-sign-in";
 export const legacySignInHeader = "x-moss-sign-in";
 
+export const answeredByHeader = "x-polen-answered-by";
+export const answeredByGateway = "gateway";
+
 type HeaderReader = (name: string) => string | string[] | null | undefined;
 
 export function hasRequestMarker(read: HeaderReader): boolean {

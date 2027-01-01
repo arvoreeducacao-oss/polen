@@ -1,6 +1,6 @@
 import { CompassIcon, LockKeyIcon } from "@phosphor-icons/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, Outlet, createBrowserRouter, matchPath, useLocation, useNavigate } from "react-router";
 import { thisComputerQuestionPath, thisComputerSettingsPath } from "@polen/shared";
 import type { Locale } from "@polen/shared/i18n";
@@ -66,6 +66,8 @@ function Shell() {
   const computer = useComputerState();
   useKeepCurrent();
   const waking = !me.data && computer === "starting";
+  const [openedWhileWaking, setOpenedWhileWaking] = useState(false);
+  if (waking && !openedWhileWaking) setOpenedWhileWaking(true);
   const local = me.data !== undefined && me.data.mode !== "server";
   const account = useCompanyAccount(local);
   const company = useCompanyMe();
@@ -105,22 +107,26 @@ function Shell() {
 
   const itemId = matchPath("/drive/i/:itemId", location.pathname)?.params.itemId;
   const shellSkeleton = <ShellSkeleton page={itemId ? <DriveItemLoading itemId={itemId} /> : undefined} />;
-  if (me.isLoading && !waking) return phoneScreens ? <PhoneShellSkeleton /> : shellSkeleton;
+  const computerAway = me.error instanceof ApiError && computerStateOf(me.error.code) !== null;
+  if (me.isLoading && !openedWhileWaking) return phoneScreens ? <PhoneShellSkeleton /> : shellSkeleton;
   if (me.error instanceof ApiError && me.error.status === 401) return <SignedOut />;
-  if (me.error instanceof ApiError && computerStateOf(me.error.code) && !waking) return shellSkeleton;
-  if (me.error && !waking) return <ErrorState error={me.error} onRetry={() => void me.refetch()} />;
+  if (computerAway && !openedWhileWaking) return shellSkeleton;
+  if (me.error && !computerAway && !waking) return <ErrorState error={me.error} onRetry={() => void me.refetch()} />;
   if (local && location.pathname === "/welcome") return <WelcomeScreen />;
   if (me.data && me.data.connections === 0) {
-    if ([company, account, recent].some(waitsForFirstAnswer)) return shellSkeleton;
-    const setup = noAiRedirect({
-      pathname: location.pathname,
-      conversations: recent.data?.length ?? 0,
-      ownConnections: me.data.connections,
-      companyConnections: company.data?.connections.length ?? 0,
-      local,
-      linked: account.data?.status === "linked",
-      setupLater: aiSetupLater(),
-    });
+    const unsure = [company, account, recent].some(waitsForFirstAnswer);
+    if (unsure && !openedWhileWaking) return shellSkeleton;
+    const setup = unsure
+      ? null
+      : noAiRedirect({
+          pathname: location.pathname,
+          conversations: recent.data?.length ?? 0,
+          ownConnections: me.data.connections,
+          companyConnections: company.data?.connections.length ?? 0,
+          local,
+          linked: account.data?.status === "linked",
+          setupLater: aiSetupLater(),
+        });
     if (setup) return <Navigate to={setup} replace />;
   }
   if (location.pathname === "/connect") return <ConnectScreen />;

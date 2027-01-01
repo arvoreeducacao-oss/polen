@@ -46,6 +46,7 @@ gateway:
     driveMasterKey: drive-master-key
   sessionHours: 168
   extensionIds: []
+  directFiles: true
   preStopSeconds: 20
   terminationGraceSeconds: 60
   resources:

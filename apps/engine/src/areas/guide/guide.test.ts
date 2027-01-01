@@ -452,6 +452,7 @@ describe("Pólen guide", () => {
     const english = guideTopic("updates", "en");
     expect(english).toContain('"Updating Pólen"');
     expect(english).toContain('"Update now"');
+    expect(english).toContain('The company Drive in "Files" does not wait');
     const portuguese = guideTopic("updates", "pt-BR");
     expect(portuguese).toContain('"Atualizando o Pólen"');
     expect(portuguese).toContain('"Sai em instantes"');
