@@ -70,6 +70,15 @@ describe("walking through the results", () => {
     expect(place(now)).toBe("3/3");
   });
 
+  it("stays on the same result when the same words are written before it in the paragraph", () => {
+    const now = find(stateOf(paragraph("one", text("the plan and the plan"))), "plan", 10);
+    expect(place(now)).toBe("2/2");
+    const typed = now.apply(now.tr.insertText("a plan, ", 3));
+    expect(place(typed)).toBe("3/3");
+    const received = now.apply(now.tr.replaceWith(0, now.doc.content.size, typed.doc.content));
+    expect(place(received)).toBe("3/3");
+  });
+
   it("has a current result again when undo brings the results back", () => {
     const state = stateOf(paragraph("one", text("plan plan")));
     const searching = find(state, "plan");

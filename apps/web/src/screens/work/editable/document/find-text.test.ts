@@ -22,7 +22,15 @@ const tasks: DocumentTable = {
   ],
   rows: [
     { cells: [[text("Task")], [text("Status")], [text("Due")], [text("Done")], [text("ID")]] },
-    { cells: [[text("Draft the plan")], [text("Draft")], [text("2026-12-18")], [text("1")], [text("18")]] },
+    {
+      cells: [
+        [text("Draft the plan")],
+        [text("Draft")],
+        [text("2026-12-18", { date: "2026-12-18" })],
+        [text("1", { check: "1" })],
+        [text("18")],
+      ],
+    },
     { cells: [[text("Send the draft")], [], [], [], [text("19")]] },
   ],
 } as DocumentTable;

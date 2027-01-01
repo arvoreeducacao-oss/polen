@@ -71,8 +71,20 @@ function firstFrom(found: readonly FoundText[], from: number): number {
   );
 }
 
-function sameText(found: readonly FoundText[], before: FoundText | undefined, from: number): number {
+function placeAfter(tr: Transaction, place: number): number | null {
+  const mapped = tr.mapping.mapResult(place);
+  if (!mapped.deleted) return mapped.pos;
+  const start = tr.before.content.findDiffStart(tr.doc.content);
+  if (start === null || place < start) return place;
+  const end = tr.before.content.findDiffEnd(tr.doc.content);
+  return end && place >= end.a ? place + end.b - end.a : null;
+}
+
+function sameText(tr: Transaction, found: readonly FoundText[], before: FoundText | undefined, from: number): number {
   if (!before) return firstFrom(found, from);
+  const place = placeAfter(tr, before.from);
+  const moved = found.findIndex((text) => text.from === place);
+  if (moved >= 0) return moved;
   const same = found.findIndex((text) => text.blockId === before.blockId && text.ordinal === before.ordinal);
   return same >= 0 ? same : firstFrom(found, before.from);
 }
@@ -98,7 +110,7 @@ function searched(
 
 function nextFindState(tr: Transaction, state: FindState): FindState {
   const action = tr.getMeta(findKey) as FindAction | undefined;
-  const keepCurrent = (found: readonly FoundText[]) => sameText(found, state.found[state.current], state.from);
+  const keepCurrent = (found: readonly FoundText[]) => sameText(tr, found, state.found[state.current], state.from);
   if (!action) return tr.docChanged && state.query.text ? searched(tr.doc, state, keepCurrent) : state;
   switch (action.type) {
     case "search":
