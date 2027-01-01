@@ -2396,6 +2396,20 @@ button.drive-att:focus-visible {
   }
 }
 
+@media (min-width: 641px) and (max-width: 1240px) {
+  .drive-item:has(> .drive-item-side) .drive-editable-preview.kind-document .document-view {
+    padding-inline: 36px 0;
+  }
+
+  .drive-item:has(> .drive-item-side) .drive-editable-preview.kind-document .document-view .bn-editor {
+    padding-right: 32px;
+  }
+
+  .drive-item:has(> .drive-item-side) .document-outline-nav {
+    left: 2px;
+  }
+}
+
 .drive-paper-skeleton {
   flex: 1;
   min-height: 0;
