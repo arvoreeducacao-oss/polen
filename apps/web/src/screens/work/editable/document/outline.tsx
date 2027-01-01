@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { useI18n } from "../../../../lib/i18n.tsx";
-import { goToBlock, sightOf } from "./document-place.ts";
+import { goToBlock, keepInBox, sightOf } from "./document-place.ts";
+import { useDocumentReading } from "./document-reading.ts";
 import type { DocumentBlockEditor } from "./document-tools.ts";
 import {
   fewerHeadings,
@@ -17,28 +18,10 @@ const blockClass = ".bn-block-outer";
 const fewest = 2;
 const mostLines = 60;
 const closeDelayMs = 180;
-const settleMs = 120;
 const takeoverEvents = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
 
 export function useHeadings(editor: DocumentBlockEditor): readonly OutlineHeading[] {
-  const [headings, setHeadings] = useState(() => headingsOf(editor.prosemirrorState.doc));
-  useEffect(() => {
-    let waiting: ReturnType<typeof setTimeout> | null = null;
-    const look = () => {
-      waiting = null;
-      const now = headingsOf(editor.prosemirrorState.doc);
-      setHeadings((before) => (sameHeadings(before, now) ? before : now));
-    };
-    look();
-    const stop = editor.onChange(() => {
-      waiting ??= setTimeout(look, settleMs);
-    });
-    return () => {
-      stop();
-      if (waiting) clearTimeout(waiting);
-    };
-  }, [editor]);
-  return headings;
+  return useDocumentReading<readonly OutlineHeading[]>(editor, headingsOf, sameHeadings);
 }
 
 function shownBlock(root: HTMLElement, id: string): HTMLElement {
@@ -113,10 +96,7 @@ function OutlineNav({ headings, host }: { headings: readonly OutlineHeading[]; h
   useEffect(() => {
     const box = list.current;
     const row = box?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (!box || !row) return;
-    if (row.offsetTop < box.scrollTop) box.scrollTop = row.offsetTop;
-    const below = row.offsetTop + row.offsetHeight - box.clientHeight;
-    if (below > box.scrollTop) box.scrollTop = below;
+    if (box && row) keepInBox(box, row);
   }, [read, open]);
   return (
     <nav

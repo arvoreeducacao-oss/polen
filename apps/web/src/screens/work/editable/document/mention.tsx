@@ -1,9 +1,6 @@
-import { createReactInlineContentSpec, type SuggestionMenuProps } from "@blocknote/react";
-import { UserCircleDashedIcon } from "@phosphor-icons/react";
+import { createReactInlineContentSpec } from "@blocknote/react";
 import type { DriveMentionablePerson, DrivePrincipalSummary } from "@polen/shared";
 import { DrivePersonAvatar } from "../../../../components/company-person-avatar.tsx";
-import { PersonAvatar } from "../../../../components/person-avatar.tsx";
-import { useI18n } from "../../../../lib/i18n.tsx";
 import { driveApi, useDriveStatus } from "../../../drive/api.ts";
 import { rankCandidates } from "./mention-rank.ts";
 
@@ -92,50 +89,4 @@ export async function mentionCandidates(
     });
   }
   return rankCandidates(candidates, wanted).slice(0, maxCandidates);
-}
-
-export function MentionMenu({
-  items,
-  selectedIndex,
-  loadingState,
-  onItemClick,
-}: SuggestionMenuProps<MentionCandidate>) {
-  const { t } = useI18n();
-  if (items.length === 0) {
-    if (loadingState !== "loaded") return null;
-    return (
-      <div className="document-mention-menu" role="status">
-        <div className="document-mention-none">
-          <UserCircleDashedIcon size={18} />
-          <span>{t("work.document.mention.none")}</span>
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div className="document-mention-menu" role="listbox" aria-label={t("work.document.mention.list")}>
-      {items.map((person, index) => (
-        <div
-          key={person.personId}
-          role="option"
-          aria-selected={index === selectedIndex}
-          className={`document-mention-option${index === selectedIndex ? " on" : ""}${
-            person.reachable === false ? " off" : ""
-          }`}
-          onMouseDown={(event) => {
-            event.preventDefault();
-            onItemClick?.(person);
-          }}
-        >
-          <PersonAvatar seed={person.personId} name={person.name} picture={person.picture} className="av s" />
-          <span className="document-mention-text">
-            <span>{person.name}</span>
-            {person.reachable === false ? (
-              <span className="document-mention-sub">{t("work.document.mention.noAccess")}</span>
-            ) : null}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
 }

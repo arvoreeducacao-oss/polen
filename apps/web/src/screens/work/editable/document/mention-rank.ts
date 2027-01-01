@@ -1,6 +1,6 @@
 import type { MentionCandidate } from "./mention.tsx";
 
-function searchable(text: string): string {
+export function searchable(text: string): string {
   return text
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")

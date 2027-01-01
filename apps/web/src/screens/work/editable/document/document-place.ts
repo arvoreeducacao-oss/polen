@@ -47,6 +47,13 @@ export function revealFound(host: Element | null): void {
   found.scrollIntoView({ block: visible ? "nearest" : "center", inline: "nearest" });
 }
 
+export function keepInBox(box: Element, row: Element): void {
+  const frame = box.getBoundingClientRect();
+  const { top, bottom } = row.getBoundingClientRect();
+  if (top < frame.top) box.scrollTop -= frame.top - top;
+  else if (bottom > frame.bottom) box.scrollTop += bottom - frame.bottom;
+}
+
 const gentle = "(prefers-reduced-motion: no-preference)";
 
 export function goToBlock(host: Element, blockId: string): void {
