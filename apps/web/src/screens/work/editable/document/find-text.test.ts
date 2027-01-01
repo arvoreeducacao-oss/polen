@@ -78,6 +78,16 @@ describe("finding words in a document", () => {
     expect(search(doc, "PLAN", { matchCase: true }).found).toEqual([{ text: "PLAN", blockId: "one", kept: false }]);
   });
 
+  it("finds accented words typed without accents, and only the accent that was typed", () => {
+    const doc = docOf(paragraph("one", text("Café, cafe and CAFÉ, naïve façade")));
+    const words = (wanted: string, matchCase = false) => search(doc, wanted, { matchCase }).found.map((it) => it.text);
+    expect(words("cafe")).toEqual(["Café", "cafe", "CAFÉ"]);
+    expect(words("café")).toEqual(["Café", "CAFÉ"]);
+    expect(words("cafe\u0301")).toEqual(["Café", "CAFÉ"]);
+    expect(words("cafe", true)).toEqual(["cafe"]);
+    expect(words("naive facade")).toEqual(["naïve façade"]);
+  });
+
   it("finds nothing for an empty search or across two paragraphs", () => {
     const doc = docOf(paragraph("one", text("north")), paragraph("two", text("wind")));
     expect(search(doc, "").found).toEqual([]);

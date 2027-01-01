@@ -18,9 +18,10 @@ export type DateText = (value: string) => string;
 export type FoundTexts = { found: FoundText[]; outOfSight: number };
 
 type Piece = { at: number; length: number; from: number; size: number; whole: boolean; kept: boolean; boxed: boolean };
-type TextIndex = { text: string; lower: string; pieces: Piece[] };
+type TextIndex = { text: string; lower: string; plain: string; plainLower: string; pieces: Piece[] };
 
 const gap = "\ufffc";
+const accented = /[\u00c0-\u024f\u1e00-\u1eff]/g;
 const unseenMarks = new Set(["check", "imageFile"]);
 const writtenColumns = new Set(["text", "number", "link"]);
 
@@ -42,6 +43,10 @@ function lowered(text: string): string {
     const folded = unit.toLowerCase();
     return folded.length === 1 ? folded : unit;
   }).join("");
+}
+
+function unaccented(text: string): string {
+  return text.replace(accented, (letter) => letter.normalize("NFD").charAt(0));
 }
 
 function indexOfText(block: ProseMirrorNode, dateText: DateText): TextIndex {
@@ -76,7 +81,8 @@ function indexOfText(block: ProseMirrorNode, dateText: DateText): TextIndex {
     }
     add(child.text ?? "", offset, child.nodeSize, { kept: names.has("option") });
   });
-  return { text, lower: lowered(text), pieces };
+  const lower = lowered(text);
+  return { text, lower, plain: unaccented(text), plainLower: unaccented(lower), pieces };
 }
 
 const indexes = new WeakMap<DateText, WeakMap<ProseMirrorNode, TextIndex>>();
@@ -96,13 +102,36 @@ function textIndexOf(block: ProseMirrorNode, dateText: DateText): TextIndex {
 
 type Spot = { from: number; to: number; kept: boolean; boxed: boolean };
 
+function placesOf(text: string, wanted: string, isRight: (at: number) => boolean): number[] {
+  const places: number[] = [];
+  let at = text.indexOf(wanted);
+  while (at >= 0) {
+    const right = isRight(at);
+    if (right) places.push(at);
+    at = text.indexOf(wanted, at + (right ? wanted.length : 1));
+  }
+  return places;
+}
+
+function wordsIn(index: TextIndex, query: FindQuery): { places: number[]; length: number } {
+  const typed = query.text.normalize("NFC");
+  const wanted = query.matchCase ? typed : lowered(typed);
+  const plain = unaccented(wanted);
+  const written = query.matchCase ? index.text : index.lower;
+  const accents = Array.from(wanted.matchAll(accented), (match) => match.index);
+  const sameAccents = (at: number) => accents.every((each) => written[at + each] === wanted[each]);
+  return {
+    places: placesOf(query.matchCase ? index.plain : index.plainLower, plain, sameAccents),
+    length: plain.length,
+  };
+}
+
 function spotsIn(index: TextIndex, query: FindQuery): Spot[] {
-  const wanted = query.matchCase ? query.text : lowered(query.text);
-  const searched = query.matchCase ? index.text : index.lower;
+  const { places, length } = wordsIn(index, query);
   const spots: Spot[] = [];
   let first = 0;
-  for (let at = searched.indexOf(wanted); at >= 0; at = searched.indexOf(wanted, at + wanted.length)) {
-    const end = at + wanted.length;
+  for (const at of places) {
+    const end = at + length;
     while (first < index.pieces.length) {
       const piece = index.pieces[first];
       if (!piece || piece.at + piece.length > at) break;
