@@ -309,3 +309,7 @@
 .ph-pick-dock .ph-dst:disabled {
   opacity: 0.45;
 }
+
+.ph-chats-coming {
+  margin-top: 12px;
+}

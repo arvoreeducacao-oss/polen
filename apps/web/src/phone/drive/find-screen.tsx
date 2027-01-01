@@ -4,10 +4,10 @@ import { useSearchParams } from "react-router";
 import type { DriveItem } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useOffline } from "../../lib/offline.ts";
-import { useDriveItem, useDriveLinks, useDriveList, useDriveSearch } from "../../screens/drive/api.ts";
+import { useDriveItem, useDriveList, useDriveSearch } from "../../screens/drive/api.ts";
 import { statusName } from "../../screens/drive/status.tsx";
 import { entryFilterLabel } from "../../screens/files/entry-view.tsx";
-import { useLibraryItems } from "../../screens/files/library-data.tsx";
+import { useChatFiles } from "../../screens/files/library-data.tsx";
 import { folderEntries, unsavedEntries } from "../../screens/files/my-files.ts";
 import { queryWords } from "../../screens/search/merge.ts";
 import { FindField, useTypedQuery } from "../find-line.tsx";
@@ -16,7 +16,14 @@ import { useKeptScroll } from "../scroller.ts";
 import { PhoneBlank } from "../states.tsx";
 import { feel } from "../touch.ts";
 import { useDriveActions } from "./drive-actions.tsx";
-import { DriveFailed, DriveOffline, DriveSection, DriveSkeleton, useFolderMenu } from "./drive-parts.tsx";
+import {
+  ChatFilesComing,
+  DriveFailed,
+  DriveOffline,
+  DriveSection,
+  DriveSkeleton,
+  useFolderMenu,
+} from "./drive-parts.tsx";
 import { FileRows, FolderRows } from "./file-list.tsx";
 import { fileOfEntry, type PhoneFile } from "./files.ts";
 import { FilterSheet } from "./filter-sheet.tsx";
@@ -40,6 +47,7 @@ type Finding = {
   loading: boolean;
   error: unknown;
   partial: boolean;
+  coming: boolean;
   retry: () => Promise<{ isError: boolean }>;
 };
 
@@ -51,22 +59,21 @@ function useFinding(query: string, folderId: string | null): Finding & { meId: s
   const ready = meId !== null;
   const inside = useDriveList(folderId, ready && folderId !== null && query === "");
   const drive = useDriveSearch(query, null, ready, folderId);
-  const library = useLibraryItems(query);
-  const links = useDriveLinks(ready).data ?? nothing;
+  const chats = useChatFiles(ready, query);
 
   const all = useMemo(
     () => everyFile(everything.recent, everything.mine, everything.shared),
     [everything.recent, everything.mine, everything.shared],
   );
   const listed = useMemo(() => {
-    const { folders, files } = folderEntries(inside.data ?? nothing, library.items, links);
+    const { folders, files } = folderEntries(inside.data ?? nothing, chats.items, chats.links);
     return { folders, files: everyFile(files.map((entry) => fileOfEntry(entry))) };
-  }, [inside.data, library.items, links]);
+  }, [inside.data, chats.items, chats.links]);
   const found = useMemo(() => {
     const inDrive = meId ? foundInDrive(drive.data?.results ?? nothing, meId) : { folders: [], files: [] };
-    const local = folderId ? [] : unsavedEntries(library.items, links).map((entry) => fileOfEntry(entry));
+    const local = folderId ? [] : unsavedEntries(chats.items, chats.links).map((entry) => fileOfEntry(entry));
     return { folders: inDrive.folders, files: [...inDrive.files, ...local] };
-  }, [meId, drive.data, folderId, library.items, links]);
+  }, [meId, drive.data, folderId, chats.items, chats.links]);
 
   if (query === "" && folderId)
     return {
@@ -75,6 +82,7 @@ function useFinding(query: string, folderId: string | null): Finding & { meId: s
       loading: everything.gate.state === "loading" || inside.isLoading,
       error: inside.error,
       partial: false,
+      coming: false,
       retry: () => inside.refetch(),
     };
   if (query === "")
@@ -85,19 +93,22 @@ function useFinding(query: string, folderId: string | null): Finding & { meId: s
       loading: everything.loading,
       error: everything.error,
       partial: false,
+      coming: everything.chats.waiting,
       retry: everything.retry,
     };
-  const failed = drive.error ?? library.error;
+  const failed = drive.error ?? chats.error;
   const empty = found.files.length + found.folders.length === 0;
+  const coming = chats.waiting && folderId === null;
   return {
     ...found,
     meId,
-    loading: everything.gate.state === "loading" || library.loading || (ready && drive.isLoading),
+    loading: everything.gate.state === "loading" || chats.loading || (ready && drive.isLoading) || (coming && empty),
     error: empty ? failed : null,
     partial: Boolean(failed) && !empty,
+    coming,
     retry: async () => {
       const again = await Promise.all([
-        ...(library.error ? [library.retry()] : []),
+        ...(chats.error ? [chats.retry()] : []),
         ...(drive.error ? [drive.refetch()] : []),
       ]);
       return { isError: again.some((result) => result.isError) };
@@ -309,6 +320,7 @@ export function PhoneFindScreen() {
             ) : filtering || folders.length === 0 ? (
               empty()
             ) : null}
+            {found.coming ? <ChatFilesComing /> : null}
             {hidden > 0 && shown.length > 0 ? (
               <button type="button" className="ph-bt ph-found-rest" onClick={noFilters}>
                 {plural("phoneScreens.drive.without", total)}

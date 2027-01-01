@@ -5,6 +5,7 @@ import type { DriveItem } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
 import type { DriveGateState } from "../../screens/drive/drive-gate.tsx";
 import { folderLine } from "../../screens/files/folder-line.ts";
+import type { ChatFilesState } from "../../screens/files/library-data.tsx";
 import { ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { PhoneRoom } from "../room.tsx";
 import { PhoneBlank, PhoneListError } from "../states.tsx";
@@ -65,6 +66,29 @@ export function DriveFailed({ error, onRetry }: { error: unknown; onRetry: () =>
       text={t("phoneScreens.drive.failedHelp")}
       onRetry={onRetry}
     />
+  );
+}
+
+export function ChatFilesNote({ chats }: { chats: ChatFilesState }) {
+  const { t } = useI18n();
+  if (chats.error)
+    return (
+      <div className="ph-notice" role="alert">
+        <span className="ph-grow">{t("files.chats.failed")}</span>
+        <button type="button" className="ph-section-go" onClick={() => void chats.retry()}>
+          {t("common.retry")}
+        </button>
+      </div>
+    );
+  return chats.waiting ? <ChatFilesComing /> : null;
+}
+
+export function ChatFilesComing() {
+  const { t } = useI18n();
+  return (
+    <p className="ph-help ph-chats-coming" role="status">
+      {t("files.chats.waiting")}
+    </p>
   );
 }
 

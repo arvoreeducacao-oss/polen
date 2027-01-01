@@ -1,16 +1,15 @@
-import { FolderIcon, FolderSimpleUserIcon, LaptopIcon, UsersIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { FolderIcon, FolderSimpleUserIcon, LaptopIcon, UsersIcon } from "@phosphor-icons/react";
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { DriveMe, DriveSearchResult } from "@polen/shared";
 import { RastroSeal } from "../../components/rastro.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useDriveSearch, useDriveStatus } from "../drive/api.ts";
-import { useDriveSavedTargets } from "../drive/save-dialog.tsx";
 import { queryWords } from "../search/merge.ts";
 import { Highlighted } from "../search/search-result.tsx";
 import { EntryFilters, EntryIcon, NamedTableLoading, entryTypeLabel } from "./entry-view.tsx";
 import { FilesHeadCount } from "./files-frame.tsx";
-import { driveKey, useLibraryItems } from "./library-data.tsx";
+import { useChatFiles } from "./library-data.tsx";
 import {
   driveEntry,
   entryCategories,
@@ -18,9 +17,11 @@ import {
   filterEntries,
   localEntry,
   noEntryFilters,
+  unsavedEntries,
   type EntryFilters as Filters,
   type FileEntry,
 } from "./my-files.ts";
+import { ResultsProblem } from "./results-problem.tsx";
 import "../search/search.css";
 
 type Found = { entry: FileEntry; snippet: string; where: { icon: ReactNode; label: string } };
@@ -36,19 +37,6 @@ function whereOf(result: DriveSearchResult, me: DriveMe, mine: string, shared: s
   }
   if (item.ownerId === me.id) return { icon: <FolderIcon size={15} weight="bold" />, label: mine };
   return { icon: <UsersIcon size={15} weight="bold" />, label: shared };
-}
-
-function ResultsProblem({ text, onRetry }: { text: string; onRetry: () => void }) {
-  const { t } = useI18n();
-  return (
-    <div className="files-results-problem" role="alert">
-      <WarningCircleIcon size={15} aria-hidden="true" />
-      <span>{text}</span>
-      <button type="button" className="btn sm" onClick={onRetry}>
-        {t("common.retry")}
-      </button>
-    </div>
-  );
 }
 
 function NoResults({ query, onClear }: { query: string; onClear: () => void }) {
@@ -123,9 +111,8 @@ export function FilesSearchResults({ query, onClear }: { query: string; onClear:
   const { t, plural } = useI18n();
   const status = useDriveStatus();
   const me = status.data?.state === "ready" ? status.data.person : null;
-  const library = useLibraryItems(query);
+  const chats = useChatFiles(me !== null, query);
   const drive = useDriveSearch(query, null, me !== null);
-  const savedToDrive = useDriveSavedTargets();
   const [filters, setFilters] = useState<Filters>(noEntryFilters);
   const words = queryWords(query);
   const driveWaiting = me !== null && drive.isLoading;
@@ -142,15 +129,13 @@ export function FilesSearchResults({ query, onClear }: { query: string; onClear:
           where: whereOf(result, me, mine, sharedLabel),
         }))
       : [];
-    const local = library.items
-      .filter((item) => !me || !savedToDrive.has(driveKey(item)))
-      .map((item) => ({
-        entry: localEntry(item),
-        snippet: "",
-        where: { icon: <LaptopIcon size={15} weight="bold" />, label: localLabel },
-      }));
+    const local = (me ? unsavedEntries(chats.items, chats.links) : chats.items.map(localEntry)).map((entry) => ({
+      entry,
+      snippet: "",
+      where: { icon: <LaptopIcon size={15} weight="bold" />, label: localLabel },
+    }));
     return [...fromDrive, ...local];
-  }, [me, drive.data, library.items, savedToDrive, mine, sharedLabel, localLabel]);
+  }, [me, drive.data, chats.items, chats.links, mine, sharedLabel, localLabel]);
 
   const entries = useMemo(() => found.map((item) => item.entry), [found]);
   const meId = me?.id ?? null;
@@ -161,12 +146,15 @@ export function FilesSearchResults({ query, onClear }: { query: string; onClear:
     return found.filter((item) => kept.has(item.entry.key));
   }, [found, entries, filters, meId]);
 
-  const waiting = library.loading || driveWaiting;
+  const waiting = chats.loading || driveWaiting || (chats.waiting && found.length === 0);
 
   return (
     <>
       {waiting || found.length === 0 ? null : (
-        <FilesHeadCount>{plural("files.results.count", found.length)}</FilesHeadCount>
+        <FilesHeadCount>
+          {plural("files.results.count", found.length)}
+          {chats.waiting ? <> · {t("files.results.chatsWaiting")}</> : null}
+        </FilesHeadCount>
       )}
       {driveFailed ? (
         <ResultsProblem
@@ -177,7 +165,7 @@ export function FilesSearchResults({ query, onClear }: { query: string; onClear:
           }}
         />
       ) : null}
-      {library.error ? <ResultsProblem text={t("files.results.chatsFailed")} onRetry={library.retry} /> : null}
+      {chats.error ? <ResultsProblem text={t("files.results.chatsFailed")} onRetry={() => void chats.retry()} /> : null}
       {waiting ? (
         <NamedTableLoading
           className="files-results-table"
@@ -185,7 +173,7 @@ export function FilesSearchResults({ query, onClear }: { query: string; onClear:
           dateLabel="files.column.modified"
         />
       ) : found.length === 0 ? (
-        driveFailed || library.error ? null : (
+        driveFailed || chats.error ? null : (
           <NoResults query={query} onClear={onClear} />
         )
       ) : (

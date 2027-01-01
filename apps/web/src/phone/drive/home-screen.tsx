@@ -13,7 +13,14 @@ import { PhoneBlank } from "../states.tsx";
 import { feel } from "../touch.ts";
 import { AddToDrive } from "./add-to-drive.tsx";
 import { useDriveActions } from "./drive-actions.tsx";
-import { DriveFailed, DriveOffline, DriveSection, DriveSkeleton, useFolderMenu } from "./drive-parts.tsx";
+import {
+  ChatFilesNote,
+  DriveFailed,
+  DriveOffline,
+  DriveSection,
+  DriveSkeleton,
+  useFolderMenu,
+} from "./drive-parts.tsx";
 import { FileRows, FolderRows } from "./file-list.tsx";
 import { findPath, folderPath, foldersPath, recentPath, sharedPath } from "./paths.ts";
 import { SendingRows } from "./sending-rows.tsx";
@@ -129,6 +136,7 @@ function Lists({ files }: { files: DriveFiles }) {
           </ul>
         </DriveSection>
       ) : null}
+      <ChatFilesNote chats={files.chats} />
       {folderMenu.menu}
       {actions.sheets}
     </>

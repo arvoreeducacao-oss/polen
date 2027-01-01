@@ -8,7 +8,15 @@ import { useKeptScroll } from "../scroller.ts";
 import { PhoneBlank } from "../states.tsx";
 import { feel } from "../touch.ts";
 import { useDriveActions } from "./drive-actions.tsx";
-import { ClosedDrive, DriveFailed, DriveOffline, DriveRoom, DriveSection, DriveSkeleton } from "./drive-parts.tsx";
+import {
+  ChatFilesNote,
+  ClosedDrive,
+  DriveFailed,
+  DriveOffline,
+  DriveRoom,
+  DriveSection,
+  DriveSkeleton,
+} from "./drive-parts.tsx";
 import { FileRows } from "./file-list.tsx";
 import { filesByDay } from "./files.ts";
 import { useDriveFiles, type DriveFiles } from "./use-drive-files.ts";
@@ -74,6 +82,7 @@ function RecentFiles({ files }: { files: DriveFiles }) {
           </ul>
         </DriveSection>
       ))}
+      <ChatFilesNote chats={files.chats} />
       {actions.sheets}
     </>
   );

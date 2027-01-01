@@ -10,13 +10,13 @@ import {
   WarningCircleIcon,
 } from "@phosphor-icons/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import type { DriveItem, DriveSaveSource } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
-import { driveApi, driveKeys, useDriveItem, useDriveLink, useDriveLinks, useDriveStatus } from "./api.ts";
+import { driveApi, driveKeys, useDriveItem, useDriveLink, useDriveStatus } from "./api.ts";
 import { DriveDialog } from "./drive-dialogs.tsx";
 import { FolderPicker, type FolderDestination } from "./folder-picker.tsx";
 import { DriveShareDialog } from "./share-dialog.tsx";
@@ -217,12 +217,6 @@ export function useSaveToDrive(target: SaveTarget) {
       />
     ),
   };
-}
-
-export function useDriveSavedTargets(): Set<string> {
-  const status = useDriveStatus();
-  const links = useDriveLinks(status.data?.state === "ready");
-  return useMemo(() => new Set((links.data ?? []).map((link) => `${link.kind}:${link.localId}`)), [links.data]);
 }
 
 export function ShareChatButton({ target }: { target: SaveTarget }) {

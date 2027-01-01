@@ -1,13 +1,11 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useRef, useState } from "react";
 import { api } from "../../lib/api.ts";
-import { driveApi, driveKeys } from "../drive/api.ts";
+import { useComputerState } from "../../lib/computer.ts";
+import { driveApi, driveKeys, useDriveLinks } from "../drive/api.ts";
 import { artifactApi, artifactKeys } from "../work/artifacts/api.ts";
-import { buildLibrary, type LibraryItem } from "./library.ts";
-
-export function driveKey(item: LibraryItem): string {
-  return `${item.type === "artifact" ? "artifact" : "file"}:${item.id}`;
-}
+import { chatFilesState } from "./chat-files.ts";
+import { buildLibrary } from "./library.ts";
 
 export type UploadPlace = { parentId: string | null } | null;
 
@@ -58,10 +56,42 @@ export function useLibraryItems(query: string) {
   );
   return {
     items,
+    known: files.data !== undefined && artifacts.data !== undefined,
     loading: files.isLoading || artifacts.isLoading,
     error: files.error ?? artifacts.error,
     retry: async () => {
       const again = await Promise.all([files.refetch(), artifacts.refetch()]);
+      return { isError: again.some((result) => result.isError) };
+    },
+  };
+}
+
+const nothing: never[] = [];
+
+export type ChatFilesState = {
+  waiting: boolean;
+  error: unknown;
+  retry: () => Promise<{ isError: boolean }>;
+};
+
+export function useChatFiles(driveReady: boolean, query = "") {
+  const computerAway = useComputerState() !== "ready";
+  const library = useLibraryItems(query);
+  const links = useDriveLinks(driveReady);
+  const { known, loading, waiting, error } = chatFilesState({
+    driveReady,
+    computerAway,
+    library,
+    links: { known: links.data !== undefined, loading: links.isLoading, error: links.error },
+  });
+  return {
+    items: known ? library.items : nothing,
+    links: links.data ?? nothing,
+    loading,
+    waiting,
+    error,
+    retry: async () => {
+      const again = await Promise.all([library.retry(), ...(driveReady ? [links.refetch()] : [])]);
       return { isError: again.some((result) => result.isError) };
     },
   };

@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import type { DriveItem, DriveMe, DrivePin } from "@polen/shared";
-import { useDriveLinks, useDriveList, useDriveShared, useDriveTeamFolders } from "../../screens/drive/api.ts";
+import { useDriveList, useDriveShared, useDriveTeamFolders } from "../../screens/drive/api.ts";
 import { useDriveGate, type DriveGateState } from "../../screens/drive/drive-gate.tsx";
 import { useDriveShortcuts } from "../../screens/drive/shortcuts.ts";
-import { useLibraryItems } from "../../screens/files/library-data.tsx";
+import { useChatFiles, type ChatFilesState } from "../../screens/files/library-data.tsx";
 import { folderEntries, linkedLibrary, localEntry, rootEntries } from "../../screens/files/my-files.ts";
 import { fileOfEntry, fileOfShortcut, newestFirst, recentFiles, type PhoneFile } from "./files.ts";
 
@@ -13,6 +13,7 @@ export type DriveFiles = {
   loading: boolean;
   error: unknown;
   retry: () => Promise<{ isError: boolean }>;
+  chats: ChatFilesState;
   recent: PhoneFile[];
   pins: PhoneFile[];
   mine: PhoneFile[];
@@ -27,15 +28,13 @@ const nothing: never[] = [];
 export function useDriveFiles(): DriveFiles {
   const gate = useDriveGate();
   const ready = gate.state === "ready";
-  const library = useLibraryItems("");
-  const links = useDriveLinks(ready);
+  const chats = useChatFiles(ready);
   const root = useDriveList(null, ready);
   const team = useDriveTeamFolders(ready);
   const shortcuts = useDriveShortcuts();
   const shared = useDriveShared(ready);
 
-  const { items } = library;
-  const linkList = links.data ?? nothing;
+  const { items, links: linkList } = chats;
   const rootItems = root.data ?? nothing;
   const opened = ready ? (shortcuts.data?.recent ?? nothing) : nothing;
   const pinned: DrivePin[] = ready ? (shortcuts.data?.pins ?? nothing) : nothing;
@@ -59,24 +58,30 @@ export function useDriveFiles(): DriveFiles {
     };
   }, [sharedItems, items, linkList]);
 
-  const sources = ready ? [links, root, team, shortcuts] : [];
+  const sources = ready ? [root, team, shortcuts] : [];
+  const nothingYet = recent.length === 0;
   return {
     gate,
     me: gate.state === "ready" ? gate.me : null,
-    loading: gate.state === "loading" || library.loading || sources.some((source) => source.isLoading),
+    loading:
+      gate.state === "loading" ||
+      chats.loading ||
+      (chats.waiting && nothingYet) ||
+      sources.some((source) => source.isLoading),
     error:
       (gate.state === "failed" ? gate.error : null) ??
-      library.error ??
+      (ready && !nothingYet ? null : chats.error) ??
       sources.find((source) => source.error)?.error ??
       null,
     retry: async () => {
-      library.retry();
       const results = await Promise.all([
         gate.retry(),
+        ...(chats.error ? [chats.retry()] : []),
         ...sources.filter((source) => source.isError).map((source) => source.refetch()),
       ]);
       return { isError: results.some((result) => result.isError) };
     },
+    chats,
     recent,
     pins,
     mine,
