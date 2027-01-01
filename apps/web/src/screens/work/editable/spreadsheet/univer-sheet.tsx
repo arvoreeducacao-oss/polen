@@ -59,11 +59,13 @@ import {
 } from "@polen/shared/spreadsheet";
 import { Rastro } from "../../../../components/rastro.tsx";
 import { useI18n } from "../../../../lib/i18n.tsx";
+import { SheetGridGhost } from "../../motion/artifact-skeleton.tsx";
 import type { EditableEditorProps } from "../kind-view.tsx";
 import { rememberActiveSheet } from "./active-sheet.ts";
 import { cellChangesPatch, cellPatches, type CellMatrix, type SheetCellPatch } from "./cell-patch.ts";
 import { openWorkbook } from "./open-workbook.ts";
 import { SheetChangeOverlay } from "./sheet-change-overlay.tsx";
+import { useSheetDrawn } from "./sheet-drawn.ts";
 import { lineChangeOf, runSheetStep } from "./sheet-steps.ts";
 import { SheetCommentMarks } from "./sheet-comment-marks.tsx";
 import { useSheetComments } from "./sheet-comments.ts";
@@ -301,6 +303,7 @@ export default function UniverSheet({
   version,
   content,
   readOnly,
+  opening = false,
   theme,
   onChange,
   onAskPolen,
@@ -317,6 +320,7 @@ export default function UniverSheet({
   const [localeFailed, setLocaleFailed] = useState(false);
   const [localeAttempt, setLocaleAttempt] = useState(0);
   const [engine, setEngine] = useState<Engine | null>(null);
+  const drawn = useSheetDrawn(engine?.api ?? null);
   const [tooLarge, setTooLarge] = useState(false);
   const [selection, setSelection] = useState<SpreadsheetSelection | null>(null);
   const [picked, setPicked] = useState<SpreadsheetSelection | null>(null);
@@ -751,7 +755,7 @@ export default function UniverSheet({
             onAskAbout={onAskPolen && !live ? askPolen : null}
           />
         ) : null
-      ) : viewOnly && !live ? null : (
+      ) : viewOnly && !live && !opening ? null : (
         <SheetToolbar
           api={locked ? null : (engine?.api ?? null)}
           selection={locked ? null : selection}
@@ -767,6 +771,11 @@ export default function UniverSheet({
       ) : null}
       <div className="sheet-stage" ref={stageRef}>
         <div className="sheet-host" ref={hostRef} />
+        {drawn ? null : (
+          <div className="sheet-drawing" aria-hidden="true">
+            <SheetGridGhost formula={bars} />
+          </div>
+        )}
         <SheetChangeOverlay api={engine?.api ?? null} stage={stageRef} changed={changed} />
         {comments ? (
           <SheetCommentMarks

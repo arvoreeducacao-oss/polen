@@ -1,4 +1,6 @@
-import { Navigate, type RouteObject } from "react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { Navigate, useParams, type RouteObject } from "react-router";
 import { driveHomePath, placePath } from "../files/places.ts";
 import { DriveAliasScreen } from "./alias-screen.tsx";
 import { LazyPage, lazyNamed } from "../../lib/lazy-page.tsx";
@@ -6,13 +8,20 @@ import { ItemLoading } from "../../phone/item/item-loading.tsx";
 import { usePhoneScreens } from "../../phone/phone-screens.ts";
 import { DriveItemFallback } from "./item-skeleton.tsx";
 import { OldScreensAddress } from "./old-address.tsx";
+import { loadItemScreen, warmDriveItem } from "./warm-item.ts";
 import "./drive.css";
 
-const DriveItemScreen = lazyNamed(() => import("./item-screen.tsx"), "DriveItemScreen");
+const DriveItemScreen = lazyNamed(loadItemScreen, "DriveItemScreen");
 const PhoneItemScreen = lazyNamed(() => import("../../phone/item/item-screen.tsx"), "PhoneItemScreen");
 
 function ItemRoute() {
-  return usePhoneScreens() ? (
+  const client = useQueryClient();
+  const { itemId } = useParams();
+  const phone = usePhoneScreens();
+  useEffect(() => {
+    if (itemId) warmDriveItem(client, itemId);
+  }, [client, itemId]);
+  return phone ? (
     <LazyPage fallback={<ItemLoading />}>
       <PhoneItemScreen />
     </LazyPage>

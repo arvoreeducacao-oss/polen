@@ -18,7 +18,7 @@ import { Link } from "react-router";
 import { canDo, type DriveItem, type DriveItemStatus } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { SelectMenu, type SelectOption } from "../../components/select-menu.tsx";
-import { SkeletonIcon, SkeletonText } from "../../components/states.tsx";
+import { LoadingNote, SkeletonIcon, SkeletonText } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { driveApi, driveKeys, useDriveStatus } from "../drive/api.ts";
 import { DriveMoveDialog, DriveNameDialog } from "../drive/drive-dialogs.tsx";
@@ -456,6 +456,64 @@ export function EntryTableSkeleton({
         ))}
       </div>
     </div>
+  );
+}
+
+export function NamedTableLoading({
+  className,
+  personLabel,
+  dateLabel,
+}: {
+  className: string;
+  personLabel: MessageKey;
+  dateLabel: MessageKey;
+}) {
+  const { t } = useI18n();
+  return (
+    <>
+      <LoadingNote />
+      <div className={`files-table ${className}`} aria-hidden="true">
+        <div className="files-row head">
+          <span />
+          <span>{t("files.column.name")}</span>
+          <span className="files-col-readers">{t(personLabel)}</span>
+          <span className="files-col-modified">{t(dateLabel)}</span>
+          <span />
+        </div>
+        {skeletonTitles.map((width, index) => (
+          <div key={index} className="files-row skeleton-row">
+            <span />
+            <span className="files-name">
+              <span className="files-type">
+                <SkeletonIcon />
+              </span>
+              <span className="files-title">
+                <SkeletonText width={width} />
+              </span>
+            </span>
+            <span className="files-col-readers files-where">
+              <SkeletonIcon size={15} />
+              <span className="files-where-label">
+                <SkeletonText width={72} />
+              </span>
+            </span>
+            <span className="files-col-modified muted num">
+              <SkeletonText width={36} />
+            </span>
+            <span />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function EntryTableLoading(props: Parameters<typeof EntryTableSkeleton>[0]) {
+  return (
+    <>
+      <LoadingNote />
+      <EntryTableSkeleton {...props} />
+    </>
   );
 }
 

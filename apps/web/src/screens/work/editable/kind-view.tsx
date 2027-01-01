@@ -23,6 +23,7 @@ export type EditableEditorProps<Content> = {
   title: string;
   content: Content;
   readOnly: boolean;
+  opening?: boolean;
   theme: "light" | "dark";
   onChange: (content: Content) => void;
   onAskPolen: ((selection: ArtifactSelection, text?: string) => void) | null;
@@ -96,6 +97,7 @@ export type StoredPresenterProps = Omit<EditablePresenterProps<never>, "content"
 
 export type EditableKindEntry = {
   kind: EditableArtifactKind;
+  preload: () => void;
   Editor: ComponentType<StoredEditorProps>;
   exporters: StoredExporter[];
   Presenter: ComponentType<StoredPresenterProps> | null;
@@ -206,6 +208,7 @@ export function defineEditableKindView<Content extends EditableContent>(
 
   return {
     kind: view.spec.kind,
+    preload: () => void view.editor().catch(() => undefined),
     Editor,
     exporters,
     Presenter: LazyPresenter ? Presenter : null,

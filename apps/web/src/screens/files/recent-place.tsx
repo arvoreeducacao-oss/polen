@@ -19,7 +19,7 @@ import { useI18n } from "../../lib/i18n.tsx";
 import { PinMark, PinMenuRow, usePinActions, type PinActions } from "../drive/pin-parts.tsx";
 import { useDriveShortcuts } from "../drive/shortcuts.ts";
 import { usePopover } from "../work/shared/hooks.ts";
-import { EntryIcon, EntryTableSkeleton, entryTypeLabel } from "./entry-view.tsx";
+import { EntryIcon, NamedTableLoading, entryTypeLabel } from "./entry-view.tsx";
 import { dateGroupLabel, recentKinds, recentSections, whereOf, type RecentKind } from "./recent.ts";
 
 const kindLabel: Record<RecentKind, MessageKey> = {
@@ -155,10 +155,9 @@ export function RecentPlace() {
   const { t } = useI18n();
   const shortcuts = useDriveShortcuts();
   const [kind, setKind] = useState<RecentKind>("all");
-  if (shortcuts.isPending) return <EntryTableSkeleton showEditor={false} dateLabel="drive.recent.opened" />;
   if (shortcuts.isError) return <ErrorState error={shortcuts.error} onRetry={() => void shortcuts.refetch()} />;
-  const all = shortcuts.data.recent;
-  if (all.length === 0) {
+  const all = shortcuts.data?.recent ?? [];
+  if (!shortcuts.isPending && all.length === 0) {
     return (
       <div className="files-empty">
         <span className="empty-icon" aria-hidden="true">
@@ -186,7 +185,13 @@ export function RecentPlace() {
           </button>
         ))}
       </div>
-      {shown.length > 0 ? (
+      {shortcuts.isPending ? (
+        <NamedTableLoading
+          className="files-recent-table"
+          personLabel="files.column.where"
+          dateLabel="drive.recent.opened"
+        />
+      ) : shown.length > 0 ? (
         <RecentTable recent={shown} />
       ) : (
         <p className="sub2 files-recent-none">{t("drive.recent.noMatch")}</p>

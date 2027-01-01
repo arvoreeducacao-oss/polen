@@ -165,7 +165,7 @@ export function ConversationSkeleton() {
   );
 }
 
-export function ShellSkeleton() {
+export function ShellSkeleton({ page }: { page?: ReactNode }) {
   const [hint] = useState(readSidebarHint);
   const computer = useComputerState();
   const phone = usePhoneWidth();
@@ -187,7 +187,7 @@ export function ShellSkeleton() {
           )}
         </aside>
       )}
-      <main className="main">{computer === "unavailable" ? <ComputerUnavailable /> : <Loading />}</main>
+      <main className="main">{computer === "unavailable" ? <ComputerUnavailable /> : (page ?? <Loading />)}</main>
     </div>
   );
 }

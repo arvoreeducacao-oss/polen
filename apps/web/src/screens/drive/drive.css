@@ -2407,6 +2407,31 @@ button.drive-att:focus-visible {
   background: var(--well);
 }
 
+.drive-plain-skeleton {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.drive-plain-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(100deg, transparent 38%, var(--hover) 50%, transparent 62%);
+  background-size: 200vw 100%;
+  background-attachment: fixed;
+  animation:
+    ghost-sweep 1.9s linear infinite,
+    fade-in var(--dur-slow) var(--ease-out) 400ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drive-plain-skeleton::after {
+    animation: none;
+  }
+}
+
 .drive-artifact-skeleton {
   flex: 1;
   min-height: 0;
@@ -2431,7 +2456,15 @@ button.drive-att:focus-visible {
 
 .drive-paper-skeleton .sk-doc,
 .drive-editable-preview.kind-document .editable-editor > .artifact-skeleton .sk-doc {
-  padding: 44px 58px;
+  max-width: 972px;
+  padding: 44px 106px;
+}
+
+@media (max-width: 640px) {
+  .drive-paper-skeleton .sk-doc,
+  .drive-editable-preview.kind-document .editable-editor > .artifact-skeleton .sk-doc {
+    padding: 24px 18px;
+  }
 }
 
 .drive-editable-preview.kind-presentation .deck-rail.vertical {

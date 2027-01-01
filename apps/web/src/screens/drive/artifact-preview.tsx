@@ -57,6 +57,7 @@ function EditablePreview({
   showChanges,
   room,
   roomLocked,
+  opening,
   onAskPolen,
 }: {
   item: DriveItem;
@@ -66,6 +67,7 @@ function EditablePreview({
   showChanges: boolean;
   room: DocumentRoomBinding | null;
   roomLocked: boolean;
+  opening: boolean;
   onAskPolen: EditableEditorProps<unknown>["onAskPolen"];
 }) {
   const theme = useAppliedThemeName();
@@ -96,6 +98,7 @@ function EditablePreview({
           previousRaw={previousRaw}
           changePhase={previousRaw === null ? null : "on"}
           readOnly={room === null || roomLocked}
+          opening={opening}
           theme={theme}
           onChange={ignore}
           onAskPolen={onAskPolen}
@@ -194,6 +197,7 @@ export function ArtifactView({
   showChanges,
   room = null,
   roomLocked = false,
+  opening = false,
   onAskPolen = null,
   passages = noPassages,
 }: {
@@ -204,6 +208,7 @@ export function ArtifactView({
   showChanges: boolean;
   room?: DocumentRoomBinding | null;
   roomLocked?: boolean;
+  opening?: boolean;
   onAskPolen?: EditableEditorProps<unknown>["onAskPolen"];
   passages?: PagePassages;
 }) {
@@ -227,6 +232,7 @@ export function ArtifactView({
             showChanges={showChanges}
             room={room}
             roomLocked={roomLocked}
+            opening={opening}
             onAskPolen={onAskPolen}
           />
         </FramePictureServerContext.Provider>
@@ -246,7 +252,7 @@ export function ArtifactView({
       />
     );
   }
-  if (url.isLoading) return <Loading />;
+  if (url.isLoading) return <ArtifactLoading kind={manifest.artifactKind} />;
   if (url.error || !url.data) return <ErrorState error={url.error} onRetry={() => void url.refetch()} />;
   return <AppFrame item={item} manifest={manifest} src={url.data.url} links={url.data.links} passages={passages} />;
 }

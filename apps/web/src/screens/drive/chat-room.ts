@@ -42,6 +42,10 @@ export function roomKindOf(manifest: ArtifactManifest | undefined): RoomKind | n
   return kind && isRoomKind(kind) ? kind : null;
 }
 
+export function listedRoomKind(item: Pick<DriveItem, "artifactKind">): RoomKind | null {
+  return item.artifactKind && isRoomKind(item.artifactKind) ? item.artifactKind : null;
+}
+
 export function useChatRoom({
   artifact,
   shownVersion,

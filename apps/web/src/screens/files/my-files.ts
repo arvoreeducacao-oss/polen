@@ -6,6 +6,7 @@ import {
   type DriveLink,
 } from "@polen/shared";
 import {
+  artifactCategory,
   fileCategory,
   type LibraryCategory,
   type LibraryChat,
@@ -112,6 +113,7 @@ function driveCategory(item: DriveItem, local: LibraryItem | null): EntryCategor
   if (item.kind === "conversation") return "conversation";
   if (item.kind === "project") return "project";
   if (item.kind === "page") return "page";
+  if (item.artifactKind) return artifactCategory(item.artifactKind);
   return categoryFromName(item.title);
 }
 

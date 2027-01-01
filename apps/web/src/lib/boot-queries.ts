@@ -1,4 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
+import { matchPath } from "react-router";
+import { driveStatusQuery } from "../screens/drive/api.ts";
+import { warmDriveItem } from "../screens/drive/warm-item.ts";
 import { companyApi, companyKeys } from "../screens/company/api.ts";
 import { api } from "./api.ts";
 import { keys } from "./queries.ts";
@@ -31,4 +34,8 @@ export function startBootQueries(client: QueryClient, pathname: string): void {
   quiet(
     client.prefetchQuery({ queryKey: keys.connections, queryFn: async () => (await api.connections()).connections }),
   );
+  const itemId = matchPath("/drive/i/:itemId", pathname)?.params.itemId;
+  if (!itemId) return;
+  quiet(client.prefetchQuery(driveStatusQuery));
+  warmDriveItem(client, itemId);
 }

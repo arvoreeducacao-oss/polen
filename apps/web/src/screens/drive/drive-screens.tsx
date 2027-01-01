@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { canDo, type DriveItem } from "@polen/shared";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState, SkeletonText } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import {
@@ -16,12 +16,13 @@ import {
   useDriveStatus,
 } from "./api.ts";
 import { driveHomePath } from "../files/places.ts";
+import { useDriveFolder } from "./known-item.ts";
 import { PersonAvatar } from "../../components/person-avatar.tsx";
 import { DriveShareDialog } from "./share-dialog.tsx";
 import { DriveNameDialog } from "./drive-dialogs.tsx";
 import { DriveGate } from "./drive-gate.tsx";
 import { DetailsPanel } from "../files/details-panel.tsx";
-import { EntryFilters, EntryTable, FolderShape, useDriveDrop } from "../files/entry-view.tsx";
+import { EntryFilters, EntryTable, EntryTableLoading, FolderShape, useDriveDrop } from "../files/entry-view.tsx";
 import { useLibraryItems, useUpload } from "../files/library-data.tsx";
 import {
   entryCategories,
@@ -107,7 +108,7 @@ function FolderItems({ folder, canCreate, onCreate }: { folder: DriveItem; canCr
   const categories = useMemo(() => entryCategories(files), [files]);
   const statuses = useMemo(() => entryStatuses(files), [files]);
   const focused = focusedKey ? (files.find((entry) => entry.key === focusedKey) ?? null) : null;
-  if (list.isLoading) return <Loading />;
+  if (list.isLoading) return <EntryTableLoading showEditor />;
   if (list.error) return <ErrorState error={list.error} onRetry={() => void list.refetch()} />;
   if (!list.data?.length) {
     return (
@@ -248,6 +249,16 @@ function FolderCrumbs({ folder }: { folder: DriveItem }) {
   );
 }
 
+function FolderCrumbsSkeleton() {
+  return (
+    <span className="files-crumbs" aria-hidden="true">
+      <SkeletonText width={72} className="files-crumb" />
+      <CaretRightIcon size={12} weight="bold" />
+      <SkeletonText width={120} className="files-crumb-current" />
+    </span>
+  );
+}
+
 function FolderBody({ folder, onCreate }: { folder: DriveItem; onCreate: () => void }) {
   const canCreate = canDo(folder.access, "write", folder.kind);
   const [query] = useSearchParams();
@@ -269,7 +280,7 @@ function RequestedShareDialog({ folder, requested }: { folder: DriveItem; reques
 export function DriveFolderScreen() {
   const { t } = useI18n();
   const { folderId } = useParams();
-  const folder = useDriveItem(folderId);
+  const folder = useDriveFolder(folderId);
   const newFolder = useNewFolder(folderId ?? null);
   const newScreens = useNewScreensFile(folderId ?? null);
   const screensAllowed = useCanCreateScreensFiles();
@@ -279,7 +290,9 @@ export function DriveFolderScreen() {
   return (
     <DrivePage
       title={folder.data?.title ?? t("drive.title")}
-      heading={folder.data ? <FolderCrumbs folder={folder.data} /> : undefined}
+      heading={
+        folder.data ? <FolderCrumbs folder={folder.data} /> : folder.isLoading ? <FolderCrumbsSkeleton /> : undefined
+      }
       actions={
         <>
           {folder.data?.teamFolder ? <TeamAccessButton folder={folder.data} /> : null}
@@ -296,9 +309,9 @@ export function DriveFolderScreen() {
       }
     >
       {upload.field}
-      <DriveGate>
+      <DriveGate loading={<EntryTableLoading showEditor />}>
         {() => {
-          if (folder.isLoading) return <Loading />;
+          if (folder.isLoading) return <EntryTableLoading showEditor />;
           if (missing) {
             return (
               <EmptyState icon={<HardDrivesIcon size={26} />} title={t("drive.folderNotFound")}>

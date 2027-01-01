@@ -2,9 +2,9 @@ import { FolderOpenIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import type { DriveMe } from "@polen/shared";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
-import { EntryFilters, EntryTable, FolderShape, useDriveDrop } from "../files/entry-view.tsx";
+import { EntryFilters, EntryTable, EntryTableLoading, FolderShape, useDriveDrop } from "../files/entry-view.tsx";
 import {
   driveEntry,
   entryCategories,
@@ -36,6 +36,8 @@ function SharedEmpty() {
   );
 }
 
+const sharedSkeleton = <EntryTableLoading showEditor personColumn="owner" dateLabel="files.column.when" />;
+
 function SharedList({ me }: { me: DriveMe }) {
   const shared = useDriveShared(true, { q: "", order: "newest" });
   const trash = useMoveToTrash();
@@ -53,7 +55,7 @@ function SharedList({ me }: { me: DriveMe }) {
     () => sectionsByDate(filterEntries(files, filters, { column: "owner", meId: me.id }), Date.now()),
     [files, filters, me.id],
   );
-  if (shared.isLoading) return <Loading />;
+  if (shared.isLoading) return sharedSkeleton;
   if (shared.error) return <ErrorState error={shared.error} onRetry={() => void shared.refetch()} />;
   if (items.length === 0) return <SharedEmpty />;
   return (
@@ -82,5 +84,5 @@ function SharedList({ me }: { me: DriveMe }) {
 }
 
 export function DriveSharedBody() {
-  return <DriveGate>{(me) => <SharedList me={me} />}</DriveGate>;
+  return <DriveGate loading={sharedSkeleton}>{(me) => <SharedList me={me} />}</DriveGate>;
 }

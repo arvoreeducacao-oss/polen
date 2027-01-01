@@ -21,12 +21,13 @@ import {
   type DriveVersionSummary,
 } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useAppliedThemeName } from "../work/shared/hooks.ts";
 import { useDriveFileText, useDrivePagePreviewUrl, useDriveVersions } from "./api.ts";
 import { StatusPill } from "./status.tsx";
 import { driveFrameSandbox } from "./frame-sandbox.ts";
+import { ArtifactLoading } from "./item-skeleton.tsx";
 import { usePagePassages, type PagePassages } from "./page-passages.ts";
 import { FramePresentation } from "./frame-presentation.tsx";
 
@@ -187,7 +188,7 @@ export function PageView({
       </div>
     );
   }
-  if (url.isLoading) return <Loading />;
+  if (url.isLoading) return <ArtifactLoading kind="html" />;
   if (url.error || !url.data) return <ErrorState error={url.error} onRetry={() => void url.refetch()} />;
   return (
     <iframe
@@ -206,7 +207,7 @@ export function PageView({
 function PageContext({ itemId, blob }: { itemId: string; blob: DriveBlobRef }) {
   const { t } = useI18n();
   const text = useDriveFileText(itemId, blob, true);
-  if (text.isLoading) return <Loading />;
+  if (text.isLoading) return <ArtifactLoading kind="markdown" />;
   if (text.error || text.data === undefined)
     return <ErrorState error={text.error} onRetry={() => void text.refetch()} />;
   if (text.data.trim() === "") {
