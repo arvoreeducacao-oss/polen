@@ -88,6 +88,17 @@ describe("finding words in a document", () => {
     expect(words("naive facade")).toEqual(["naïve façade"]);
   });
 
+  it("finds a letter and its accent written apart, and takes both", () => {
+    const doc = docOf(
+      paragraph("one", text("A cafe\u0301 menu, "), text("the cafe\u0301", { bold: true }), text(" menu")),
+    );
+    const words = (wanted: string) => search(doc, wanted).found.map((it) => it.text);
+    expect(words("cafe")).toEqual(["cafe\u0301", "cafe\u0301"]);
+    expect(words("caf\u00e9 menu")).toEqual(["cafe\u0301 menu", "cafe\u0301 menu"]);
+    expect(words("menu")).toEqual(["menu", "menu"]);
+    expect(words("\u0301")).toEqual([]);
+  });
+
   it("finds nothing for an empty search or across two paragraphs", () => {
     const doc = docOf(paragraph("one", text("north")), paragraph("two", text("wind")));
     expect(search(doc, "").found).toEqual([]);
