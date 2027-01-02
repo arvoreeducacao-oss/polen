@@ -1,13 +1,5 @@
-import {
-  ArrowRightIcon,
-  ChatCircleTextIcon,
-  CheckIcon,
-  EnvelopeSimpleIcon,
-  LockSimpleIcon,
-  PenNibIcon,
-  SparkleIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { ArrowRightIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
+import { ChatCircleTextIcon, EnvelopeSimpleIcon, LockSimpleIcon, PenNibIcon, SparkleIcon } from "./icons.tsx";
 import { useId, useState } from "react";
 import {
   writingStyleApprovalSource,

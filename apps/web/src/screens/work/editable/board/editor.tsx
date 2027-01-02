@@ -1,4 +1,4 @@
-import { SparkleIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { SparkleIcon, WarningCircleIcon } from "../../../../components/icons.tsx";
 import { boardKindSpec, type BoardScene } from "@polen/shared";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { boardPieceAnchor, boardPieces, type BoardElement } from "@polen/shared/board";

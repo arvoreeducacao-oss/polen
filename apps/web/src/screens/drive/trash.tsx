@@ -1,4 +1,4 @@
-import { ArrowCounterClockwiseIcon, TrashIcon } from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon, TrashIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";

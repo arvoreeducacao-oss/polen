@@ -1,4 +1,4 @@
-import { CloudSlashIcon, StackIcon } from "@phosphor-icons/react";
+import { CloudSlashIcon, StackIcon } from "../../components/icons.tsx";
 import type { ReactNode } from "react";
 import { Link, Navigate } from "react-router";
 import type { PersonalAgentState } from "@polen/shared";

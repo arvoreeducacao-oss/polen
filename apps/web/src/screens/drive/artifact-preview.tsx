@@ -1,4 +1,4 @@
-import { ArrowClockwiseIcon, ArrowsOutIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, ArrowsOutSimpleIcon } from "../../components/icons.tsx";
 import { useContext, useMemo, useRef } from "react";
 import type { DriveItem, DriveManifest } from "@polen/shared";
 import { ErrorState, Loading } from "../../components/states.tsx";
@@ -172,7 +172,7 @@ function AppFrame({
           </button>
           {goesFullScreen ? (
             <button type="button" className="btn sm" onClick={() => void frame.current?.requestFullscreen?.()}>
-              <ArrowsOutIcon size={15} weight="bold" />
+              <ArrowsOutSimpleIcon size={15} weight="bold" />
               {t("drive.app.fullscreen")}
             </button>
           ) : null}

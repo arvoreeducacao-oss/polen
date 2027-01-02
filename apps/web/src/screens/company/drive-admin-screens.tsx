@@ -1,4 +1,4 @@
-import { HardDrivesIcon, ListMagnifyingGlassIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { HardDrivesIcon, ListMagnifyingGlassIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import type { MessageKey } from "@polen/shared/i18n";

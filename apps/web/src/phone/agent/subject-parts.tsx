@@ -1,4 +1,5 @@
-import { ArrowUpRightIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { PaperPlaneTiltIcon } from "../../components/icons.tsx";
 import { useId, type ReactNode } from "react";
 import type { AgentMailExchange, AgentPerson, AgentSource } from "@polen/shared";
 import { LinkedText } from "../../components/linked-text.tsx";

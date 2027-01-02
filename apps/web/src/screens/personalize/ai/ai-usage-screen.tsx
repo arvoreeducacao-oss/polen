@@ -1,4 +1,5 @@
-import { PlugsConnectedIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
+import { PlugIcon } from "../../../components/icons.tsx";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { EmptyState, ErrorState } from "../../../components/states.tsx";
@@ -60,7 +61,7 @@ export function AiUsageScreen() {
         <div className="usage-company">
           <CompanyAiCard />
         </div>
-        <EmptyState icon={<PlugsConnectedIcon size={26} />} title={t("home.noAi")}>
+        <EmptyState icon={<PlugIcon size={26} />} title={t("home.noAi")}>
           <Link className="btn p" to="/connect">
             {t("home.connect")}
           </Link>

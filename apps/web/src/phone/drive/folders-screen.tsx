@@ -1,4 +1,4 @@
-import { FolderPlusIcon, FoldersIcon, MagnifyingGlassIcon, TrashIcon } from "@phosphor-icons/react";
+import { FolderPlusIcon, FoldersIcon, SearchIcon, TrashIcon } from "../../components/icons.tsx";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { DriveItem } from "@polen/shared";
@@ -101,7 +101,7 @@ export function PhoneFoldersScreen() {
         files.gate.state === "ready" && !offline ? (
           <div className="ph-room-duo ph-glass">
             <Link to={findPath()} aria-label={t("phoneScreens.drive.search")} onClick={() => feel("tap")}>
-              <MagnifyingGlassIcon size={22} weight="bold" aria-hidden="true" />
+              <SearchIcon size={22} weight="bold" aria-hidden="true" />
             </Link>
             <AddToDrive parentId={null} saves sends={false} teams={files.canCreateTeam} icon={FolderPlusIcon} />
           </div>

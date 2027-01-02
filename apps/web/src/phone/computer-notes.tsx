@@ -1,4 +1,4 @@
-import { ArrowClockwiseIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon } from "../components/icons.tsx";
 import { useState } from "react";
 import { ComputerStatusView } from "../components/computer-status.tsx";
 import { checkComputer } from "../lib/computer.ts";

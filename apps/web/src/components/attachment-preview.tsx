@@ -1,14 +1,13 @@
+import { FilePdfIcon, XIcon } from "@phosphor-icons/react";
 import {
   DownloadSimpleIcon,
   FileIcon,
-  FilePdfIcon,
   FileTextIcon,
   FileZipIcon,
+  PictureIcon,
   PresentationIcon,
   TableIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { PictureIcon } from "./icons.tsx";
+} from "./icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";

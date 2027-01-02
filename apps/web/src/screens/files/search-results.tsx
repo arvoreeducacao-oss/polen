@@ -1,5 +1,4 @@
-import { FolderSimpleUserIcon, LaptopIcon, UsersIcon } from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+import { FolderIcon, FolderUserIcon, LaptopIcon, UsersIcon } from "../../components/icons.tsx";
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { DriveMe, DriveSearchResult } from "@polen/shared";
@@ -32,7 +31,7 @@ function whereOf(result: DriveSearchResult, me: DriveMe, mine: string, shared: s
   const last = path.at(-1);
   if (last) {
     return {
-      icon: item.teamFolder ? <FolderSimpleUserIcon size={15} weight="bold" /> : <FolderIcon size={15} weight="bold" />,
+      icon: item.teamFolder ? <FolderUserIcon size={15} weight="bold" /> : <FolderIcon size={15} weight="bold" />,
       label: last,
     };
   }

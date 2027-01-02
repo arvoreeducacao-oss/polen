@@ -1,5 +1,6 @@
 import { designFrameNumber, type Design, type DesignFrame } from "@polen/shared";
-import { ChatTeardropIcon, PlayIcon } from "@phosphor-icons/react";
+import { PlayIcon } from "@phosphor-icons/react";
+import { ChatCircleIcon } from "../../../../components/icons.tsx";
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { DeckFrame, type DeckFrameAssets, type DeckFrameView } from "../../../deck/deck-frame.tsx";
@@ -222,7 +223,7 @@ export function DesignPhoneView({
                   aria-hidden="true"
                   style={{ left: `${comments.pending.point.x * 100}%`, top: `${comments.pending.point.y * 100}%` }}
                 >
-                  {comments.me ? <PinFace author={comments.me} /> : <ChatTeardropIcon size={12} weight="bold" />}
+                  {comments.me ? <PinFace author={comments.me} /> : <ChatCircleIcon size={12} weight="bold" />}
                 </span>
               ) : null}
             </div>
@@ -249,7 +250,7 @@ export function DesignPhoneView({
               aria-pressed={commenting}
               onClick={() => setCommenting((value) => !value)}
             >
-              <ChatTeardropIcon size={16} weight="bold" />
+              <ChatCircleIcon size={16} weight="bold" />
               {commenting ? t("design.phone.cancelComment") : t("design.phone.comment")}
             </button>
           ) : null}

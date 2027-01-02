@@ -1,12 +1,4 @@
-import {
-  BuildingsIcon,
-  CheckIcon,
-  LinkIcon,
-  LockSimpleIcon,
-  UserPlusIcon,
-  UsersThreeIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { useRef, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { useNavigate } from "react-router";
@@ -27,7 +19,14 @@ import {
   type Sharing,
 } from "../../screens/drive/sharing.ts";
 import { folderPath } from "../drive/paths.ts";
-import { FolderIcon } from "../../components/icons.tsx";
+import {
+  BuildingsIcon,
+  FolderIcon,
+  LinkIcon,
+  LockSimpleIcon,
+  UserPlusIcon,
+  UsersThreeIcon,
+} from "../../components/icons.tsx";
 import type { ItemMenuEntry } from "../item-menu.tsx";
 import { MenuRow } from "../menu-row.tsx";
 import { PageFailure } from "../page-parts.tsx";

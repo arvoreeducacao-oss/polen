@@ -1,5 +1,5 @@
 import "./motion.css";
-import { GitDiffIcon } from "@phosphor-icons/react";
+import { GitDiffIcon } from "../../../components/icons.tsx";
 import { useMemo, useState } from "react";
 import { Loading } from "../../../components/states.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";

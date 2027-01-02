@@ -19,7 +19,7 @@ export type IconName =
   | "temporary"
   | "home"
   | "homeOn";
-export type IconPath = { d: string; line?: number; solid?: boolean; holes?: boolean };
+export type IconPath = { d: string; line?: number; solid?: boolean; holes?: boolean; cut?: boolean };
 
 const line = (d: string): IconPath => ({ d, line: 2 });
 const solid = (d: string): IconPath => ({ d, solid: true });

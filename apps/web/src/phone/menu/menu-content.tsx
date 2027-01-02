@@ -1,4 +1,3 @@
-import { WifiSlashIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link } from "react-router";
 import type { ListedConversation } from "@polen/shared";
@@ -10,7 +9,7 @@ import { useNoAi } from "../../screens/connect/no-ai.tsx";
 import { DesktopUpdateCard } from "../../screens/desktop-release/update-card.tsx";
 import { useChatActions } from "../chats/chat-actions.tsx";
 import { ComputerNote, NewVersionNote } from "../computer-notes.tsx";
-import { ComposeIcon, SearchIcon, SettingsIcon } from "../../components/icons.tsx";
+import { ComposeIcon, SearchIcon, SettingsIcon, WifiSlashIcon } from "../../components/icons.tsx";
 import { ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { useNeedsYou } from "../needs-you.ts";
 import { PullToRefresh } from "../pull-to-refresh.tsx";

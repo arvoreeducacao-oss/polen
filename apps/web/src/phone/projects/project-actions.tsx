@@ -1,4 +1,4 @@
-import { PencilSimpleIcon, PushPinIcon, PushPinSlashIcon, TrashIcon } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PushPinIcon, PushPinSlashIcon, TrashIcon } from "../../components/icons.tsx";
 import { useCallback, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import type { ProjectSummary } from "@polen/shared";

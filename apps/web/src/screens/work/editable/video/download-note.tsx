@@ -1,4 +1,5 @@
-import { CheckCircleIcon, WarningCircleIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, WarningCircleIcon } from "../../../../components/icons.tsx";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { useVideoDownload, videoDownloads, type VideoDownloadProblem } from "./downloads.ts";

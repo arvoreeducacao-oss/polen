@@ -1,4 +1,5 @@
-import { ArrowBendUpLeftIcon, CopyIcon, PlusIcon, SmileyIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowBendUpLeftIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { CopyIcon, SmileyIcon } from "../../../components/icons.tsx";
 import { useCallback, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { AgentBubble as Bubble, MessageQuote } from "@polen/shared";

@@ -1,4 +1,4 @@
-import { ArrowClockwiseIcon, WifiSlashIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, WifiSlashIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { CompanyServerMoveBody, type CompanyServerMoveOutcome } from "@polen/shared";
 import { EmptyState } from "../../components/states.tsx";

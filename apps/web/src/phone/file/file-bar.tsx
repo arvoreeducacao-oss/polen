@@ -1,4 +1,5 @@
-import { ArrowSquareOutIcon, CornersOutIcon, DotsThreeIcon, ExportIcon, PlayIcon } from "@phosphor-icons/react";
+import { DotsThreeIcon, PlayIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, CornersOutIcon, ExportIcon } from "../../components/icons.tsx";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useI18n } from "../../lib/i18n.tsx";

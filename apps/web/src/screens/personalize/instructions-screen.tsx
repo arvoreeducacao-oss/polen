@@ -1,11 +1,11 @@
+import { CircleNotchIcon } from "@phosphor-icons/react";
 import {
   ArrowsClockwiseIcon,
   CheckCircleIcon,
-  CircleNotchIcon,
   PenNibIcon,
   SparkleIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {

@@ -1,4 +1,5 @@
-import { LightningIcon, PencilSimpleLineIcon, PlusIcon, UploadSimpleIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
+import { LightningIcon, PencilSimpleIcon, UploadSimpleIcon } from "../../components/icons.tsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { MyCompanySkill, Skill } from "@polen/shared";
@@ -172,7 +173,7 @@ export function PhoneSkillsScreen() {
               entries={[
                 {
                   id: "new",
-                  icon: PencilSimpleLineIcon,
+                  icon: PencilSimpleIcon,
                   label: t("skills.newButton"),
                   onSelect: () => setAdding("new"),
                 },

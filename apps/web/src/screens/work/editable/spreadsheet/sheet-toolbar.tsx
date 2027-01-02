@@ -1,6 +1,4 @@
 import {
-  ArrowClockwiseIcon,
-  ArrowCounterClockwiseIcon,
   ArrowLeftIcon,
   ArrowLineRightIcon,
   ArrowRightIcon,
@@ -9,16 +7,20 @@ import {
   ArrowsOutLineHorizontalIcon,
   CaretDownIcon,
   CheckIcon,
-  GridFourIcon,
-  PaintBucketIcon,
-  SnowflakeIcon,
-  SparkleIcon,
   TextAUnderlineIcon,
   TextAlignLeftIcon,
   TextBIcon,
   TextItalicIcon,
   TextStrikethroughIcon,
 } from "@phosphor-icons/react";
+import {
+  ArrowClockwiseIcon,
+  ArrowCounterClockwiseIcon,
+  GridFourIcon,
+  PaintBucketIcon,
+  SnowflakeIcon,
+  SparkleIcon,
+} from "../../../../components/icons.tsx";
 import { BorderStyleTypes, WrapStrategy } from "@univerjs/core";
 import type { FUniver } from "@univerjs/core/facade";
 import { AddDecimalCommand, SubtractDecimalCommand } from "@univerjs/sheets-numfmt";

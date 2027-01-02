@@ -1,4 +1,5 @@
-import { LinkSimpleIcon, MagnifyingGlassIcon, PlugsIcon, PlusIcon, TerminalIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
+import { LinkIcon, PlugsIcon, SearchIcon, TerminalIcon } from "../../components/icons.tsx";
 import { useCallback, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { CatalogConnector, CompanyCalledConnector, Connector } from "@polen/shared";
@@ -258,7 +259,7 @@ export function PhoneConnectorsScreen() {
               setQuery("");
             }}
           >
-            <MagnifyingGlassIcon size={22} weight="bold" aria-hidden="true" />
+            <SearchIcon size={22} weight="bold" aria-hidden="true" />
           </button>
           <MenuButton
             label={t("phoneScreens.settings.addConnector")}
@@ -267,7 +268,7 @@ export function PhoneConnectorsScreen() {
             entries={[
               {
                 id: "address",
-                icon: LinkSimpleIcon,
+                icon: LinkIcon,
                 label: t("connectors.addUrl"),
                 onSelect: () => setDraft({ transport: "http", name: "", url: "" }),
               },

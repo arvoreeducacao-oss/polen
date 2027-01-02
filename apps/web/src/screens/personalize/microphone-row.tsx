@@ -1,4 +1,5 @@
-import { MicrophoneIcon, StopIcon, WarningIcon } from "@phosphor-icons/react";
+import { StopIcon } from "@phosphor-icons/react";
+import { MicrophoneIcon, WarningIcon } from "../../components/icons.tsx";
 import { useEffect, useState } from "react";
 import { useI18n } from "../../lib/i18n.tsx";
 import { openMicrophone } from "../../lib/microphone.ts";

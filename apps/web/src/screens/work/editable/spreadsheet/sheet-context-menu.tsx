@@ -1,17 +1,13 @@
+import { ArrowLineDownIcon, ArrowLineLeftIcon, ArrowLineRightIcon, ArrowLineUpIcon } from "@phosphor-icons/react";
 import {
-  ArrowLineDownIcon,
-  ArrowLineLeftIcon,
-  ArrowLineRightIcon,
-  ArrowLineUpIcon,
   ClipboardIcon,
   ClipboardTextIcon,
   CopyIcon,
-  CopySimpleIcon,
   EraserIcon,
   PencilSimpleIcon,
   ScissorsIcon,
   TrashIcon,
-} from "@phosphor-icons/react";
+} from "../../../../components/icons.tsx";
 import type { FUniver } from "@univerjs/core/facade";
 import {
   ClearSelectionContentCommand,
@@ -119,7 +115,7 @@ export function SheetContextMenu({
               onClick={() => run(RenameSheetOperation.id, { subUnitId: target.sheetId })}
             />
             <Row
-              Icon={CopySimpleIcon}
+              Icon={CopyIcon}
               label={t("sheets.menu.duplicateSheet")}
               onClick={() => run(CopySheetCommand.id, params)}
             />

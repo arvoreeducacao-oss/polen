@@ -10,27 +10,23 @@ import {
   type HtmlDeckFrameEvent,
   type HtmlDeckFrameLayer,
 } from "@polen/shared";
+import { CaretDownIcon, CheckIcon, MinusIcon, PlayIcon, PlusIcon } from "@phosphor-icons/react";
 import {
-  CaretDownIcon,
-  ChatTeardropIcon,
-  CheckIcon,
+  ChatCircleIcon,
   CopyIcon,
   CursorIcon,
   DevicesIcon,
   FlagIcon,
   FlowArrowIcon,
   HandIcon,
-  LinkSimpleIcon,
-  MinusIcon,
+  LinkIcon,
   NoteIcon,
-  PlayIcon,
-  PlusIcon,
   PlusSquareIcon,
+  SearchIcon,
   SidebarSimpleIcon,
   SparkleIcon,
   TrashIcon,
-} from "@phosphor-icons/react";
-import { SearchIcon } from "../../../../components/icons.tsx";
+} from "../../../../components/icons.tsx";
 import {
   useCallback,
   useEffect,
@@ -1776,7 +1772,7 @@ export default function DesignEditor({
                         aria-label={t("design.copyFrameLink")}
                         onClick={() => copyFrameLink(original)}
                       >
-                        <LinkSimpleIcon size={14} />
+                        <LinkIcon size={14} />
                       </button>
                     ) : null}
                     <FrameExportMenu design={content} frame={original} title={title} />
@@ -1890,7 +1886,7 @@ export default function DesignEditor({
                       {frameComments.me ? (
                         <PinFace author={frameComments.me} />
                       ) : (
-                        <ChatTeardropIcon size={12} weight="bold" />
+                        <ChatCircleIcon size={12} weight="bold" />
                       )}
                     </span>
                     {frameComments.draft ? (
@@ -2048,7 +2044,7 @@ export default function DesignEditor({
               aria-label={t("design.comment")}
               onClick={startCommenting}
             >
-              <ChatTeardropIcon size={17} />
+              <ChatCircleIcon size={17} />
             </button>
           ) : null}
           <span className="design-tool-sep" />

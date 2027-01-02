@@ -1,4 +1,5 @@
-import { ArrowLeftIcon, BrowserIcon, LaptopIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon } from "@phosphor-icons/react";
+import { BrowserIcon, LaptopIcon } from "../../components/icons.tsx";
 import { NavLink, Outlet, type RouteObject } from "react-router";
 import { thisComputerBrowserPage, thisComputerSettingsPath } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";

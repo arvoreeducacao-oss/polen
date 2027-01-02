@@ -1,22 +1,19 @@
+import { ArrowDownIcon, ArrowLeftIcon, CheckIcon, CircleNotchIcon, ListBulletsIcon } from "@phosphor-icons/react";
 import {
-  ArrowDownIcon,
-  ArrowLeftIcon,
   ArrowSquareOutIcon,
   ArrowsClockwiseIcon,
   CalendarBlankIcon,
-  CheckIcon,
-  CircleNotchIcon,
+  ChatIcon,
+  DesktopIcon,
   DownloadSimpleIcon,
   FileZipIcon,
   FolderOpenIcon,
   LightningIcon,
-  ListBulletsIcon,
-  MonitorIcon,
+  ProjectsIcon,
   QuestionIcon,
   TrayArrowDownIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { ChatIcon, ProjectsIcon } from "../../../components/icons.tsx";
+} from "../../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState, type DragEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -515,7 +512,7 @@ export function BringScreen() {
           {source === "claude" ? (
             <>
               <ChecklistRow
-                icon={<MonitorIcon size={19} weight="fill" />}
+                icon={<DesktopIcon size={19} weight="fill" />}
                 tone="lilac"
                 title={t("bring.cowork.title")}
                 pill={<Pill state={coworkPill}>{pillText(coworkPill)}</Pill>}

@@ -1,4 +1,4 @@
-import { PencilSimpleIcon, PushPinIcon, PushPinSlashIcon, TrashIcon } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PushPinIcon, PushPinSlashIcon, TrashIcon } from "../../../components/icons.tsx";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router";

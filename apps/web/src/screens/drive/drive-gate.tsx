@@ -1,4 +1,4 @@
-import { CloudSlashIcon, HardDrivesIcon, LinkBreakIcon } from "@phosphor-icons/react";
+import { CloudSlashIcon, HardDrivesIcon, LinkBreakIcon } from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, type ReactNode } from "react";
 import type { DriveMe } from "@polen/shared";

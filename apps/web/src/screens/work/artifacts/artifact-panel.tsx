@@ -1,16 +1,15 @@
+import { CheckIcon, CircleNotchIcon } from "@phosphor-icons/react";
 import {
-  CheckIcon,
-  CircleNotchIcon,
   CopyIcon,
   DownloadSimpleIcon,
-  FileHtmlIcon,
+  FileCodeIcon,
   FolderOpenIcon,
-  GlobeSimpleIcon,
-  LinkSimpleIcon,
+  GlobeIcon,
+  LinkIcon,
   TerminalWindowIcon,
   WarningCircleIcon,
   WrenchIcon,
-} from "@phosphor-icons/react";
+} from "../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
@@ -106,7 +105,7 @@ function PublishMenu({ artifact, version }: { artifact: ArtifactSummary; version
         title={t("work.artifact.publish")}
         onClick={() => setOpen((value) => !value)}
       >
-        <GlobeSimpleIcon size={15} />
+        <GlobeIcon size={15} />
         <span className="label-wide">{t("work.artifact.publish")}</span>
       </button>
       {open ? (
@@ -119,7 +118,7 @@ function PublishMenu({ artifact, version }: { artifact: ArtifactSummary; version
           style={{ width: 300 }}
         >
           <button className="menu-row tall" role="menuitem" onClick={() => void exportHtml()}>
-            <FileHtmlIcon size={18} className="menu-icon" />
+            <FileCodeIcon size={18} className="menu-icon" />
             <span>
               <span className="menu-title">{t("work.artifact.exportHtml")}</span>
               <span className="menu-help">{t("work.artifact.exportHtmlHelp")}</span>
@@ -132,7 +131,7 @@ function PublishMenu({ artifact, version }: { artifact: ArtifactSummary; version
             aria-disabled={!linkReady}
             onClick={publishLink}
           >
-            <LinkSimpleIcon size={18} className="menu-icon" />
+            <LinkIcon size={18} className="menu-icon" />
             <span>
               <span className="menu-title">{t("work.artifact.publishLink")}</span>
               <span className="menu-help">{t(publishLinkHelp(drive.data, Boolean(link.data)))}</span>

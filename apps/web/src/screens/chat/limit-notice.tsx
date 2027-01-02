@@ -1,4 +1,4 @@
-import { HourglassMediumIcon } from "@phosphor-icons/react";
+import { HourglassMediumIcon } from "../../components/icons.tsx";
 import type { Connection, Message, ModelOption } from "@polen/shared";
 import { formatReset, useI18n } from "../../lib/i18n.tsx";
 import { useCompanyMe } from "../company/queries.ts";

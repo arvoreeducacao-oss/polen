@@ -4,7 +4,7 @@ import {
   HardDrivesIcon,
   TableIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
+} from "../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";

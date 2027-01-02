@@ -1,3 +1,4 @@
+import { type Icon } from "@phosphor-icons/react";
 import {
   AppWindowIcon,
   BrainIcon,
@@ -11,8 +12,7 @@ import {
   LockKeyIcon,
   PenNibIcon,
   PlugsIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { thisComputerBrowserPage, thisComputerLinkHost, type SettingsPageId } from "@polen/shared";
 import { brand } from "@polen/shared/brand";
 import type { MessageKey } from "@polen/shared/i18n";

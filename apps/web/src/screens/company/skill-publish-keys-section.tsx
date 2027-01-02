@@ -1,4 +1,5 @@
-import { CircleNotchIcon, KeyIcon, PlusIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
+import { KeyIcon } from "../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useId, useState, type FormEvent } from "react";
 import { maxCompanyNameLength, maxSkillPublishKeys, type SkillPublishKey } from "@polen/shared";

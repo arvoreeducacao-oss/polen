@@ -1,4 +1,5 @@
-import { CaretRightIcon, PlugsConnectedIcon, PlusIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlugIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { Link } from "react-router";
 import type { ManagedCompanyConnector } from "@polen/shared";
@@ -26,7 +27,7 @@ function ConnectorLine({ agent, connector }: { agent: AgentView; connector: Mana
     >
       <span className="ag-line-icon" aria-hidden="true">
         {isHttpApi(connector) ? (
-          <PlugsConnectedIcon size={16} />
+          <PlugIcon size={16} />
         ) : (
           <ConnectorLogo name={connector.name} catalogId={connector.catalogId} url={connector.url} size={16} />
         )}

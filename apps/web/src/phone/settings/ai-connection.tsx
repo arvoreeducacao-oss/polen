@@ -1,4 +1,4 @@
-import { ArrowClockwiseIcon, CoinsIcon, TrashIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, CoinsIcon, TrashIcon } from "../../components/icons.tsx";
 import { useMutation } from "@tanstack/react-query";
 import { formatUsd, type Connection, type UsageReport } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

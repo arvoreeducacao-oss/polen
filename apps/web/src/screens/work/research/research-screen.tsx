@@ -1,5 +1,4 @@
-import { PlugsConnectedIcon } from "@phosphor-icons/react";
-import { ResearchIcon } from "../../../components/icons.tsx";
+import { PlugIcon, ResearchIcon } from "../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -79,7 +78,7 @@ export function ResearchScreen() {
   if (!models.data?.models.length) {
     return (
       <PlainScreen title={t("work.research.title")}>
-        <EmptyState icon={<PlugsConnectedIcon size={26} />} title={t("work.research.noSearch")}>
+        <EmptyState icon={<PlugIcon size={26} />} title={t("work.research.noSearch")}>
           <Link className="btn p" to="/connect">
             {t("work.research.connect")}
           </Link>
@@ -111,7 +110,7 @@ export function ResearchScreen() {
           />
           {!canSearch ? (
             <div className="notice research-start-notice" role="status">
-              <PlugsConnectedIcon size={18} />
+              <PlugIcon size={18} />
               <div className="nx">
                 {t("work.research.noSearch")}{" "}
                 <Link to="/connect" className="accent">

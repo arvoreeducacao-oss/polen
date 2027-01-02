@@ -1,4 +1,4 @@
-import { HardDrivesIcon } from "@phosphor-icons/react";
+import { HardDrivesIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";

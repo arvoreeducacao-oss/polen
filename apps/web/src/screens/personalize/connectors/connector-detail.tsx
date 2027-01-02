@@ -1,13 +1,11 @@
+import { CaretDownIcon, CaretRightIcon, CircleNotchIcon } from "@phosphor-icons/react";
 import {
   ArrowClockwiseIcon,
-  CaretDownIcon,
-  CaretRightIcon,
-  CircleNotchIcon,
   ProhibitIcon,
   SignInIcon,
   TrashIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
+} from "../../../components/icons.tsx";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Connector, ToolRule } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

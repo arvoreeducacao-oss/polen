@@ -1,4 +1,5 @@
-import { LightbulbIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { LightbulbIcon } from "./icons.tsx";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { MessageHint, TurnHintCode } from "@polen/shared";

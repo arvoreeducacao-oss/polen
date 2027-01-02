@@ -1,4 +1,4 @@
-import { ChatCircleIcon } from "@phosphor-icons/react";
+import { ChatCircleIcon } from "../../../../components/icons.tsx";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { createContext, useContext, useEffect, useRef, useState, type RefObject } from "react";
 import { rowIdAt, rowQuote, type DocumentTable } from "@polen/shared";

@@ -1,4 +1,4 @@
-import { ArrowClockwiseIcon, ArrowSquareOutIcon, BrowserIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, ArrowSquareOutIcon, BrowserIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useId, useMemo, useState } from "react";
 import { isLocalPreviewUrl } from "@polen/shared";

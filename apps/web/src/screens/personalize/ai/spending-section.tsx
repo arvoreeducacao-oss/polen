@@ -1,4 +1,5 @@
-import { CaretLeftIcon, CaretRightIcon, ChartBarIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
+import { ChartBarIcon } from "../../../components/icons.tsx";
 import { useState } from "react";
 import { formatUsd, type Connection, type ModelOption, type UsageReport } from "@polen/shared";
 import { EmptyState, ErrorState } from "../../../components/states.tsx";

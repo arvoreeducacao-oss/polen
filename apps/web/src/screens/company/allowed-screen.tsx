@@ -1,14 +1,12 @@
+import { CaretDownIcon, CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
 import {
-  CaretDownIcon,
   CheckCircleIcon,
-  CircleNotchIcon,
   FileZipIcon,
+  FolderIcon,
   LightningIcon,
   PlugsIcon,
-  PlusIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import {

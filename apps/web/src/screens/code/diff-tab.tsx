@@ -1,4 +1,5 @@
-import { CaretDownIcon, CaretRightIcon, GitDiffIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, CaretRightIcon } from "@phosphor-icons/react";
+import { GitDiffIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import type { DiffFile, DiffHunk, DiffLine, SessionDiff } from "@polen/shared";

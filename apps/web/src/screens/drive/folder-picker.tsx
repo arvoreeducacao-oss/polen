@@ -1,13 +1,12 @@
+import { CaretDownIcon, CaretRightIcon, CheckIcon } from "@phosphor-icons/react";
 import {
-  CaretDownIcon,
-  CaretRightIcon,
-  CheckIcon,
-  FolderSimpleUserIcon,
+  FolderIcon,
+  FolderUserIcon,
+  SearchIcon,
   UserIcon,
   UsersIcon,
   UsersThreeIcon,
-} from "@phosphor-icons/react";
-import { FolderIcon, SearchIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useState } from "react";
 import { canDo, type DriveItem } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -63,7 +62,7 @@ function FolderBranch({ folder, depth, scope }: { folder: DriveItem; depth: numb
           onClick={() => scope.onChoose({ id: folder.id, title: folder.title, folder })}
         >
           {folder.teamFolder ? (
-            <FolderSimpleUserIcon size={16} weight="fill" className="drive-pick-folder team" />
+            <FolderUserIcon size={16} weight="fill" className="drive-pick-folder team" />
           ) : (
             <FolderIcon size={16} weight="fill" className="drive-pick-folder" />
           )}

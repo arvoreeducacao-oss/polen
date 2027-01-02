@@ -1,4 +1,5 @@
-import { CaretRightIcon, DotsThreeIcon, MagnifyingGlassIcon, PlusIcon, StackIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, DotsThreeIcon, PlusIcon } from "@phosphor-icons/react";
+import { SearchIcon, StackIcon } from "../../components/icons.tsx";
 import { useCallback, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { agentThemeLink, type AgentDone, type AgentTheme } from "@polen/shared";
@@ -207,7 +208,7 @@ function Subjects({ agent }: { agent: ReadyAgent }) {
             }}
             data-el="subjects-find"
           >
-            <MagnifyingGlassIcon size={22} weight="bold" aria-hidden="true" />
+            <SearchIcon size={22} weight="bold" aria-hidden="true" />
           </button>
           <button
             type="button"

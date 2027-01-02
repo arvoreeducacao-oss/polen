@@ -1,12 +1,5 @@
-import {
-  CircleNotchIcon,
-  LinkSimpleIcon,
-  PlugsIcon,
-  PlusIcon,
-  TerminalIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { SearchIcon } from "../../../components/icons.tsx";
+import { CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
+import { LinkIcon, PlugsIcon, SearchIcon, TerminalIcon, WarningCircleIcon } from "../../../components/icons.tsx";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { CatalogConnector, CompanyCalledConnector, Connector } from "@polen/shared";
@@ -184,7 +177,7 @@ export function ConnectorsScreen() {
   const actions = (
     <>
       <button className="btn sm" onClick={() => setDraft({ transport: "http", name: "", url: "" })}>
-        <LinkSimpleIcon size={14} />
+        <LinkIcon size={14} />
         {t("connectors.addUrl")}
       </button>
       {connectors.data?.canRunCommands ? (

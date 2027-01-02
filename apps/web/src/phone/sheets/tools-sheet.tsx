@@ -1,6 +1,4 @@
 import {
-  ArrowClockwiseIcon,
-  ArrowCounterClockwiseIcon,
   ArrowLeftIcon,
   ArrowLineDownIcon,
   ArrowLineLeftIcon,
@@ -11,26 +9,29 @@ import {
   ArrowsHorizontalIcon,
   ArrowsInLineHorizontalIcon,
   ArrowsOutLineHorizontalIcon,
-  ClipboardIcon,
-  ClipboardTextIcon,
-  CopyIcon,
-  CopySimpleIcon,
-  EraserIcon,
-  GridFourIcon,
-  PaintBucketIcon,
-  PencilSimpleIcon,
   PlusIcon,
-  RowsIcon,
-  ScissorsIcon,
-  SnowflakeIcon,
-  SparkleIcon,
   TabsIcon,
   TextAUnderlineIcon,
   TextBIcon,
   TextItalicIcon,
   TextStrikethroughIcon,
-  TrashIcon,
 } from "@phosphor-icons/react";
+import {
+  ArrowClockwiseIcon,
+  ArrowCounterClockwiseIcon,
+  ClipboardIcon,
+  ClipboardTextIcon,
+  CopyIcon,
+  EraserIcon,
+  GridFourIcon,
+  PaintBucketIcon,
+  PencilSimpleIcon,
+  RowsIcon,
+  ScissorsIcon,
+  SnowflakeIcon,
+  SparkleIcon,
+  TrashIcon,
+} from "../../components/icons.tsx";
 import { BorderStyleTypes, IUniverInstanceService, WrapStrategy } from "@univerjs/core";
 import {
   ClearSelectionContentCommand,
@@ -523,7 +524,7 @@ export function ToolsSheet({
                   onOpen={() => use(InsertSheetCommand.id)}
                 />
                 <OpenRow
-                  icon={CopySimpleIcon}
+                  icon={CopyIcon}
                   label={t("sheets.menu.duplicateSheet")}
                   acts
                   disabled={full}

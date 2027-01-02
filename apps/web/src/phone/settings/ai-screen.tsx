@@ -1,4 +1,5 @@
-import { PlugsConnectedIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
+import { PlugIcon } from "../../components/icons.tsx";
 import { useCallback, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { formatUsd, type Connection, type UsageReport } from "@polen/shared";
@@ -116,7 +117,7 @@ export function PhoneAiScreen() {
       ) : connections.data.length === 0 ? (
         <>
           <CompanyPart />
-          <PhoneBlank icon={<PlugsConnectedIcon size={30} weight="bold" />} title={t("home.noAi")}>
+          <PhoneBlank icon={<PlugIcon size={30} weight="bold" />} title={t("home.noAi")}>
             <Link className="ph-bt go" to="/connect" onClick={() => feel("tap")}>
               {t("home.connect")}
             </Link>

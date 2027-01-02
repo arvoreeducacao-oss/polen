@@ -1,4 +1,5 @@
-import { CheckCircleIcon, CircleNotchIcon, UploadSimpleIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, UploadSimpleIcon, WarningCircleIcon } from "../../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { SkillImportProblem, type ImportSkillsResult } from "@polen/shared";

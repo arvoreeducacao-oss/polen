@@ -1,4 +1,4 @@
-import { PlugsConnectedIcon } from "@phosphor-icons/react";
+import { PlugIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import type { MyCompany } from "@polen/shared";
 import { Link } from "react-router";
@@ -77,7 +77,7 @@ export function NoAiComposer() {
   const { setupPath, removed } = useNoAi();
   return (
     <div className="composer no-ai-composer" role="status">
-      <PlugsConnectedIcon size={18} className="muted" />
+      <PlugIcon size={18} className="muted" />
       <span className="no-ai-text">{removed ? t("noAi.removed") : t("noAi.reply")}</span>
       <Link className="btn p sm" to={setupPath}>
         {removed ? t("noAi.signInAgain") : t("noAi.connect")}

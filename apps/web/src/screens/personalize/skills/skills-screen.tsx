@@ -1,15 +1,14 @@
+import { CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
 import {
-  CircleNotchIcon,
   FileCodeIcon,
+  FolderIcon,
   LightningIcon,
   LockSimpleIcon,
-  PlusIcon,
   TerminalIcon,
   TrashIcon,
   UploadSimpleIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { FolderIcon } from "../../../components/icons.tsx";
+} from "../../../components/icons.tsx";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { MyCompanySkill, MyCompanySkills, Skill, SkillDetail } from "@polen/shared";

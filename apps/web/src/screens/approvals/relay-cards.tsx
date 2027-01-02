@@ -1,12 +1,12 @@
+import { CircleNotchIcon } from "@phosphor-icons/react";
 import {
+  ChatIcon,
   CheckCircleIcon,
-  CircleNotchIcon,
   CopyIcon,
   DesktopIcon,
   DeviceMobileIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { ChatIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { RelayBrowserLinkBody, RelayLinkBody, type RelayLinkStatus } from "@polen/shared";

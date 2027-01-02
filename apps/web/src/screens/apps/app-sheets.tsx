@@ -1,4 +1,4 @@
-import { HandIcon, InfoIcon, PlugIcon, UserCircleIcon } from "@phosphor-icons/react";
+import { HandIcon, InfoIcon, PlugIcon, UserCircleIcon } from "../../components/icons.tsx";
 import { useEffect, useId, useRef, useState } from "react";
 import type { AppConnectorTarget, AppGrantState, AppPermission, Approval, InstalledApp } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";

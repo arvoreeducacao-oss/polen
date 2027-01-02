@@ -1,4 +1,5 @@
-import { CircleNotchIcon, LightningIcon, LockSimpleIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { LightningIcon, LockSimpleIcon, WarningCircleIcon } from "./icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { Link } from "react-router";

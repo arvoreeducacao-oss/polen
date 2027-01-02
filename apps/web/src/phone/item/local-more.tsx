@@ -1,15 +1,4 @@
-import {
-  ClockCounterClockwiseIcon,
-  CodeIcon,
-  DownloadSimpleIcon,
-  EyeIcon,
-  FolderSimpleDashedIcon,
-  HardDrivesIcon,
-  InfoIcon,
-  ListDashesIcon,
-  MagnifyingGlassIcon,
-  TrashIcon,
-} from "@phosphor-icons/react";
+import { ListDashesIcon } from "@phosphor-icons/react";
 import { flushSync } from "react-dom";
 import { useNavigate } from "react-router";
 import type { ArtifactVersionInfo } from "@polen/shared";
@@ -32,7 +21,18 @@ import { FileTile } from "../drive/tiles.tsx";
 import { ExportPage } from "../file/export-page.tsx";
 import { exportsOf } from "../file/file-exports.ts";
 import { GiveRow } from "../file/give-list.tsx";
-import { ChatIcon } from "../../components/icons.tsx";
+import {
+  ChatIcon,
+  ClockCounterClockwiseIcon,
+  CodeIcon,
+  DownloadSimpleIcon,
+  EyeIcon,
+  FolderDashedIcon,
+  HardDrivesIcon,
+  InfoIcon,
+  SearchIcon,
+  TrashIcon,
+} from "../../components/icons.tsx";
 import { ChoiceRow, OpenRow } from "../rows.tsx";
 import { useSheetPages } from "../sheet-pages.tsx";
 import { Sheet } from "../sheet.tsx";
@@ -121,7 +121,7 @@ function AboutLocal({ local, go }: { local: LibraryItem; go: (to: string) => voi
           ) : null}
           {projectId ? (
             <OpenRow
-              icon={FolderSimpleDashedIcon}
+              icon={FolderDashedIcon}
               label={t("files.page.where")}
               value={project.data?.project.name ?? null}
               onOpen={() => go(`/projects/${projectId}`)}
@@ -194,7 +194,7 @@ export function LocalMore({
                   }}
                 />
                 <OpenRow
-                  icon={MagnifyingGlassIcon}
+                  icon={SearchIcon}
                   label={t("work.document.find.open")}
                   acts
                   onOpen={() => {
@@ -239,7 +239,7 @@ export function LocalMore({
               />
             ) : null}
             <OpenRow
-              icon={FolderSimpleDashedIcon}
+              icon={FolderDashedIcon}
               label={t("phoneScreens.drive.toProject")}
               onOpen={() => onStep({ kind: "project", local })}
             />

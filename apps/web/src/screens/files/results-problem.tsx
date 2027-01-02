@@ -1,4 +1,4 @@
-import { WarningCircleIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../components/icons.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 
 export function ResultsProblem({ text, onRetry }: { text: string; onRetry: () => void }) {

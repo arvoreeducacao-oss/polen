@@ -1,4 +1,5 @@
-import { CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../components/icons.tsx";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import type { CompanyAudience } from "@polen/shared";

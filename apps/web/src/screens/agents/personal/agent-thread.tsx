@@ -1,4 +1,5 @@
-import { ArrowDownIcon, CheckCircleIcon, CheckIcon, ChecksIcon } from "@phosphor-icons/react";
+import { ArrowDownIcon, CheckIcon, ChecksIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon } from "../../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import {
   agentBubbles,

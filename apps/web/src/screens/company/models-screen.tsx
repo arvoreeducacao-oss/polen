@@ -1,14 +1,11 @@
+import { CaretDownIcon, CaretRightIcon, CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
 import {
-  CaretDownIcon,
-  CaretRightIcon,
-  CircleNotchIcon,
   InfoIcon,
   PencilSimpleIcon,
-  PlusIcon,
+  SearchIcon,
   SlidersHorizontalIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { SearchIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Fragment, useState } from "react";
 import type {

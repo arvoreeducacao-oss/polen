@@ -1,26 +1,23 @@
+import { CaretRightIcon, CircleNotchIcon, ListIcon } from "@phosphor-icons/react";
 import {
   ArrowSquareOutIcon,
   BrowserIcon,
-  CaretRightIcon,
-  CircleNotchIcon,
   FileTextIcon,
   FilmStripIcon,
-  FolderSimpleDashedIcon,
+  FolderDashedIcon,
   GitBranchIcon,
   GitCommitIcon,
   GitPullRequestIcon,
-  GlobeHemisphereWestIcon,
-  GlobeSimpleIcon,
+  GlobeIcon,
   HandIcon,
-  ListIcon,
   LockSimpleIcon,
   PencilSimpleIcon,
   ProhibitIcon,
+  SearchIcon,
   TerminalIcon,
   WarningCircleIcon,
   WrenchIcon,
-} from "@phosphor-icons/react";
-import { SearchIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import {
   bridgeToolName,
@@ -359,7 +356,7 @@ function ToolStep({ part }: { part: ToolPart }) {
       );
     case "folder":
       return (
-        <Step part={part} icon={<FolderSimpleDashedIcon size={15} />}>
+        <Step part={part} icon={<FolderDashedIcon size={15} />}>
           <b>{t("code.step.openedFolder")}</b>
           <span className="code-ellipsis">{field(part.input, "reason") ?? ""}</span>
         </Step>
@@ -392,7 +389,7 @@ function ToolStep({ part }: { part: ToolPart }) {
     case "browser": {
       const title = browserToolTitle(part, t);
       return (
-        <Step part={part} icon={<GlobeSimpleIcon size={15} />}>
+        <Step part={part} icon={<GlobeIcon size={15} />}>
           <b>{title?.verb ?? ""}</b>
           <span className="code-ellipsis">{title?.detail ?? ""}</span>
         </Step>
@@ -400,7 +397,7 @@ function ToolStep({ part }: { part: ToolPart }) {
     }
     case "web":
       return (
-        <Step part={part} icon={<GlobeHemisphereWestIcon size={15} />}>
+        <Step part={part} icon={<GlobeIcon size={15} />}>
           <b>{t("code.step.web")}</b>
           <span className="code-ellipsis">{field(part.input, "url", "query") ?? part.title ?? ""}</span>
         </Step>

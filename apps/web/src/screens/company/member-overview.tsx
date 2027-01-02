@@ -1,4 +1,4 @@
-import { BuildingsIcon, LockSimpleIcon, PlugsIcon } from "@phosphor-icons/react";
+import { BuildingsIcon, LockSimpleIcon, PlugsIcon } from "../../components/icons.tsx";
 import { Link } from "react-router";
 import { companyAllowsBrowser, type MyCompany } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

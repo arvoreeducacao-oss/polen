@@ -1,4 +1,5 @@
-import { ArrowClockwiseIcon, StopIcon, WifiSlashIcon } from "@phosphor-icons/react";
+import { StopIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, WifiSlashIcon } from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {

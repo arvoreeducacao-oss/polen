@@ -1,4 +1,4 @@
-import { LinkBreakIcon } from "@phosphor-icons/react";
+import { LinkBreakIcon } from "../../components/icons.tsx";
 import { Link, Navigate, useLocation, useParams } from "react-router";
 import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";

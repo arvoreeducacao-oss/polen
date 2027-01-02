@@ -1,19 +1,16 @@
+import { CaretDownIcon, CheckIcon, CircleNotchIcon, XIcon } from "@phosphor-icons/react";
 import {
-  CaretDownIcon,
-  CheckIcon,
-  CircleNotchIcon,
   ClosedCaptioningIcon,
   MicrophoneIcon,
   MicrophoneSlashIcon,
   MonitorArrowUpIcon,
-  PlugsConnectedIcon,
+  PlugIcon,
   SpeakerHighIcon,
   VideoCameraIcon,
   VideoCameraSlashIcon,
   WarningCircleIcon,
   WaveformIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+} from "../../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
@@ -146,7 +143,7 @@ export function VoiceScreen() {
         <EmptyState icon={<WaveformIcon size={26} />} title={t("work.voice.empty")}>
           <p className="sub2">{t("work.voice.emptyHelp")}</p>
           <Link className="btn p" to="/connect">
-            <PlugsConnectedIcon size={15} />
+            <PlugIcon size={15} />
             {t("work.voice.connect")}
           </Link>
         </EmptyState>

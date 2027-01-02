@@ -1,4 +1,5 @@
-import { ArrowsInIcon, CornersInIcon, CornersOutIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
+import { MinusIcon, PlusIcon } from "@phosphor-icons/react";
+import { ArrowsInSimpleIcon, CornersInIcon, CornersOutIcon } from "./icons.tsx";
 import {
   useCallback,
   useEffect,
@@ -207,7 +208,7 @@ export function DiagramZoomControls({
         aria-label={t("chat.diagramFit")}
         title={t("chat.diagramFit")}
       >
-        <ArrowsInIcon size={14} />
+        <ArrowsInSimpleIcon size={14} />
       </button>
       <button
         className="ib diagram-tool"

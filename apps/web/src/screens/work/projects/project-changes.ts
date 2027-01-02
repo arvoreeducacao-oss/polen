@@ -1,4 +1,5 @@
-import { FileCsvIcon, FileDocIcon, FileIcon, FilePdfIcon, FileTextIcon, type Icon } from "@phosphor-icons/react";
+import { FileCsvIcon, FileDocIcon, FilePdfIcon, type Icon } from "@phosphor-icons/react";
+import { FileIcon, FileTextIcon } from "../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import type { ProjectFile, UpdateProjectBody } from "@polen/shared";

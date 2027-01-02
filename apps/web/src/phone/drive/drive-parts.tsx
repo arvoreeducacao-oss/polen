@@ -1,4 +1,4 @@
-import { CloudSlashIcon, CloudWarningIcon, LinkBreakIcon } from "@phosphor-icons/react";
+import { CloudSlashIcon, CloudWarningIcon, LinkBreakIcon } from "../../components/icons.tsx";
 import { useCallback, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { DriveItem } from "@polen/shared";

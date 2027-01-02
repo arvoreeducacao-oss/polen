@@ -1,4 +1,5 @@
-import { CircleNotchIcon, MicrophoneIcon, MicrophoneSlashIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { MicrophoneIcon, MicrophoneSlashIcon } from "../../../components/icons.tsx";
 import { MicrophonePicker } from "../../../components/microphone-picker.tsx";
 import { useDictation, type DictationInput } from "./use-dictation.ts";
 

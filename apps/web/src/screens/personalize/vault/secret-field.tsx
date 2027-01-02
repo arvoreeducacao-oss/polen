@@ -1,4 +1,4 @@
-import { EyeIcon, EyeSlashIcon, LockSimpleIcon } from "@phosphor-icons/react";
+import { EyeIcon, EyeSlashIcon, LockSimpleIcon } from "../../../components/icons.tsx";
 import { useState } from "react";
 import { maxSecretValueLength } from "@polen/shared";
 import { useI18n } from "../../../lib/i18n.tsx";

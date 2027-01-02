@@ -1,5 +1,5 @@
-import { CheckIcon, PlusIcon, PushPinIcon } from "@phosphor-icons/react";
-import { AppsIcon, SearchIcon } from "../../components/icons.tsx";
+import { CheckIcon, PlusIcon } from "@phosphor-icons/react";
+import { AppsIcon, PushPinIcon, SearchIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import type { DriveOpened, DrivePin, DriveShortcutList } from "@polen/shared";

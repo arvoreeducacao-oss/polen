@@ -1,4 +1,4 @@
-import { CaretRightIcon, NotebookIcon, StackIcon, WifiSlashIcon, type Icon } from "@phosphor-icons/react";
+import { CaretRightIcon, type Icon } from "@phosphor-icons/react";
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
 import { Rastro } from "../../components/rastro.tsx";
@@ -13,7 +13,15 @@ import { useNewChat } from "../../screens/home/use-new-chat.ts";
 import type { ChosenProject } from "../composer/add-pages.tsx";
 import { ComputerNote } from "../computer-notes.tsx";
 import { ConnectFirst } from "../connect-first.tsx";
-import { PictureIcon, ProjectsIcon, ResearchIcon, TemporaryIcon } from "../../components/icons.tsx";
+import {
+  NotebookIcon,
+  PictureIcon,
+  ProjectsIcon,
+  ResearchIcon,
+  StackIcon,
+  TemporaryIcon,
+  WifiSlashIcon,
+} from "../../components/icons.tsx";
 import { MenuOpener } from "../menu/menu-opener.tsx";
 import { useNeedsYou } from "../needs-you.ts";
 import { PhoneRoom, RoomButton } from "../room.tsx";

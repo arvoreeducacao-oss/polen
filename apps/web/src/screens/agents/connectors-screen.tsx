@@ -1,4 +1,5 @@
-import { CircleNotchIcon, PlugsIcon, PlusIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlugsIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import type {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { ArrowRightIcon, FrameCornersIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon } from "@phosphor-icons/react";
+import { FrameCornersIcon } from "../../components/icons.tsx";
 import type { Message, ScreensPart } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useDriveItem } from "../drive/api.ts";

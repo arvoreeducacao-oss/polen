@@ -1,4 +1,5 @@
-import { CircleNotchIcon, FolderSimpleUserIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { FolderUserIcon } from "../../components/icons.tsx";
 import { useId, useState } from "react";
 import { Link } from "react-router";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -45,7 +46,7 @@ function ChooseFolderDialog({ agent, onClose }: { agent: AgentView; onClose: () 
                 onChange={() => setPicked(folder.id)}
               />
               <span className="ag-logo">
-                <FolderSimpleUserIcon size={15} weight="fill" />
+                <FolderUserIcon size={15} weight="fill" />
               </span>
               <span className="co-two ag-grow">
                 {folder.title}
@@ -82,7 +83,7 @@ function ChosenFolder({ agent, folderId, canEdit }: { agent: AgentView; folderId
   return (
     <div className="ag-line">
       <span className="ag-line-icon" aria-hidden="true">
-        <FolderSimpleUserIcon size={16} weight="fill" />
+        <FolderUserIcon size={16} weight="fill" />
       </span>
       <span className="ag-line-text">
         {folder.isLoading ? (

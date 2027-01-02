@@ -1,4 +1,4 @@
-import { WarningCircleIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../../components/icons.tsx";
 import { Component, Suspense, lazy, useCallback, useMemo, type ComponentType, type ReactNode } from "react";
 import {
   parseEditableContent,

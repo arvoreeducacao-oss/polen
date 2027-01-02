@@ -1,16 +1,16 @@
+import { CaretDownIcon, XIcon, IconContext } from "@phosphor-icons/react";
 import {
   BrowsersIcon,
   BuildingsIcon,
-  CaretDownIcon,
+  ChatIcon,
   FlagIcon,
-  FolderSimpleUserIcon,
+  FolderIcon,
+  FolderUserIcon,
+  ProjectsIcon,
   ShapesIcon,
   TrashIcon,
   UserIcon,
-  XIcon,
-  IconContext,
-} from "@phosphor-icons/react";
-import { ChatIcon, FolderIcon, ProjectsIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Fragment,
@@ -308,11 +308,7 @@ function EntryMenu({
 }
 
 function FolderGlyph({ folder, size }: { folder: DriveItem; size: number }) {
-  return folder.teamFolder ? (
-    <FolderSimpleUserIcon size={size} weight="fill" />
-  ) : (
-    <FolderIcon size={size} weight="fill" />
-  );
+  return folder.teamFolder ? <FolderUserIcon size={size} weight="fill" /> : <FolderIcon size={size} weight="fill" />;
 }
 
 const folderHues = ["mel", "lilac", "coral"] as const;

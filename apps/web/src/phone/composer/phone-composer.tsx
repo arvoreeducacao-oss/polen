@@ -1,14 +1,5 @@
-import {
-  ArrowUpIcon,
-  CircleNotchIcon,
-  LightningIcon,
-  MicrophoneIcon,
-  MicrophoneSlashIcon,
-  PlusIcon,
-  StopIcon,
-  WaveformIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { ArrowUpIcon, CircleNotchIcon, PlusIcon, StopIcon, XIcon } from "@phosphor-icons/react";
+import { LightningIcon, MicrophoneIcon, MicrophoneSlashIcon, WaveformIcon } from "../../components/icons.tsx";
 import { useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import {

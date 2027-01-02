@@ -1,4 +1,4 @@
-import { EyeSlashIcon, ShieldCheckIcon } from "@phosphor-icons/react";
+import { EyeSlashIcon, ShieldCheckIcon } from "../../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import { countHiddenSecrets, secretNamePattern, splitHiddenSecrets, type PastedSecret } from "@polen/shared";

@@ -1,4 +1,4 @@
-import { HandIcon } from "@phosphor-icons/react";
+import { HandIcon } from "./icons.tsx";
 import { useId, useState } from "react";
 import type { Approval, ApprovalChoice, ApprovalDecision } from "@polen/shared";
 import { api } from "../lib/api.ts";

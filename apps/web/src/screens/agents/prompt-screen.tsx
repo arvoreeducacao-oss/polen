@@ -1,4 +1,5 @@
-import { CheckCircleIcon, CircleNotchIcon, TextAlignLeftIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, TextAlignLeftIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useState, type KeyboardEvent } from "react";
 import { maxAgentInstructionsChars } from "@polen/shared";
 import { EmptyState } from "../../components/states.tsx";

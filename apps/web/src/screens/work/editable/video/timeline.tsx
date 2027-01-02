@@ -4,7 +4,7 @@ import {
   MicrophoneIcon,
   MusicNotesIcon,
   WaveformIcon,
-} from "@phosphor-icons/react";
+} from "../../../../components/icons.tsx";
 import {
   placedSounds,
   sceneStarts,

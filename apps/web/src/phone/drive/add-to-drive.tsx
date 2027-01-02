@@ -1,11 +1,5 @@
-import {
-  FileArrowUpIcon,
-  FolderPlusIcon,
-  FolderSimpleUserIcon,
-  ImagesIcon,
-  PlusIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+import { PlusIcon, type Icon } from "@phosphor-icons/react";
+import { FileArrowUpIcon, FolderPlusIcon, FolderUserIcon, PictureIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRef, useState, type ChangeEvent } from "react";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -60,7 +54,7 @@ export function AddToDrive({
           },
           {
             id: "photos",
-            icon: ImagesIcon,
+            icon: PictureIcon,
             label: t("phoneScreens.drive.sendPhotos"),
             onSelect: () => photos.current?.click(),
           },
@@ -81,7 +75,7 @@ export function AddToDrive({
       ? [
           {
             id: "team",
-            icon: FolderSimpleUserIcon,
+            icon: FolderUserIcon,
             label: t("drive.team.new"),
             onSelect: () => setMaking("team"),
           },

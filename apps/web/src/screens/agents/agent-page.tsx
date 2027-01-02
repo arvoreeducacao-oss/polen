@@ -1,4 +1,5 @@
-import { ArrowLeftIcon, EyeIcon, PauseCircleIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon } from "@phosphor-icons/react";
+import { EyeIcon, PauseCircleIcon, PencilSimpleIcon } from "../../components/icons.tsx";
 import { Link, useNavigate } from "react-router";
 import type { CompanyAgentStatus } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

@@ -1,4 +1,5 @@
-import { CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../../components/icons.tsx";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../../lib/i18n.tsx";
 import { browserTimeZone, dollarsToMicros, microsToDollars, useSaveSpendLimits } from "../api.ts";

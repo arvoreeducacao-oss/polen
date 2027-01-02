@@ -1,4 +1,4 @@
-import { ChatCenteredTextIcon, ChatCircleIcon } from "@phosphor-icons/react";
+import { ChatCircleIcon, ChatCircleTextIcon } from "../../../../components/icons.tsx";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { DriveBlockAnchorKind, type DriveBlockAnchor } from "@polen/shared";
 import { useI18n } from "../../../../lib/i18n.tsx";
@@ -386,7 +386,7 @@ export function BlockCommentMarks({
             setSelection(null);
           }}
         >
-          <ChatCenteredTextIcon size={14} />
+          <ChatCircleTextIcon size={14} />
           {t("drive.comments.onSelection")}
         </button>
       ) : null}

@@ -1,5 +1,4 @@
-import { BuildingsIcon, LockSimpleIcon, UsersIcon } from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+import { BuildingsIcon, FolderIcon, LockSimpleIcon, UsersIcon } from "../../components/icons.tsx";
 import { Link } from "react-router";
 import { useI18n } from "../../lib/i18n.tsx";
 import { driveHomePath } from "../files/places.ts";

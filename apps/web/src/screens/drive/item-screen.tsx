@@ -2,27 +2,29 @@ import {
   ArrowBendUpRightIcon,
   ArrowLeftIcon,
   CaretRightIcon,
-  ChatCenteredTextIcon,
   CircleNotchIcon,
+  GifIcon,
+  PlayIcon,
+  XIcon,
+} from "@phosphor-icons/react";
+import {
+  ChatCircleTextIcon,
   ClockCounterClockwiseIcon,
   CloudSlashIcon,
   CodeIcon,
   DownloadSimpleIcon,
   EyeIcon,
   FileIcon,
-  GifIcon,
   HardDrivesIcon,
   InfoIcon,
   LockSimpleIcon,
   PencilSimpleIcon,
-  PlayIcon,
+  SearchIcon,
   ShieldCheckIcon,
   SparkleIcon,
   UserPlusIcon,
   WarningCircleIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { SearchIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router";
@@ -506,7 +508,7 @@ function ConversationView({
                 )}
               </p>
               <button type="button" className="btn sm drive-comments-toggle" onClick={passages.onOpenComments}>
-                <ChatCenteredTextIcon size={15} />
+                <ChatCircleTextIcon size={15} />
                 {t("drive.comments.open")}
               </button>
               {localChatId ? (
@@ -2041,7 +2043,7 @@ export function ItemView({
             aria-pressed={commentsOpen}
             onClick={() => (waitingMentions > 0 && !commentsOpen ? openMentions() : toggleSide("comments"))}
           >
-            <ChatCenteredTextIcon size={18} weight="bold" />
+            <ChatCircleTextIcon size={18} weight="bold" />
             {waitingMentions > 0 ? (
               <span className="drive-comments-count num" aria-hidden="true">
                 {number(waitingMentions)}

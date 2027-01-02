@@ -1,4 +1,5 @@
-import { CheckIcon, CircleNotchIcon, PlugsIcon } from "@phosphor-icons/react";
+import { CheckIcon, CircleNotchIcon } from "@phosphor-icons/react";
+import { PlugsIcon } from "../../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
 import type { Connector, ProjectMemoryMode } from "@polen/shared";

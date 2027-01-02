@@ -1,4 +1,5 @@
-import { ArrowSquareOutIcon, CircleNotchIcon, CopyIcon, GithubLogoIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, GithubLogoIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, CopyIcon } from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import type { GitHubDevice, GitHubStatus } from "@polen/shared";

@@ -1,4 +1,4 @@
-import { AppWindowIcon, ArrowCircleUpIcon } from "@phosphor-icons/react";
+import { AppWindowIcon, ArrowCircleUpIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useParams } from "react-router";

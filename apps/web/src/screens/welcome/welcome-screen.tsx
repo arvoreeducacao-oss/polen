@@ -1,15 +1,13 @@
+import { ArrowRightIcon, CircleIcon, CircleNotchIcon } from "@phosphor-icons/react";
 import {
-  ArrowRightIcon,
   ArrowSquareOutIcon,
   BuildingsIcon,
   CheckCircleIcon,
-  CircleIcon,
-  CircleNotchIcon,
   ExportIcon,
   LaptopIcon,
   LockSimpleIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router";

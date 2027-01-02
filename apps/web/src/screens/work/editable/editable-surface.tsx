@@ -1,14 +1,14 @@
+import { CircleNotchIcon } from "@phosphor-icons/react";
 import {
   CheckCircleIcon,
-  CircleNotchIcon,
   CornersOutIcon,
   ExportIcon,
   FileArrowDownIcon,
+  PresentationIcon,
   PrinterIcon,
-  ProjectorScreenIcon,
+  SearchIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { SearchIcon } from "../../../components/icons.tsx";
+} from "../../../components/icons.tsx";
 import { Suspense, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { artifactFileName, type ArtifactActivity, type ArtifactSummary, type MessageSelection } from "@polen/shared";
@@ -247,7 +247,7 @@ export function EditablePresentButton({
   const Presenter = entry?.Presenter;
   if (!Presenter) return null;
   const label = t(entry.watched ? "video.fullScreen" : "work.editable.present");
-  const Icon = entry.watched ? CornersOutIcon : ProjectorScreenIcon;
+  const Icon = entry.watched ? CornersOutIcon : PresentationIcon;
   return (
     <>
       <button className="btn sm" onClick={() => setPresenting(true)} aria-label={label} title={label}>

@@ -1,4 +1,5 @@
-import { ArrowClockwiseIcon, CircleNotchIcon, PlugsIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, PlugsIcon } from "./icons.tsx";
 import { useState } from "react";
 import { checkComputer } from "../lib/computer.ts";
 import { useComputerStatus, type ComputerStatus } from "../lib/computer-update.ts";

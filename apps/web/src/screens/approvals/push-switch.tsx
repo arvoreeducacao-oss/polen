@@ -1,4 +1,5 @@
-import { BellIcon, BellSlashIcon, CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { BellIcon, BellSlashIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../../lib/api.ts";

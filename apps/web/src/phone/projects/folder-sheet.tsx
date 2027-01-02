@@ -1,4 +1,4 @@
-import { ArrowsLeftRightIcon, FolderSimpleMinusIcon, GitBranchIcon, LinkBreakIcon } from "@phosphor-icons/react";
+import { ArrowsLeftRightIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { ProjectFolder } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -6,7 +6,7 @@ import { useI18n } from "../../lib/i18n.tsx";
 import { useProjectFolderChange } from "../../screens/code/project-folder.tsx";
 import { AddFolderDialog } from "../add-folder-dialog.tsx";
 import { FolderPage } from "../composer/add-pages.tsx";
-import { FolderIcon } from "../../components/icons.tsx";
+import { FolderIcon, FolderMinusIcon, GitBranchIcon, LinkBreakIcon } from "../../components/icons.tsx";
 import { PageFailure } from "../page-parts.tsx";
 import { OpenRow, SwitchRow } from "../rows.tsx";
 import { Sheet } from "../sheet.tsx";
@@ -27,7 +27,7 @@ function LinkedFolder({
   onUnlink: () => void;
 }) {
   const { t } = useI18n();
-  const Shape = folder.missing ? FolderSimpleMinusIcon : folder.isGit ? GitBranchIcon : FolderIcon;
+  const Shape = folder.missing ? FolderMinusIcon : folder.isGit ? GitBranchIcon : FolderIcon;
   const where = folder.branch ? `${folder.path} · ${folder.branch}` : folder.path;
   return (
     <div className="ph-sheet-rows">

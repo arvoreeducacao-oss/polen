@@ -1,4 +1,5 @@
-import { PlugsConnectedIcon, PlusIcon, SidebarSimpleIcon, StackIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
+import { PlugIcon, SidebarSimpleIcon, StackIcon } from "../../../components/icons.tsx";
 import { RastroSeal } from "../../../components/rastro.tsx";
 import { ComposerSkeleton, LoadingNote, SkeletonText, ThreadSkeleton } from "../../../components/states.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";
@@ -23,7 +24,7 @@ export function SubjectsColumnSkeleton({ allActive }: { allActive: boolean }) {
           </span>
         </div>
         <span className="pa-icon-link pa-settings-link">
-          <PlugsConnectedIcon size={18} weight="bold" />
+          <PlugIcon size={18} weight="bold" />
         </span>
       </div>
       <div className="pa-subjects-scroll">

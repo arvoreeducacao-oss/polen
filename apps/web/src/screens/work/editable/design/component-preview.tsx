@@ -1,6 +1,6 @@
 import type { DesignFrame, HtmlDeckFrameEvent } from "@polen/shared";
-import { CubeIcon, XIcon } from "@phosphor-icons/react";
-import { AppsIcon } from "../../../../components/icons.tsx";
+import { XIcon } from "@phosphor-icons/react";
+import { AppsIcon, CubeIcon } from "../../../../components/icons.tsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { DeckFrame, useDeckAssets, type DeckFrameHandle, type DeckFrameView } from "../../../deck/deck-frame.tsx";

@@ -1,10 +1,15 @@
-import { ArchiveIcon, ClockCounterClockwiseIcon, PushPinIcon, PushPinSlashIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 import type { ListedConversation } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
 import type { ConversationFolder } from "../../screens/code/conversation-folders.ts";
 import { Highlighted } from "../../screens/search/search-result.tsx";
-import { FolderIcon } from "../../components/icons.tsx";
+import {
+  ArchiveIcon,
+  ClockCounterClockwiseIcon,
+  FolderIcon,
+  PushPinIcon,
+  PushPinSlashIcon,
+} from "../../components/icons.tsx";
 import { heldRowOf, type HeldRow } from "../item-menu.tsx";
 import { useRowTouch, type SwipeSide } from "../row-touch.ts";
 import { feel } from "../touch.ts";

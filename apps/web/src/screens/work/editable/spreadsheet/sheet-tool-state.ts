@@ -3,7 +3,6 @@ import {
   ArrowLineLeftIcon,
   ArrowLineRightIcon,
   ArrowLineUpIcon,
-  GridFourIcon,
   LineVerticalIcon,
   MinusIcon,
   PlusIcon,
@@ -14,6 +13,7 @@ import {
   XIcon,
   type Icon,
 } from "@phosphor-icons/react";
+import { GridFourIcon } from "../../../../components/icons.tsx";
 import { BorderType, HorizontalAlign, WrapStrategy } from "@univerjs/core";
 import type { FUniver } from "@univerjs/core/facade";
 import { useEffect, useState } from "react";

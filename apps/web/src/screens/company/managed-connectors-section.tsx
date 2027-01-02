@@ -1,13 +1,5 @@
-import {
-  ArrowClockwiseIcon,
-  CaretDownIcon,
-  CircleNotchIcon,
-  KeyIcon,
-  LinkIcon,
-  PlugsConnectedIcon,
-  PlusIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react";
+import { CaretDownIcon, CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, KeyIcon, LinkIcon, PlugIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import {
@@ -1119,7 +1111,7 @@ export function ManagedConnectorsSection() {
       ) : managed.error || !managed.data ? (
         <ErrorState error={managed.error} onRetry={() => void managed.refetch()} />
       ) : managed.data.length === 0 ? (
-        <EmptyState icon={<PlugsConnectedIcon size={24} />} title={t("company.managed.empty")}>
+        <EmptyState icon={<PlugIcon size={24} />} title={t("company.managed.empty")}>
           <p className="faint co-small">{t("company.managed.emptyHelp")}</p>
         </EmptyState>
       ) : (

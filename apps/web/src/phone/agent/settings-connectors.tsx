@@ -1,4 +1,5 @@
-import { CaretRightIcon, MagnifyingGlassIcon, PlugsIcon } from "@phosphor-icons/react";
+import { CaretRightIcon } from "@phosphor-icons/react";
+import { PlugsIcon, SearchIcon } from "../../components/icons.tsx";
 import { useCallback, useState } from "react";
 import { Link } from "react-router";
 import type { CatalogConnector, Connector } from "@polen/shared";
@@ -154,7 +155,7 @@ export function SettingsConnectors({ offline }: { offline: boolean }) {
             setQuery("");
           }}
         >
-          <MagnifyingGlassIcon size={22} weight="bold" aria-hidden="true" />
+          <SearchIcon size={22} weight="bold" aria-hidden="true" />
         </RoomButton>
       }
     >

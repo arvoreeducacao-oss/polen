@@ -1,4 +1,4 @@
-import { PencilSimpleIcon } from "@phosphor-icons/react";
+import { PencilSimpleIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import type { AgentSubject, AgentThemeProposal } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";

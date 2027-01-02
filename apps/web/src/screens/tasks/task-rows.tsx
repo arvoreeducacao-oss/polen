@@ -1,4 +1,5 @@
-import { CaretDownIcon, CaretRightIcon, CheckIcon, CircleNotchIcon, StackIcon, XIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, CaretRightIcon, CheckIcon, CircleNotchIcon, XIcon } from "@phosphor-icons/react";
+import { StackIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
 import { agentSubjectLink, type AgentSubject, type AgentTheme } from "@polen/shared";

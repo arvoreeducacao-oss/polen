@@ -1,16 +1,14 @@
+import { AirplaneTiltIcon, CircleIcon, type Icon, type IconWeight } from "@phosphor-icons/react";
 import {
-  AirplaneTiltIcon,
   CalendarBlankIcon,
-  CircleIcon,
+  ChatIcon,
   CurrencyCircleDollarIcon,
   EnvelopeSimpleIcon,
   FileTextIcon,
   TableIcon,
+  TasksIcon,
   UsersThreeIcon,
-  type Icon,
-  type IconWeight,
-} from "@phosphor-icons/react";
-import { ChatIcon, TasksIcon } from "../../../components/icons.tsx";
+} from "../../../components/icons.tsx";
 import type { AgentSubjectIcon } from "@polen/shared";
 
 const icons: Record<AgentSubjectIcon, Icon> = {

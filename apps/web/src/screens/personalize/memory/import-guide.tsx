@@ -1,4 +1,4 @@
-import { ArrowSquareOutIcon, FileZipIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, FileZipIcon } from "../../../components/icons.tsx";
 import { useRef, useState } from "react";
 import type { HistorySource } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

@@ -1,13 +1,5 @@
-import {
-  ArrowCounterClockwiseIcon,
-  ArrowsLeftRightIcon,
-  CaretDownIcon,
-  CaretUpIcon,
-  CheckIcon,
-  CopySimpleIcon,
-  LayoutIcon,
-  PaletteIcon,
-} from "@phosphor-icons/react";
+import { ArrowsLeftRightIcon, CaretDownIcon, CaretUpIcon, CheckIcon } from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon, CopyIcon, LayoutIcon, PaletteIcon } from "../../../components/icons.tsx";
 import {
   deckLayouts,
   deckThemes,
@@ -361,7 +353,7 @@ export function TransitionPicker({
               setOpen(false);
             }}
           >
-            <CopySimpleIcon size={14} className="menu-icon" />
+            <CopyIcon size={14} className="menu-icon" />
             {t("slides.transition.applyAll")}
           </button>
         </div>

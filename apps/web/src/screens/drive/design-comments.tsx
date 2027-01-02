@@ -1,5 +1,5 @@
-import { ChatCenteredTextIcon, CheckIcon, FunnelSimpleIcon, XIcon } from "@phosphor-icons/react";
-import { SearchIcon } from "../../components/icons.tsx";
+import { CheckIcon, FunnelSimpleIcon, XIcon } from "@phosphor-icons/react";
+import { ChatCircleTextIcon, SearchIcon } from "../../components/icons.tsx";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type {
   DriveBlockAnchor,
@@ -717,7 +717,7 @@ function BarThreads({
           {searching ? (
             <SearchIcon size={22} aria-hidden="true" />
           ) : (
-            <ChatCenteredTextIcon size={22} aria-hidden="true" />
+            <ChatCircleTextIcon size={22} aria-hidden="true" />
           )}
           <p className="nt">
             {t(rowScoped && !searching ? "drive.comments.rowEmpty" : emptyMessage(view, filter), {

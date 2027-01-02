@@ -1,5 +1,11 @@
-import { PlugsConnectedIcon, WaveformIcon } from "@phosphor-icons/react";
-import { PictureIcon, ProjectsIcon, ResearchIcon, TemporaryIcon } from "../../components/icons.tsx";
+import {
+  PictureIcon,
+  PlugIcon,
+  ProjectsIcon,
+  ResearchIcon,
+  TemporaryIcon,
+  WaveformIcon,
+} from "../../components/icons.tsx";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { Composer } from "../../components/composer.tsx";
@@ -50,14 +56,14 @@ export function HomeScreen() {
     return (
       <main className="main">
         {setup.removed ? (
-          <EmptyState icon={<PlugsConnectedIcon size={26} />} title={t("welcome.removedTitle")}>
+          <EmptyState icon={<PlugIcon size={26} />} title={t("welcome.removedTitle")}>
             <p className="sub2">{t("welcome.removedHelp")}</p>
             <Link className="btn p" to={setup.setupPath}>
               {t("noAi.signInAgain")}
             </Link>
           </EmptyState>
         ) : (
-          <EmptyState icon={<PlugsConnectedIcon size={26} />} title={t("home.noAi")}>
+          <EmptyState icon={<PlugIcon size={26} />} title={t("home.noAi")}>
             <Link className="btn p" to={setup.setupPath}>
               {t("home.connect")}
             </Link>

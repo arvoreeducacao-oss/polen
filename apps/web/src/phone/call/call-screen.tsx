@@ -1,3 +1,4 @@
+import { type Icon } from "@phosphor-icons/react";
 import {
   KeyboardIcon,
   MicrophoneSlashIcon,
@@ -5,8 +6,7 @@ import {
   PhoneIcon,
   SpeakerHighIcon,
   WifiSlashIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 import type { AgentCallShown, PersonalAgentState } from "@polen/shared";

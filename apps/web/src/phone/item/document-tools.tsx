@@ -5,14 +5,10 @@ import {
   ArrowUpIcon,
   ArrowUUpLeftIcon,
   ArrowUUpRightIcon,
-  CheckSquareIcon,
-  ImageSquareIcon,
-  LinkSimpleIcon,
   ListBulletsIcon,
   ListNumbersIcon,
   QuotesIcon,
   SubtitlesIcon,
-  TableIcon,
   TextBIcon,
   TextHIcon,
   TextHOneIcon,
@@ -23,9 +19,9 @@ import {
   TextOutdentIcon,
   TextStrikethroughIcon,
   TextUnderlineIcon,
-  TrashIcon,
   type Icon,
 } from "@phosphor-icons/react";
+import { CheckSquareIcon, LinkIcon, PictureIcon, TableIcon, TrashIcon } from "../../components/icons.tsx";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { isSafeDocumentLink } from "@polen/shared";
@@ -174,7 +170,7 @@ function ToolRow({
     return (
       <>
         <Tool
-          icon={ImageSquareIcon}
+          icon={PictureIcon}
           label={t("work.document.image.replace")}
           disabled={sending}
           onUse={() => onPicture(chosenBlocks(editor)[0]?.id ?? null)}
@@ -200,7 +196,7 @@ function ToolRow({
       {listTool(CheckSquareIcon, "phoneScreens.doc.checks", "checkListItem")}
       <Tool icon={TableIcon} label={t("phoneScreens.doc.table")} onUse={addTable} />
       <Tool
-        icon={ImageSquareIcon}
+        icon={PictureIcon}
         label={t(sending ? "phoneScreens.doc.sendingPicture" : "phoneScreens.doc.picture")}
         disabled={sending}
         onUse={() => onPicture(null)}
@@ -210,7 +206,7 @@ function ToolRow({
       {styleTool(TextItalicIcon, "phoneScreens.doc.italic", "italic")}
       {styleTool(TextUnderlineIcon, "phoneScreens.doc.underline", "underline")}
       {styleTool(TextStrikethroughIcon, "phoneScreens.doc.strike", "strike")}
-      <Tool icon={LinkSimpleIcon} label={t("phoneScreens.doc.link")} on={state.linked} onUse={() => onSheet("link")} />
+      <Tool icon={LinkIcon} label={t("phoneScreens.doc.link")} on={state.linked} onUse={() => onSheet("link")} />
       {listTool(ListNumbersIcon, "phoneScreens.doc.numbers", "numberedListItem")}
       {listTool(QuotesIcon, "phoneScreens.doc.quote", "quote")}
       <Tool

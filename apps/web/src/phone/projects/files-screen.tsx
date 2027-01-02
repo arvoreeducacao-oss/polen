@@ -1,4 +1,5 @@
-import { FilesIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon, XIcon } from "@phosphor-icons/react";
+import { FilesIcon } from "../../components/icons.tsx";
 import { createElement, useRef } from "react";
 import type { ProjectFile } from "@polen/shared";
 import { formatBytes } from "../../components/composer.tsx";

@@ -1,4 +1,5 @@
-import { ChatsIcon, ClockIcon, EnvelopeSimpleIcon, FilesIcon, type Icon } from "@phosphor-icons/react";
+import { type Icon } from "@phosphor-icons/react";
+import { ChatIcon, ClockIcon, EnvelopeSimpleIcon, FilesIcon } from "../../components/icons.tsx";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useI18n } from "../../lib/i18n.tsx";
 
@@ -12,7 +13,7 @@ export const homeTemplates: { id: string; icon: Icon; title: MessageKey; hint: M
   },
   {
     id: "meeting",
-    icon: ChatsIcon,
+    icon: ChatIcon,
     title: "home.template.meeting",
     hint: "home.template.meetingHint",
     text: "home.template.meetingText",

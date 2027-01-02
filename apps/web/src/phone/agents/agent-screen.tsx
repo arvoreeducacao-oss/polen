@@ -1,18 +1,18 @@
-import {
-  ChartBarIcon,
-  DesktopIcon,
-  KeyIcon,
-  LightningIcon,
-  PlugsConnectedIcon,
-  TextAlignLeftIcon,
-  UsersThreeIcon,
-} from "@phosphor-icons/react";
+import { TextAlignLeftIcon } from "@phosphor-icons/react";
 import { useI18n } from "../../lib/i18n.tsx";
 import type { AgentPageContext } from "../../screens/agents/agent-frame.tsx";
 import { useAgentConnectors, useUpdateAgent } from "../../screens/agents/api.ts";
 import { connectorsOf, memberName, ownerOf, placesOf } from "../../screens/agents/model.ts";
 import { useMoney } from "../../screens/company/money.ts";
-import { FolderIcon } from "../../components/icons.tsx";
+import {
+  ChartBarIcon,
+  DesktopIcon,
+  FolderIcon,
+  KeyIcon,
+  LightningIcon,
+  PlugIcon,
+  UsersThreeIcon,
+} from "../../components/icons.tsx";
 import { PhoneRoom } from "../room.tsx";
 import { GoRow, SwitchRow } from "../rows.tsx";
 import { agentPartPath, companyAgentsPath } from "./parts.ts";
@@ -67,7 +67,7 @@ export function PhoneAgentPage({ agent, canEdit, canManage }: AgentPageContext) 
           />
           <GoRow icon={FolderIcon} label={t("agents.section.driveFolder")} to={agentPartPath(agent.slug, "folder")} />
           <GoRow
-            icon={PlugsConnectedIcon}
+            icon={PlugIcon}
             label={t("agents.section.connectors")}
             value={connectors ? counted(connectorsOf(agent, connectors).length) : null}
             to={agentPartPath(agent.slug, "tools")}
