@@ -1,13 +1,8 @@
 import { createHash } from "node:crypto";
 import { htmlDeckSlideCss } from "@polen/shared";
+import { deckFrameCacheControl, deckFramePolicy, deckFrameRuntime } from "@polen/shared/deck-frame";
 import { describe, expect, it } from "vitest";
-import {
-  deckFrameCacheControl,
-  deckFramePage,
-  deckFramePolicy,
-  deckFrameRoutes,
-  deckFrameRuntime,
-} from "./frame-page.ts";
+import { deckFramePage, deckFrameRoutes } from "./frame-page.ts";
 
 describe("deck frame", () => {
   it("runs only its own script, in a sandbox with no network and no same origin", () => {
@@ -124,8 +119,8 @@ describe("deck frame", () => {
   it("draws the scenes of a video in a worker that has no page and no network", () => {
     expect(deckFrameRuntime).toContain("new Worker(art.address)");
     expect(deckFrameRuntime).not.toContain("eval(");
-    expect(deckFramePolicy()).toContain("worker-src blob:");
-    expect(deckFramePolicy()).toContain("connect-src 'none'");
+    expect(deckFramePolicy("abc123")).toContain("worker-src blob:");
+    expect(deckFramePolicy("abc123")).toContain("connect-src 'none'");
     expect(deckFrameRuntime).toContain("if (canvas) canvas.remove();");
   });
 });

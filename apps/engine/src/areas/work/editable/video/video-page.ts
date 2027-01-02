@@ -14,8 +14,8 @@ import {
   type HtmlDeckFrameShow,
   type Video,
 } from "@polen/shared";
+import { deckFrameDocument } from "@polen/shared/deck-frame";
 import { jsonForScript } from "../../artifacts/preview.ts";
-import { deckFrameDocument } from "../../deck-frame/frame-page.ts";
 
 export type VideoPageFont = { family: string; weight: string; style: "normal" | "italic"; path: string };
 

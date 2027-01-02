@@ -71,6 +71,7 @@ import { createAgentTurnsRoute } from "./agent-turns.ts";
 import { createComputerVersionRoute } from "./computer-version.ts";
 import { createMeetingsRoute, orgMeetingRequests } from "./meetings.ts";
 import { createSessionRoutes } from "./session-routes.ts";
+import { slideFrameRoute } from "./slide-frame.ts";
 import { createDesktopDownloads, httpsLocation, type InstallerLookup } from "./desktop-downloads.ts";
 import {
   SessionBook,
@@ -237,6 +238,7 @@ export function createGateway(config: GatewayConfig, deps: GatewayDeps): Gateway
     config.secure ? { "strict-transport-security": "max-age=31536000; includeSubDomains" } : {};
 
   const serveBrand = brandRoute(securityHeaders);
+  const serveSlideFrame = slideFrameRoute(securityHeaders);
   const serveAppShell = appShell(config.webDir ?? null, securityHeaders);
 
   const cookie = (name: string, value: string, maxAgeSeconds: number, sameSite: "Lax" | "None" = "Lax") =>
@@ -936,6 +938,7 @@ export function createGateway(config: GatewayConfig, deps: GatewayDeps): Gateway
     if (await driveAppRoute(request, response, url)) return;
     if (url.pathname.startsWith("/gateway/")) return gatewayRoute(request, response, url);
     if (serveBrand(request, response, url)) return;
+    if (serveSlideFrame(request, response, url)) return;
     if (await desktopSignInReturn(request, response, url)) return;
     if (deviceOnlyEnginePaths.has(url.pathname) || serviceOnlyEnginePath(url.pathname)) {
       return json(response, 404, { error: "not_found" });
