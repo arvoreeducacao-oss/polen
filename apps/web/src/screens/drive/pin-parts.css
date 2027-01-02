@@ -81,7 +81,7 @@
   border-radius: 7px;
 }
 
-.side-pin .files-type.project {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+.side-pin .files-type:is(.conversation, .project) {
+  background: var(--line);
+  color: var(--muted);
 }

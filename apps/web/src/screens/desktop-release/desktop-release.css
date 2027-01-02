@@ -150,8 +150,8 @@
   display: grid;
   place-items: center;
   border-radius: 7px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--well);
+  color: var(--muted);
 }
 
 .desktop-update-title {

@@ -246,7 +246,7 @@ export function FolderPlusMenu({
         disabled={!available}
         onClick={() => setPanel((open) => !open)}
       >
-        <FolderIcon size={16} className={companyBlock ? undefined : "accent"} />
+        <FolderIcon size={16} />
         {t("code.attach.workInFolder")}
         <span className="sp" />
         {companyBlock ? <LockSimpleIcon size={13} className="faint" /> : <CaretRightIcon size={12} className="faint" />}

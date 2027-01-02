@@ -116,7 +116,7 @@ export function ComposerSkeleton({
             <span className="model">
               <SkeletonIcon />
               <SkeletonText width={92} className="model-label" />
-              <CaretDownIcon size={14} />
+              <CaretDownIcon size={12} weight="bold" className="model-caret" />
             </span>
           </span>
         ) : null}

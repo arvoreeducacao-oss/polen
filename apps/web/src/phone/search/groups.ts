@@ -1,5 +1,5 @@
-import type { DriveItemKind } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
+import { resultGroups as groupsInOrder, type ResultGroup, type ResultGroupId } from "../../screens/search/groups.ts";
 import { queryWords, type MergedResult } from "../../screens/search/merge.ts";
 
 export type SearchKind = "all" | "conversation" | "file" | "project" | "artifact" | "archived";
@@ -22,37 +22,10 @@ export function kindsShown(drive: boolean): readonly { value: SearchKind; label:
   return drive ? searchKinds : searchKinds.filter(({ value }) => searchKindOf(value, false) === value);
 }
 
-export type ResultGroup = {
-  id: "conversation" | "file" | "project" | "artifact" | "more";
-  label: MessageKey;
-  results: MergedResult[];
-};
-
-const groupOfKind: Record<DriveItemKind, ResultGroup["id"]> = {
-  conversation: "conversation",
-  file: "file",
-  artifact: "artifact",
-  project: "project",
-  folder: "more",
-  page: "more",
-  screens: "more",
-};
-
-const groupLabels: readonly [ResultGroup["id"], MessageKey][] = [
-  ["conversation", "drive.search.kind.conversation"],
-  ["file", "drive.search.kind.file"],
-  ["project", "drive.search.kind.project"],
-  ["artifact", "drive.search.kind.artifact"],
-  ["more", "phoneScreens.search.more"],
-];
+const phoneOrder: readonly ResultGroupId[] = ["conversation", "file", "project", "artifact", "more"];
 
 export function resultGroups(results: readonly MergedResult[]): ResultGroup[] {
-  return groupLabels.flatMap(([id, label]) => {
-    const inside = results.filter(
-      (result) => (result.source === "local" ? "conversation" : groupOfKind[result.drive.item.kind]) === id,
-    );
-    return inside.length > 0 ? [{ id, label, results: inside }] : [];
-  });
+  return groupsInOrder(results, phoneOrder);
 }
 
 export const shortGroup = 3;

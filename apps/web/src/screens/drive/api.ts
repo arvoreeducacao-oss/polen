@@ -337,11 +337,14 @@ export function useDriveSearch(
   kind: DriveItemKind | null,
   enabled: boolean,
   folderId: string | null = null,
+  keepWhile: (previousQuery: string) => boolean = () => false,
 ) {
   return useQuery({
     queryKey: driveKeys.search(query, kind, folderId),
     queryFn: () => driveApi.search(query, kind, folderId),
     enabled: enabled && query.length > 0,
+    placeholderData: (previous, previousQuery) =>
+      previousQuery && keepWhile(previousQuery.queryKey[2]) ? previous : undefined,
     staleTime: 15_000,
     retry: false,
   });

@@ -74,7 +74,7 @@ export function AutoChoice({
           <div onMouseEnter={enter} onMouseLeave={leave}>
             <div className="auto-why">
               <div className="auto-title">
-                <SparkleIcon size={13} className="accent" aria-hidden="true" />
+                <SparkleIcon size={13} weight="bold" aria-hidden="true" />
                 {explanation.title}
               </div>
               <p>{explanation.reason}</p>

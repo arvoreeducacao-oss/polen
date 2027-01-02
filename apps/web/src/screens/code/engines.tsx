@@ -192,7 +192,7 @@ export function CodeModelPicker({
                 : current.connection.label}
             </span>
           ) : null}
-          <CaretDownIcon size={14} />
+          <CaretDownIcon size={12} weight="bold" className="model-caret" />
         </button>
       ) : variant === "engine" ? (
         <button type="button" className="chip" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -224,7 +224,7 @@ export function CodeModelPicker({
             {current ? modelDisplayName(current.option.label, current.option.modelId) : unchosenLabel}
           </span>
           {current ? <span className="src">{current.connection.label}</span> : null}
-          <CaretDownIcon size={14} />
+          <CaretDownIcon size={12} weight="bold" className="model-caret" />
         </button>
       )}
       {open ? (

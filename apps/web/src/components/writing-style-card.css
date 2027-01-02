@@ -23,8 +23,8 @@
   border-radius: 8px;
   display: grid;
   place-items: center;
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--well);
+  color: var(--muted);
 }
 
 .ws-card-title {

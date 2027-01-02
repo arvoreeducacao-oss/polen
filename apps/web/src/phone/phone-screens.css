@@ -421,9 +421,8 @@
 
 .ph-screen .search-hit,
 .ph-layer .search-hit {
-  padding: 0;
-  background: none;
   color: var(--ph-action-text);
+  font-weight: inherit;
 }
 
 .ph-kind svg {

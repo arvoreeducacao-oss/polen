@@ -735,11 +735,6 @@
   color: var(--type-board-ink);
 }
 
-.files-type.conversation {
-  background: var(--accent-soft);
-  color: var(--accent-text);
-}
-
 .files-type.page {
   background: var(--type-page-soft);
   color: var(--type-page-ink);
@@ -1780,13 +1775,6 @@ a.files-tree-row.on:hover {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.files-two .search-hit {
-  background: var(--accent-soft);
-  color: inherit;
-  border-radius: 4px;
-  padding: 0 2px;
 }
 
 .files-where {

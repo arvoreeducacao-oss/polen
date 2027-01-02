@@ -41,12 +41,15 @@ function render(path: string, conversations: Conversation[] | null, locale: Loca
 const chatsPath = "/search?kind=conversation";
 
 describe("the chats screen before the person types", () => {
-  it("lists the chats in the order they came, with a link and the pin", () => {
+  it("lists the pinned chats first, then the others by date, with a link and the pin", () => {
     const html = render(chatsPath, [chat("chat_1", "Welcome visit", true), chat("chat_2", "Budget review")]);
     expect(html).toContain('href="/c/chat_1"');
     expect(html).toContain('href="/c/chat_2"');
     expect(html.indexOf("Welcome visit")).toBeLessThan(html.indexOf("Budget review"));
     expect(html.match(/aria-label="Pinned"/g)).toHaveLength(1);
+    expect(html.indexOf(">Pinned</h2>")).toBeLessThan(html.indexOf("Welcome visit"));
+    expect(html.match(/<h2/g)).toHaveLength(2);
+    expect(html.lastIndexOf("<h2")).toBeGreaterThan(html.indexOf("Welcome visit"));
     expect(html).not.toContain("Type to search");
   });
 
@@ -56,14 +59,24 @@ describe("the chats screen before the person types", () => {
     expect(html.match(/aria-haspopup="menu"/g)).toHaveLength(2);
   });
 
+  it("gives every group of rows a named list", () => {
+    const html = render(chatsPath, [chat("chat_1", "Welcome visit", true), chat("chat_2", "Budget review")]);
+    const names = [...html.matchAll(/role="list" aria-labelledby="([^"]+)"/g)].map((match) => match[1]);
+    expect(names).toHaveLength(2);
+    for (const name of names) expect(html).toContain(`<h2 id="${name}"`);
+    expect(html.match(/role="listitem"/g)).toHaveLength(2);
+  });
+
   it("says there are no chats yet and how to start one", () => {
     const html = render(chatsPath, [], "pt-BR");
     expect(html).toContain("Nenhuma conversa ainda");
     expect(html).toContain("“Nova conversa”");
   });
 
-  it("shows the loading state while the chats arrive", () => {
-    expect(render(chatsPath, null)).toContain("loading-state");
+  it("shows the shape of the rows while the chats arrive", () => {
+    const html = render(chatsPath, null);
+    expect(html).toContain("search-row skeleton-row");
+    expect(html).toContain("Loading");
   });
 
   it("points to the search only when the list is full", () => {
@@ -72,9 +85,17 @@ describe("the chats screen before the person types", () => {
     expect(render(chatsPath, full.slice(1))).not.toContain("Search to find older ones");
   });
 
-  it("keeps the typing hint on the search screen", () => {
+  it("shows what is recent on the search screen, and how to search when nothing is", () => {
     const html = render("/search", [chat("chat_1", "Welcome visit")]);
-    expect(html).toContain("Type to search");
-    expect(html).not.toContain("Welcome visit");
+    expect(html).toContain('href="/c/chat_1"');
+    expect(html).not.toContain("Type to search");
+    expect(render("/search", [])).toContain("Type to search");
+  });
+
+  it("says which keys move through the list", () => {
+    const html = render("/search", []);
+    expect(html).toContain("choose");
+    expect(html).toContain("open");
+    expect(html).toContain("clear");
   });
 });
