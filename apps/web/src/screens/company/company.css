@@ -340,6 +340,10 @@
   grid-template-columns: minmax(0, 1.2fr) 120px 120px minmax(0, 1fr) 40px;
 }
 
+.co-matrix-skeleton {
+  grid-template-columns: minmax(180px, 1.4fr) 150px repeat(2, minmax(72px, 1fr)) 36px;
+}
+
 .ai-tasks-grid {
   grid-template-columns: minmax(0, 1fr) 200px minmax(0, 320px);
 }

@@ -15,6 +15,7 @@ import { useCompanyConnections, useCompanyMe, useGroups } from "./queries.ts";
 import { SetupGuide } from "./setup-guide.tsx";
 import { RowMenu } from "./ui.tsx";
 import "./company.css";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 function ConnectionRow({
   connection,
@@ -143,27 +144,6 @@ function ConnectionsHelp({ company }: { company: string }) {
   );
 }
 
-function ConnectionsSkeleton() {
-  const { t } = useI18n();
-  return (
-    <div className="card co-table" role="status">
-      <span className="sr-only">{t("common.loading")}</span>
-      {["44%", "38%", "50%"].map((width, index) => (
-        <div key={index} className="co-row connections-grid" aria-hidden="true">
-          <div className="co-who">
-            <span className="co-logo skeleton" />
-            <span className="skeleton" style={{ width }} />
-          </div>
-          <span className="skeleton" style={{ width: "60%" }} />
-          <span className="skeleton" style={{ width: 48, justifySelf: "end" }} />
-          <span className="skeleton" style={{ width: 64 }} />
-          <span />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export function ConnectionsScreen() {
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -193,7 +173,10 @@ export function ConnectionsScreen() {
       <div className="co-page">
         <SetupGuide />
         {connections.isLoading ? (
-          <ConnectionsSkeleton />
+          <>
+            <p className="sub2 co-intro">{t("company.connections.intro", { company })}</p>
+            <TableSkeleton grid="connections-grid" columns={5} rows={3} lead="logo" actions />
+          </>
         ) : connections.error || !connections.data ? (
           <ErrorState error={connections.error} onRetry={() => void connections.refetch()} />
         ) : empty ? (

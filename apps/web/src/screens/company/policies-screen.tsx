@@ -12,7 +12,7 @@ import {
 import type { MessageKey } from "@polen/shared/i18n";
 import { SelectMenu } from "../../components/select-menu.tsx";
 import { SettingOptions, SettingRow, SettingSection, SettingSwitch } from "../../components/setting-row.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { SettingsPage } from "../personalize/settings-layout.tsx";
@@ -20,6 +20,7 @@ import { companyApi, companyKeys } from "./api.ts";
 import { retentionChoices, retentionValue, toggleAgent, wherePlaces } from "./policies.ts";
 import { useCompanyMe, usePolicies } from "./queries.ts";
 import "./company.css";
+import { SectionsSkeleton } from "../personalize/settings-skeletons.tsx";
 
 const askRows: { key: keyof CompanyPolicies["alwaysAsk"]; label: MessageKey }[] = [
   { key: "publishCode", label: "company.policies.askPublish" },
@@ -283,7 +284,7 @@ export function PoliciesScreen() {
     >
       <div className="co-page">
         {view.isLoading ? (
-          <Loading />
+          <SectionsSkeleton sections={[3, 4, 3]} />
         ) : view.error || !view.data ? (
           <ErrorState error={view.error} onRetry={() => void view.refetch()} />
         ) : (

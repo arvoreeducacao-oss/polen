@@ -1,7 +1,7 @@
 import { CheckCircleIcon, CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { SettingRow, SettingSection } from "../../components/setting-row.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import type { Preferences } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { usePreferences, useSavePreferences } from "../../lib/queries.ts";
@@ -12,6 +12,7 @@ import { nameLimit, useGeneralOptions } from "./general-options.ts";
 import { SettingsPage } from "./settings-layout.tsx";
 import { CommandGrantsSection } from "./command-grants.tsx";
 import { AllowEverythingSection } from "./allow-everything.tsx";
+import { SectionsSkeleton } from "./settings-skeletons.tsx";
 
 function NameField({ initial }: { initial: string }) {
   const { t } = useI18n();
@@ -147,7 +148,7 @@ export function GeneralScreen() {
   return (
     <SettingsPage title={t("settings.general")}>
       {preferences.isLoading ? (
-        <Loading />
+        <SectionsSkeleton sections={[4]} firstTitled={false} control="choice" />
       ) : preferences.error || !preferences.data ? (
         <ErrorState error={preferences.error} onRetry={() => void preferences.refetch()} />
       ) : phone ? (

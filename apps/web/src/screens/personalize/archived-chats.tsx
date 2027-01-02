@@ -2,9 +2,10 @@ import { ArchiveIcon, ArrowCounterClockwiseIcon, TrashIcon } from "@phosphor-ico
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../components/states.tsx";
 import { api } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
+import { SettingRowsSkeleton } from "../../components/row-skeletons.tsx";
 
 const archivedKey = ["conversations", "archived"] as const;
 
@@ -75,7 +76,9 @@ export function ArchivedChats() {
         <h2 className="h2">{t("data.archivedTitle")}</h2>
       </div>
       {archived.isLoading ? (
-        <Loading />
+        <div className="card set-list">
+          <SettingRowsSkeleton rows={3} control="button" />
+        </div>
       ) : archived.error || !archived.data ? (
         <ErrorState error={archived.error} onRetry={() => void archived.refetch()} />
       ) : archived.data.length === 0 ? (

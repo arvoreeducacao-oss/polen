@@ -25,6 +25,7 @@ import { useCompanyMe, useGroups, usePeople } from "./queries.ts";
 import { SetupGuide } from "./setup-guide.tsx";
 import { Dialog, RowMenu } from "./ui.tsx";
 import "./company.css";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 function RoleTag({ person }: { person: CompanyPersonRow }) {
   const { t } = useI18n();
@@ -256,26 +257,6 @@ function PersonRow({
   );
 }
 
-function TableSkeleton({ grid, columns }: { grid: string; columns: number }) {
-  const { t } = useI18n();
-  return (
-    <div className="card co-table" role="status">
-      <span className="sr-only">{t("common.loading")}</span>
-      {["62%", "48%", "70%", "54%", "66%"].map((width, row) => (
-        <div key={row} className={`co-row ${grid}`} aria-hidden="true">
-          <div className="co-who">
-            <span className="av co-av skeleton" />
-            <span className="skeleton" style={{ width }} />
-          </div>
-          {Array.from({ length: columns - 1 }, (_, column) => (
-            <span key={column} className="skeleton" style={{ width: column === 0 ? "70%" : 44 }} />
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function PeopleTable({
   filter,
   company,
@@ -290,7 +271,7 @@ function PeopleTable({
   const { t } = useI18n();
   const people = usePeople(filter);
   const [failure, setFailure] = useState<Failure | null>(null);
-  if (people.isLoading) return <TableSkeleton grid="people-grid" columns={6} />;
+  if (people.isLoading) return <TableSkeleton grid="people-grid" columns={7} rows={6} lead="person" actions />;
   if (people.error || !people.data) return <ErrorState error={people.error} onRetry={() => void people.refetch()} />;
   const rows = people.data.people;
   if (rows.length === 0)
@@ -443,7 +424,7 @@ export function PeopleScreen() {
         {tab === "people" ? (
           <PeopleTable filter={filter} company={company} warnAt={warnAt} selfId={me.data?.person.id ?? null} />
         ) : groups.isLoading ? (
-          <TableSkeleton grid="groups-grid" columns={3} />
+          <TableSkeleton grid="groups-grid" columns={4} actions />
         ) : groups.error || !groups.data ? (
           <ErrorState error={groups.error} onRetry={() => void groups.refetch()} />
         ) : (

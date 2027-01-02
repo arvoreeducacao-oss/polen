@@ -25,7 +25,7 @@ import type { MessageKey } from "@polen/shared/i18n";
 import { formatBytes } from "../../components/attachment-refusals.tsx";
 import { HelpTip } from "../../components/help-tip.tsx";
 import { SelectMenu } from "../../components/select-menu.tsx";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { ConnectorLogo } from "../personalize/connectors/connector-logo.tsx";
@@ -47,6 +47,7 @@ import {
 } from "./skill-package.ts";
 import { Dialog, RowMenu } from "./ui.tsx";
 import "./company.css";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 const writesText: Record<CompanyConnectorWrites, MessageKey> = {
   ask: "company.allowed.writesAsk",
@@ -603,7 +604,7 @@ export function AllowedScreen() {
       <div className="co-page">
         <ManagedConnectorsSection />
         {connectors.isLoading ? (
-          <Loading />
+          <TableSkeleton grid="allowed-grid" columns={4} lead="logo" actions />
         ) : connectors.error || !connectors.data ? (
           <ErrorState error={connectors.error} onRetry={() => void connectors.refetch()} />
         ) : (
@@ -638,7 +639,7 @@ export function AllowedScreen() {
           </button>
         </div>
         {skills.isLoading ? (
-          <Loading />
+          <TableSkeleton grid="co-own-skills" columns={1} head={false} />
         ) : skills.error || !skills.data ? (
           <ErrorState error={skills.error} onRetry={() => void skills.refetch()} />
         ) : (

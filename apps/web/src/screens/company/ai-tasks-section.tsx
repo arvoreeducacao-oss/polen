@@ -4,11 +4,12 @@ import { autoKindKey, type CompanyModelRule, type ModelTier, type TaskKind } fro
 import type { MessageKey } from "@polen/shared/i18n";
 import { HelpTip } from "../../components/help-tip.tsx";
 import { SelectMenu, type SelectGroup } from "../../components/select-menu.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { aiTaskRows, automaticChoice, chatModelGroups, choiceModel } from "./ai-tasks.ts";
 import { companyApi, companyKeys } from "./api.ts";
 import { useAiTasks, useCompanyConnections } from "./queries.ts";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 const tierText: Record<ModelTier, MessageKey> = {
   capable: "company.aiTasks.tier.capable",
@@ -53,7 +54,7 @@ export function AiTasksSection({ rules, company }: { rules: readonly CompanyMode
       </div>
       <p className="sub2">{t("company.aiTasks.help")}</p>
       {tasks.isLoading ? (
-        <Loading />
+        <TableSkeleton grid="ai-tasks-grid" columns={3} rows={5} />
       ) : tasks.error || !tasks.data ? (
         <ErrorState error={tasks.error} onRetry={() => void tasks.refetch()} />
       ) : modelGroups.length === 0 ? (

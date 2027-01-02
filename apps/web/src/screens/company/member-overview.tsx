@@ -5,7 +5,7 @@ import type { MessageKey } from "@polen/shared/i18n";
 import { ProviderLogo } from "../../components/brand.tsx";
 import { HelpTip } from "../../components/help-tip.tsx";
 import { SettingRow, SettingSection } from "../../components/setting-row.tsx";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { SettingsPage } from "../personalize/settings-layout.tsx";
 import { formatCompanyDay } from "./format.ts";
@@ -13,6 +13,7 @@ import { useMoney } from "./money.ts";
 import { useCompanyMe } from "./queries.ts";
 import { sharePercent } from "./usage.ts";
 import "./company.css";
+import { SectionsSkeleton } from "../personalize/settings-skeletons.tsx";
 
 function LimitRow({ company }: { company: MyCompany }) {
   const { t, locale } = useI18n();
@@ -214,7 +215,7 @@ export function CompanyOverviewScreen() {
     >
       <div className="co-page">
         {me.isLoading ? (
-          <Loading />
+          <SectionsSkeleton sections={[3, 4]} />
         ) : me.error ? (
           <ErrorState error={me.error} onRetry={() => void me.refetch()} />
         ) : !me.data ? (
