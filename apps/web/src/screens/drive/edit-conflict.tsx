@@ -1,4 +1,4 @@
-import { WarningCircleIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import type { ArtifactSummary, DriveEdit, DriveEditChoice } from "@polen/shared";

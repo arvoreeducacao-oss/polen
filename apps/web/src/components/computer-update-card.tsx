@@ -1,4 +1,5 @@
-import { ArrowCircleUpIcon, CircleNotchIcon, XIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowCircleUpIcon } from "./icons.tsx";
 import { useComputerUpdate } from "../lib/computer-update.ts";
 import { useI18n } from "../lib/i18n.tsx";
 import "../screens/desktop-release/desktop-release.css";

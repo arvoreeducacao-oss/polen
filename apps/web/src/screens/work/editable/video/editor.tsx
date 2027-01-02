@@ -14,7 +14,8 @@ import {
   type VideoScene,
 } from "@polen/shared";
 import type { LiveRoomSnapshot } from "@polen/shared/live-room";
-import { ArrowUUpLeftIcon, ChatCircleIcon, CursorTextIcon, SparkleIcon } from "@phosphor-icons/react";
+import { ArrowUUpLeftIcon } from "@phosphor-icons/react";
+import { ChatCircleIcon, CursorTextIcon, SparkleIcon } from "../../../../components/icons.tsx";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { prefersReducedMotion } from "../../../../components/motion.tsx";
 import { useI18n } from "../../../../lib/i18n.tsx";

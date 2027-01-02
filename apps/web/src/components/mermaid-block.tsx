@@ -1,4 +1,5 @@
-import { CheckIcon, CodeIcon, CopyIcon, TreeStructureIcon } from "@phosphor-icons/react";
+import { CheckIcon } from "@phosphor-icons/react";
+import { CodeIcon, CopyIcon, TreeStructureIcon } from "./icons.tsx";
 import { useEffect, useState } from "react";
 import { useI18n } from "../lib/i18n.tsx";
 import {

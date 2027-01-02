@@ -1,4 +1,4 @@
-import { LaptopIcon } from "@phosphor-icons/react";
+import { LaptopIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { EmptyState } from "../../components/states.tsx";
 import { request } from "../../lib/api.ts";

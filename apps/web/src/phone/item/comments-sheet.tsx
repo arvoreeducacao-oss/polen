@@ -1,4 +1,5 @@
-import { ChatCenteredTextIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { ChatCircleTextIcon, SearchIcon } from "../../components/icons.tsx";
 import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -215,9 +216,7 @@ function Conversations({
       <div ref={body} className="ph-sheet-body">
         {lists.open.length + lists.resolved.length === 0 ? (
           <PhoneBlank
-            icon={
-              query ? <MagnifyingGlassIcon size={30} weight="bold" /> : <ChatCenteredTextIcon size={30} weight="bold" />
-            }
+            icon={query ? <SearchIcon size={30} weight="bold" /> : <ChatCircleTextIcon size={30} weight="bold" />}
             title={t(emptyText(), { query })}
           >
             {query ? (

@@ -1,4 +1,4 @@
-import { ArrowClockwiseIcon, CloudSlashIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, CloudSlashIcon } from "../../components/icons.tsx";
 import { Link } from "react-router";
 import type { DriveItem, DriveMe } from "@polen/shared";
 import { Loading } from "../../components/states.tsx";

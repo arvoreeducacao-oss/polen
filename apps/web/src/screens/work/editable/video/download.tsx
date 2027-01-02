@@ -1,4 +1,5 @@
-import { DownloadSimpleIcon, FilmStripIcon, GifIcon, SparkleIcon } from "@phosphor-icons/react";
+import { GifIcon } from "@phosphor-icons/react";
+import { DownloadSimpleIcon, FilmStripIcon, SparkleIcon } from "../../../../components/icons.tsx";
 import { parseEditableContent, videoSpec, type VideoRenderFormat } from "@polen/shared";
 import { useMemo, useState } from "react";
 import { insideApp } from "../../../../lib/give-file.ts";

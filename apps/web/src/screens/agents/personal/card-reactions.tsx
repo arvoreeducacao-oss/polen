@@ -1,4 +1,5 @@
-import { ClockIcon, ThumbsUpIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { ClockIcon, ThumbsUpIcon } from "../../../components/icons.tsx";
 import { useEffect, useRef, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { AgentCardReaction } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

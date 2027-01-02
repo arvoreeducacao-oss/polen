@@ -1,4 +1,4 @@
-import { WarningIcon } from "@phosphor-icons/react";
+import { WarningIcon } from "../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import type { AllowEverything, AllowEverythingCompany, CompanyAlwaysAsk } from "@polen/shared";

@@ -1,5 +1,5 @@
-import { CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react";
-import { ComposeIcon } from "../../../../components/icons.tsx";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { ComposeIcon, WarningCircleIcon } from "../../../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 import type { ArtifactSummary } from "@polen/shared";

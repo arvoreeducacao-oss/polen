@@ -1,5 +1,5 @@
-import { CircleNotchIcon, PlugsConnectedIcon, SparkleIcon, WarningCircleIcon } from "@phosphor-icons/react";
-import { PictureIcon } from "../../../components/icons.tsx";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { PictureIcon, PlugIcon, SparkleIcon, WarningCircleIcon } from "../../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -89,7 +89,7 @@ export function ImageScreen() {
         <EmptyState icon={<PictureIcon size={26} />} title={t("work.image.empty")}>
           <p className="sub2">{t("work.image.emptyHelp")}</p>
           <Link className="btn p" to="/connect">
-            <PlugsConnectedIcon size={15} />
+            <PlugIcon size={15} />
             {t("work.image.connect")}
           </Link>
         </EmptyState>

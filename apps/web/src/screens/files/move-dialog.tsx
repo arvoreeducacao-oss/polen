@@ -1,6 +1,6 @@
 import "../../components/move-to-project.css";
-import { CheckIcon, FolderSimpleStarIcon, HardDrivesIcon, XIcon } from "@phosphor-icons/react";
-import { SearchIcon } from "../../components/icons.tsx";
+import { CheckIcon, XIcon } from "@phosphor-icons/react";
+import { FolderStarIcon, HardDrivesIcon, SearchIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
@@ -95,7 +95,7 @@ export function MoveToProjectDialog({
           <div className="lib-move-empty">
             <p className="sub2">{t("files.move.noProjects")}</p>
             <Link className="btn sm" to="/projects" onClick={onClose}>
-              <FolderSimpleStarIcon size={14} />
+              <FolderStarIcon size={14} />
               {t("files.move.createProject")}
             </Link>
           </div>
@@ -126,7 +126,7 @@ export function MoveToProjectDialog({
                     className={`lib-move-row${selected ? " on" : ""}`}
                     onClick={() => setChosen(project.id)}
                   >
-                    <FolderSimpleStarIcon size={16} className="lib-move-icon" />
+                    <FolderStarIcon size={16} className="lib-move-icon" />
                     <span className="lib-move-name">{project.name}</span>
                     <span className="lib-move-count num">
                       {isHere ? t("files.move.current") : plural("files.move.files", project.fileCount)}

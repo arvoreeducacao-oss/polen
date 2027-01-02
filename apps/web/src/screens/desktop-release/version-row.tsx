@@ -1,4 +1,4 @@
-import { DownloadSimpleIcon } from "@phosphor-icons/react";
+import { DownloadSimpleIcon } from "../../components/icons.tsx";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 import { SettingRow } from "../../components/setting-row.tsx";

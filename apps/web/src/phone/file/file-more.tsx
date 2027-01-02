@@ -1,15 +1,15 @@
+import { CheckIcon } from "@phosphor-icons/react";
 import {
   ArrowSquareOutIcon,
-  CheckIcon,
   ClockCounterClockwiseIcon,
   CodeIcon,
+  ComposeIcon,
   CopyIcon,
   DownloadSimpleIcon,
   EyeIcon,
   GitDiffIcon,
-  NotePencilIcon,
   TerminalWindowIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useRef } from "react";
 import { flushSync } from "react-dom";
 import { useNavigate } from "react-router";
@@ -76,7 +76,7 @@ function DocumentRow({
   const make = useMakeDocument(artifact, version);
   return (
     <OpenRow
-      icon={NotePencilIcon}
+      icon={ComposeIcon}
       label={t("work.document.make")}
       line={make.isError ? t("work.document.makeFailed") : make.isPending ? t("phoneScreens.file.making") : null}
       acts

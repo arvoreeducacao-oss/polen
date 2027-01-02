@@ -1,4 +1,5 @@
-import { BookOpenTextIcon, CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
+import { BookOpenIcon } from "../../components/icons.tsx";
 import { useId, useState } from "react";
 import { useI18n } from "../../lib/i18n.tsx";
 import { Dialog, RowMenu } from "../company/ui.tsx";
@@ -58,7 +59,7 @@ function AddSkillDialog({ agent, onClose }: { agent: AgentView; onClose: () => v
                 onChange={() => setPicked(skill.id)}
               />
               <span className="ag-logo">
-                <BookOpenTextIcon size={15} />
+                <BookOpenIcon size={15} />
               </span>
               <span className="co-two ag-grow">
                 {skill.name}
@@ -117,7 +118,7 @@ export function SkillsSection({ agent, canEdit }: { agent: AgentView; canEdit: b
           agent.skills.map((skill) => (
             <div key={skill.id} className="ag-line ag-line-skill">
               <span className="ag-line-icon" aria-hidden="true">
-                <BookOpenTextIcon size={16} />
+                <BookOpenIcon size={16} />
               </span>
               <span className="ag-line-text">
                 <span className="ag-line-title">{skill.name}</span>

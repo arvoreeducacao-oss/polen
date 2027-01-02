@@ -1,11 +1,11 @@
+import { CircleNotchIcon } from "@phosphor-icons/react";
 import {
-  ArrowsInIcon,
-  ArrowsOutIcon,
-  CircleNotchIcon,
+  AppsIcon,
+  ArrowsInSimpleIcon,
+  ArrowsOutSimpleIcon,
   HourglassMediumIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { AppsIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -117,7 +117,7 @@ function CardHead({ app, mode, onToggle }: { app: McpAppRef; mode?: McpAppDispla
       <span className="mcp-app-server">{t("mcpApp.serverApp", { server: app.connectorName })}</span>
       {onToggle ? (
         <button type="button" className="ib mcp-app-grow" aria-label={label} title={label} onClick={onToggle}>
-          {mode === "fullscreen" ? <ArrowsInIcon size={16} /> : <ArrowsOutIcon size={16} />}
+          {mode === "fullscreen" ? <ArrowsInSimpleIcon size={16} /> : <ArrowsOutSimpleIcon size={16} />}
         </button>
       ) : null}
     </div>

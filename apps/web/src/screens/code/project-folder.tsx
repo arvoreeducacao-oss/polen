@@ -1,5 +1,4 @@
-import { FolderSimpleMinusIcon, GitBranchIcon } from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+import { FolderIcon, FolderMinusIcon, GitBranchIcon } from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import type { CodeFolder, ProjectFolder } from "@polen/shared";
@@ -191,7 +190,7 @@ export function ProjectFolderCard({ projectId }: { projectId: string }) {
           <div className={`row code-project-folder-row${data.missing ? " missing" : ""}`} title={data.path}>
             <span className="code-project-folder-icon" aria-hidden="true">
               {data.missing ? (
-                <FolderSimpleMinusIcon size={16} />
+                <FolderMinusIcon size={16} />
               ) : data.isGit ? (
                 <GitBranchIcon size={16} />
               ) : (

@@ -7,14 +7,9 @@ import {
   AlignTopSimpleIcon,
   ArrowDownIcon,
   ArrowUpIcon,
-  ColumnsIcon,
-  CopyIcon,
   EqualsIcon,
   MinusIcon,
-  PaintBucketIcon,
   PlusIcon,
-  RowsIcon,
-  SparkleIcon,
   StackMinusIcon,
   StackPlusIcon,
   TextAaIcon,
@@ -22,9 +17,16 @@ import {
   TextAlignLeftIcon,
   TextAlignRightIcon,
   TextBIcon,
-  TrashIcon,
 } from "@phosphor-icons/react";
-import { PictureIcon } from "../../../components/icons.tsx";
+import {
+  ColumnsIcon,
+  CopyIcon,
+  PaintBucketIcon,
+  PictureIcon,
+  RowsIcon,
+  SparkleIcon,
+  TrashIcon,
+} from "../../../components/icons.tsx";
 import type { DeckAlignEdge, DeckElement, DeckElementPatch } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import type { CSSProperties, ReactNode } from "react";

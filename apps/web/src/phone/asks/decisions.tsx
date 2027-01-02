@@ -1,4 +1,4 @@
-import { CheckCircleIcon, XCircleIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, XCircleIcon } from "../../components/icons.tsx";
 import type { Approval, Message } from "@polen/shared";
 import { approvalHeading, asksPermission } from "../../components/approval-card.tsx";
 import { useI18n } from "../../lib/i18n.tsx";

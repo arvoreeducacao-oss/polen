@@ -1,23 +1,22 @@
+import { DotsThreeIcon, FilePdfIcon, XIcon } from "@phosphor-icons/react";
 import {
   AppWindowIcon,
+  ChatIcon,
   CodeIcon,
-  DotsThreeIcon,
   DownloadSimpleIcon,
   EyeIcon,
   FileIcon,
-  FilePdfIcon,
   FileTextIcon,
   FilmStripIcon,
-  FolderSimpleDashedIcon,
+  FolderDashedIcon,
   FrameCornersIcon,
   HardDrivesIcon,
   PenNibIcon,
+  PictureIcon,
   PresentationChartIcon,
   TableIcon,
   TrashIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { ChatIcon, PictureIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState, type AriaRole, type ReactNode } from "react";
 import { Link } from "react-router";
@@ -358,7 +357,7 @@ export function LibraryItemMenu({ item, inDrive }: { item: LibraryItem; inDrive:
               setMoving((current) => ({ open: true, session: current.session + 1 }));
             }}
           >
-            <FolderSimpleDashedIcon size={15} className="menu-icon" />
+            <FolderDashedIcon size={15} className="menu-icon" />
             {t("files.moveTo")}
           </button>
           <DownloadLink item={item} className="menu-row" role="menuitem" onClick={close}>

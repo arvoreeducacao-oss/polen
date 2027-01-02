@@ -1,4 +1,5 @@
-import { ChalkboardSimpleIcon, CircleNotchIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { ChalkboardSimpleIcon } from "./icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router";
 import { useI18n } from "../lib/i18n.tsx";

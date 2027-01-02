@@ -1,5 +1,5 @@
-import { ArrowLeftIcon, CaretRightIcon, LockSimpleIcon, PauseIcon, PlayIcon, XIcon } from "@phosphor-icons/react";
-import { SearchIcon } from "../../../components/icons.tsx";
+import { ArrowLeftIcon, CaretRightIcon, PauseIcon, PlayIcon, XIcon } from "@phosphor-icons/react";
+import { LockSimpleIcon, SearchIcon } from "../../../components/icons.tsx";
 import { useState } from "react";
 import { Link } from "react-router";
 import {

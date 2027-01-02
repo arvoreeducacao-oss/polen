@@ -1,4 +1,4 @@
-import { FoldersIcon } from "@phosphor-icons/react";
+import { FoldersIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { canDo, type DriveItem } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

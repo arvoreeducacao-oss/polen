@@ -6,7 +6,8 @@ import {
   type HtmlDeckSlide,
 } from "@polen/shared";
 import type { LiveRoomSnapshot } from "@polen/shared/live-room";
-import { ArrowUUpLeftIcon, CursorTextIcon, PlayCircleIcon, SparkleIcon, StackIcon } from "@phosphor-icons/react";
+import { ArrowUUpLeftIcon } from "@phosphor-icons/react";
+import { CursorTextIcon, PlayCircleIcon, SparkleIcon, StackIcon } from "../../../../components/icons.tsx";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import {

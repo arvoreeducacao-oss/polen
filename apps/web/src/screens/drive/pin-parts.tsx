@@ -1,4 +1,4 @@
-import { PushPinIcon, PushPinSlashIcon } from "@phosphor-icons/react";
+import { PushPinIcon, PushPinSlashIcon } from "../../components/icons.tsx";
 import { useEffect, useState, type ReactNode } from "react";
 import { maxDrivePins } from "@polen/shared";
 import { ApiError } from "../../lib/api.ts";

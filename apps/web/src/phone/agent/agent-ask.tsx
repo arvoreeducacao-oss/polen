@@ -1,3 +1,4 @@
+import { XIcon, type Icon } from "@phosphor-icons/react";
 import {
   ArrowsClockwiseIcon,
   ArrowsOutSimpleIcon,
@@ -6,14 +7,12 @@ import {
   ClockIcon,
   EnvelopeSimpleIcon,
   HandIcon,
-  LinkSimpleIcon,
+  LinkIcon,
   PencilSimpleIcon,
   ProhibitIcon,
   ThumbsUpIcon,
   WarningCircleIcon,
-  XIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { isOutsideReads, type AgentCardReaction, type AgentSource, type Approval } from "@polen/shared";
@@ -269,7 +268,7 @@ function ReviewBody({
       ) : null}
       {from ? (
         <p className="ph-review-from">
-          <LinkSimpleIcon size={16} weight="bold" aria-hidden="true" />
+          <LinkIcon size={16} weight="bold" aria-hidden="true" />
           {t("personalAgent.card.from", { source: from })}
         </p>
       ) : null}

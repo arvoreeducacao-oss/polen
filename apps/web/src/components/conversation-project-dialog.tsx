@@ -1,6 +1,6 @@
 import "./move-to-project.css";
-import { CheckIcon, FolderSimplePlusIcon, FolderSimpleStarIcon, XIcon } from "@phosphor-icons/react";
-import { SearchIcon } from "./icons.tsx";
+import { CheckIcon, XIcon } from "@phosphor-icons/react";
+import { FolderPlusIcon, FolderStarIcon, SearchIcon } from "./icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Conversation } from "@polen/shared";
@@ -144,7 +144,7 @@ export function ConversationProjectDialog({
                 setName(newProjectName(query, conversation.title));
               }}
             >
-              <FolderSimplePlusIcon size={16} className="lib-move-icon" />
+              <FolderPlusIcon size={16} className="lib-move-icon" />
               <span className="lib-move-name">{t("chat.move.newProject")}</span>
               {creating ? <CheckIcon size={15} className="accent" /> : null}
             </button>
@@ -177,7 +177,7 @@ export function ConversationProjectDialog({
                   className={`lib-move-row${selected ? " on" : ""}`}
                   onClick={() => setChosen(project.id)}
                 >
-                  <FolderSimpleStarIcon size={16} className="lib-move-icon" />
+                  <FolderStarIcon size={16} className="lib-move-icon" />
                   <span className="lib-move-name">{project.name}</span>
                   {isHere ? <span className="lib-move-count">{t("chat.move.current")}</span> : null}
                   {selected ? <CheckIcon size={15} className="accent" /> : null}

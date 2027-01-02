@@ -1,4 +1,5 @@
-import { ArrowUpIcon, CheckIcon, ImageIcon, MicrophoneIcon, MicrophoneSlashIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowUpIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
+import { MicrophoneIcon, MicrophoneSlashIcon, PictureIcon } from "../../components/icons.tsx";
 import { useId, useRef, useState, type RefObject } from "react";
 import { maxDriveCommentChars, type DriveMentionablePerson } from "@polen/shared";
 import { PersonAvatar } from "../../components/person-avatar.tsx";
@@ -197,7 +198,7 @@ export function CommentField({
                   pictures.current?.click();
                 }}
               >
-                <ImageIcon size={22} weight="bold" aria-hidden="true" />
+                <PictureIcon size={22} weight="bold" aria-hidden="true" />
               </button>
             </>
           ) : null}

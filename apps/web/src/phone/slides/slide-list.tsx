@@ -1,18 +1,14 @@
+import { ArrowDownIcon, ArrowUpIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  ChatCenteredTextIcon,
   ChatCircleTextIcon,
   CopyIcon,
   CursorClickIcon,
-  ImageIcon,
   PencilSimpleIcon,
-  PlusIcon,
+  PictureIcon,
   SparkleIcon,
   StackIcon,
   TrashIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useEffect, useRef, useState } from "react";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -80,7 +76,7 @@ function SlideRow({
         <ThumbPeople people={here} />
         {count > 0 ? (
           <span className="ph-slide-talk num" aria-hidden="true">
-            <ChatCenteredTextIcon size={14} weight="bold" />
+            <ChatCircleTextIcon size={14} weight="bold" />
             {number(count)}
           </span>
         ) : null}
@@ -164,7 +160,7 @@ export function SlideList(props: SlideListProps) {
         ? [
             {
               id: "comment",
-              icon: ChatCenteredTextIcon,
+              icon: ChatCircleTextIcon,
               label: t("phoneScreens.slides.comment"),
               onSelect: () => {
                 onSeen(index);
@@ -195,7 +191,7 @@ export function SlideList(props: SlideListProps) {
     <div className="ph-slides">
       {notes ? (
         <div className="ph-notice" role="status">
-          <ImageIcon size={20} weight="bold" aria-hidden="true" />
+          <PictureIcon size={20} weight="bold" aria-hidden="true" />
           <span className="ph-grow">
             {notes.text}{" "}
             <span className="num">

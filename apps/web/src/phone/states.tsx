@@ -1,4 +1,4 @@
-import { CloudWarningIcon } from "@phosphor-icons/react";
+import { CloudWarningIcon } from "../components/icons.tsx";
 import type { ReactNode } from "react";
 import { ComputerUnavailable } from "../components/computer-status.tsx";
 import { ApiError } from "../lib/api.ts";

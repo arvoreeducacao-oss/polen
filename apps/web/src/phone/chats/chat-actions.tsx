@@ -2,12 +2,12 @@ import {
   ArchiveIcon,
   ArrowCounterClockwiseIcon,
   ExportIcon,
-  FolderSimplePlusIcon,
+  FolderPlusIcon,
   PencilSimpleIcon,
   PushPinIcon,
   PushPinSlashIcon,
   TrashIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Conversation, ListedConversation } from "@polen/shared";
@@ -258,7 +258,7 @@ export function useChatActions(): {
       ? [
           {
             id: "move",
-            icon: FolderSimplePlusIcon,
+            icon: FolderPlusIcon,
             label: t("chat.menu.moveToProject"),
             onSelect: () => setStep({ kind: "move", chat }),
           },

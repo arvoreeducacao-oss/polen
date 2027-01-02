@@ -1,13 +1,12 @@
+import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import {
   BuildingsIcon,
-  CheckIcon,
   LinkIcon,
   LockSimpleIcon,
   UserPlusIcon,
   UsersThreeIcon,
   WarningCircleIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router";
 import type {

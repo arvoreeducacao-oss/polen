@@ -1,4 +1,4 @@
-import { FileDashedIcon, LockSimpleIcon } from "@phosphor-icons/react";
+import { FileDashedIcon, LockSimpleIcon } from "../../components/icons.tsx";
 import { useEffect } from "react";
 import { Link } from "react-router";
 import type { DriveRole } from "@polen/shared";

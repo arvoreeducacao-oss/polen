@@ -1,4 +1,5 @@
-import { CircleNotchIcon, PlugsIcon, PlusIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlugIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import type {
@@ -381,7 +382,7 @@ export function AgentConnectorsScreen() {
   else if (managed.error) body = <ErrorState error={managed.error} onRetry={() => void managed.refetch()} />;
   else if (linked.length === 0)
     body = (
-      <EmptyState icon={<PlugsIcon size={26} />} title={t("agents.connectors.empty")}>
+      <EmptyState icon={<PlugIcon size={26} />} title={t("agents.connectors.empty")}>
         <p className="sub2">{t("agents.connectors.emptyHelp")}</p>
         <button className="btn p" onClick={() => setAdding(true)}>
           <PlusIcon size={15} />

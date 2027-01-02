@@ -1,4 +1,4 @@
-import { CopyIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import { CopyIcon, PencilSimpleIcon } from "../../components/icons.tsx";
 import { useState, type FormEvent, type ReactNode } from "react";
 import type { Message, MessageVersions } from "@polen/shared";
 import { UserMessage } from "../../components/message-view.tsx";

@@ -1,15 +1,4 @@
-import {
-  BrainIcon,
-  CameraIcon,
-  ColumnsIcon,
-  CubeIcon,
-  FileTextIcon,
-  GlobeSimpleIcon,
-  ImagesIcon,
-  LightningIcon,
-  MicrophoneIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+import { type Icon } from "@phosphor-icons/react";
 import { isAuto, modelDisplayName, thinkingLevelKey } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { microphoneName } from "../../components/microphone-picker.tsx";
@@ -20,7 +9,20 @@ import { useI18n } from "../../lib/i18n.tsx";
 import { useModels } from "../../lib/queries.ts";
 import { useMicrophones } from "../../lib/use-microphones.ts";
 import { useFolderAvailability, type FolderChoice } from "../../screens/code/folder-attach.tsx";
-import { FolderIcon, ProjectsIcon, ResearchIcon } from "../../components/icons.tsx";
+import {
+  BrainIcon,
+  CameraIcon,
+  ColumnsIcon,
+  CubeIcon,
+  FileTextIcon,
+  FolderIcon,
+  GlobeIcon,
+  LightningIcon,
+  MicrophoneIcon,
+  PictureIcon,
+  ProjectsIcon,
+  ResearchIcon,
+} from "../../components/icons.tsx";
 import { OpenRow, SwitchRow } from "../rows.tsx";
 import { useSheetPages } from "../sheet-pages.tsx";
 import { Sheet } from "../sheet.tsx";
@@ -65,7 +67,7 @@ const pageTitles: Record<Page, MessageKey> = {
 
 const sources: { id: FileSource; icon: Icon; label: MessageKey }[] = [
   { id: "camera", icon: CameraIcon, label: "phoneScreens.add.camera" },
-  { id: "photos", icon: ImagesIcon, label: "phoneScreens.add.photos" },
+  { id: "photos", icon: PictureIcon, label: "phoneScreens.add.photos" },
   { id: "files", icon: FileTextIcon, label: "phoneScreens.add.files" },
 ];
 
@@ -185,7 +187,7 @@ export function AddSheet({
               {hideTools ? null : (
                 <>
                   <SwitchRow
-                    icon={GlobeSimpleIcon}
+                    icon={GlobeIcon}
                     label={t("composer.webSearch")}
                     on={draft.tools.webSearch}
                     onChange={() => draft.setTools((tools) => ({ ...tools, webSearch: !tools.webSearch }))}

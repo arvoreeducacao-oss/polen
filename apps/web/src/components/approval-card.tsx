@@ -1,4 +1,5 @@
-import { BrowserIcon, CheckIcon, HandIcon } from "@phosphor-icons/react";
+import { CheckIcon } from "@phosphor-icons/react";
+import { BrowserIcon, HandIcon } from "./icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { isOutsideReads, userBrowserLinkMessageKey, type Approval, type ApprovalDecision } from "@polen/shared";

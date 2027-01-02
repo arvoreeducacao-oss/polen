@@ -1,4 +1,5 @@
-import { ArrowUpRightIcon, HandPointingIcon, PauseIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, PauseIcon } from "@phosphor-icons/react";
+import { HandPointingIcon, PencilSimpleIcon } from "../../../components/icons.tsx";
 import { useMemo, useState } from "react";
 import type { AgentBrowserSession } from "@polen/shared";
 import { useNavigate } from "react-router";

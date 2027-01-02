@@ -1,4 +1,4 @@
-import { CornersInIcon } from "@phosphor-icons/react";
+import { CornersInIcon } from "../../../../components/icons.tsx";
 import { videoSoundList, type HtmlDeckFrameEvent, type Video } from "@polen/shared";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";

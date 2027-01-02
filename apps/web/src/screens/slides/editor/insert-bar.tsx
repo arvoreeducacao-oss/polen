@@ -1,17 +1,14 @@
 import {
   ArrowRightIcon,
   CaretDownIcon,
-  ChartBarIcon,
   CircleIcon,
   LineSegmentIcon,
   RectangleIcon,
-  ShapesIcon,
   SquareIcon,
-  TableIcon,
   TextTIcon,
   TriangleIcon,
 } from "@phosphor-icons/react";
-import { PictureIcon } from "../../../components/icons.tsx";
+import { ChartBarIcon, PictureIcon, ShapesIcon, TableIcon } from "../../../components/icons.tsx";
 import { deckShapeTypes, type DeckShapeType } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import type { ReactNode } from "react";

@@ -1,19 +1,21 @@
 import type { DesignFrame, HtmlDeckFrameLayer } from "@polen/shared";
 import {
   CaretDownIcon,
-  CursorClickIcon,
-  CursorTextIcon,
-  LinkBreakIcon,
-  LinkSimpleIcon,
   ListBulletsIcon,
-  ShapesIcon,
-  SparkleIcon,
   SquareIcon,
   TextAlignLeftIcon,
   TextboxIcon,
   TextHIcon,
 } from "@phosphor-icons/react";
-import { PictureIcon } from "../../../../components/icons.tsx";
+import {
+  CursorClickIcon,
+  CursorTextIcon,
+  LinkBreakIcon,
+  LinkIcon,
+  PictureIcon,
+  ShapesIcon,
+  SparkleIcon,
+} from "../../../../components/icons.tsx";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import type { CanvasSize } from "./canvas-math.ts";
@@ -63,7 +65,7 @@ function LinkMenu({
         title={target ? t("design.linkedTo", { name: target.name }) : t("design.linkTo")}
         onClick={() => setOpen((value) => !value)}
       >
-        <LinkSimpleIcon size={14} />
+        <LinkIcon size={14} />
         <span className="design-element-link-name">{target ? target.name : t("design.linkTo")}</span>
         <CaretDownIcon size={11} />
       </button>
@@ -206,7 +208,7 @@ export function LayerList({
             >
               <ElementIcon kind={elementKind(layer.tag)} size={14} />
               <span className="design-layer-name">{layer.label}</span>
-              {layer.link ? <LinkSimpleIcon size={12} className="accent" aria-label={t("design.linkTo")} /> : null}
+              {layer.link ? <LinkIcon size={12} className="accent" aria-label={t("design.linkTo")} /> : null}
             </button>
           </li>
         ))}

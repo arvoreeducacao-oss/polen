@@ -1,4 +1,4 @@
-import { LightningIcon } from "@phosphor-icons/react";
+import { LightningIcon } from "./icons.tsx";
 import { Link } from "react-router";
 import type { MessagePart, SkillPart } from "@polen/shared";
 import { useI18n } from "../lib/i18n.tsx";

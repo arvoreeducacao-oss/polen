@@ -1,11 +1,11 @@
+import { CircleNotchIcon } from "@phosphor-icons/react";
 import {
   ArrowSquareOutIcon,
   CheckCircleIcon,
-  CircleNotchIcon,
   CopyIcon,
   ShieldCheckIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import type { PlanLogin, PlanLoginProvider } from "@polen/shared";

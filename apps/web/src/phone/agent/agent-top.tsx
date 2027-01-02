@@ -1,4 +1,5 @@
-import { CaretRightIcon, WifiSlashIcon } from "@phosphor-icons/react";
+import { CaretRightIcon } from "@phosphor-icons/react";
+import { WifiSlashIcon } from "../../components/icons.tsx";
 import { useEffect, useMemo, useState, type RefObject } from "react";
 import { Link } from "react-router";
 import type { AgentNow, PersonalAgentState } from "@polen/shared";

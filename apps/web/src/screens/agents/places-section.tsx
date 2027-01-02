@@ -1,4 +1,5 @@
-import { CaretDownIcon, ChatCircleDotsIcon, PlusIcon, SlackLogoIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, PlusIcon, SlackLogoIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
+import { ChatCircleDotsIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import type { AgentSlackChannel, AgentSlackChannelMode } from "@polen/shared";
 import { SelectMenu } from "../../components/select-menu.tsx";

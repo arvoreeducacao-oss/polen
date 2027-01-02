@@ -1,4 +1,5 @@
-import { ArrowUpIcon, CircleNotchIcon, PaperclipIcon, PlusIcon, StopIcon } from "@phosphor-icons/react";
+import { ArrowUpIcon, CircleNotchIcon, PlusIcon, StopIcon } from "@phosphor-icons/react";
+import { PaperclipIcon } from "../../components/icons.tsx";
 import {
   forwardRef,
   useEffect,

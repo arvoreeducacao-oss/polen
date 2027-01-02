@@ -1,14 +1,12 @@
+import { CaretDownIcon, CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
 import {
-  CaretDownIcon,
   CheckCircleIcon,
-  CircleNotchIcon,
   FileZipIcon,
+  FolderIcon,
   LightningIcon,
-  PlugsIcon,
-  PlusIcon,
+  PlugIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import {
@@ -611,7 +609,7 @@ export function AllowedScreen() {
           <>
             <RequestsSection />
             {connectors.data.connectors.length === 0 ? (
-              <EmptyState icon={<PlugsIcon size={24} />} title={t("company.allowed.emptyConnectors")} />
+              <EmptyState icon={<PlugIcon size={24} />} title={t("company.allowed.emptyConnectors")} />
             ) : (
               <div className="card co-table" role="table">
                 <div className="co-row co-head allowed-grid" role="row">

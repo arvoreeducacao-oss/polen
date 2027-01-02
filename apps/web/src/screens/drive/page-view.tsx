@@ -1,11 +1,11 @@
+import { XIcon } from "@phosphor-icons/react";
 import {
   ArrowSquareOutIcon,
   BrowsersIcon,
   ClockCounterClockwiseIcon,
   SparkleIcon,
   WarningCircleIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { Fragment, useRef } from "react";
 import {
   DrivePageTab,

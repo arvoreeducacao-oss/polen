@@ -1,5 +1,4 @@
-import { ClockClockwiseIcon } from "@phosphor-icons/react";
-import { TasksIcon } from "../../components/icons.tsx";
+import { ClockClockwiseIcon, TasksIcon } from "../../components/icons.tsx";
 import { useMemo } from "react";
 import { NavLink } from "react-router";
 import { useI18n } from "../../lib/i18n.tsx";

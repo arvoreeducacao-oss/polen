@@ -1,4 +1,5 @@
-import { CheckCircleIcon, CircleNotchIcon, CoinsIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, CoinsIcon, WarningCircleIcon } from "../../../components/icons.tsx";
 import { useState } from "react";
 import { formatUsd, type UsageReport } from "@polen/shared";
 import { HelpTip } from "../../../components/help-tip.tsx";

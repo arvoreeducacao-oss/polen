@@ -1,4 +1,5 @@
-import { CheckIcon, EyeIcon, LockSimpleIcon, type Icon } from "@phosphor-icons/react";
+import { CheckIcon, type Icon } from "@phosphor-icons/react";
+import { EyeIcon, LockSimpleIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import type { DriveItem } from "@polen/shared";

@@ -1,4 +1,5 @@
-import { BrainIcon, CaretDownIcon, SparkleIcon } from "@phosphor-icons/react";
+import { CaretDownIcon } from "@phosphor-icons/react";
+import { BrainIcon, SparkleIcon } from "./icons.tsx";
 import {
   useCallback,
   useEffect,

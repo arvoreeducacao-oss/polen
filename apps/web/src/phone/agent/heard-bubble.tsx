@@ -1,4 +1,5 @@
-import { ArrowBendUpLeftIcon, CopyIcon, SmileyIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowBendUpLeftIcon, XIcon } from "@phosphor-icons/react";
+import { CopyIcon, SmileyIcon } from "../../components/icons.tsx";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { AgentBubble } from "@polen/shared";
 import { EmojiPicker } from "../../components/emoji-picker.tsx";

@@ -1,5 +1,4 @@
-import { ChartBarIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
-import { TemporaryIcon } from "../../components/icons.tsx";
+import { ChartBarIcon, DownloadSimpleIcon, TemporaryIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { CompanyUsage } from "@polen/shared";

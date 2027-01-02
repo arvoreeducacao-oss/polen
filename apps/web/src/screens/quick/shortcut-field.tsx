@@ -1,4 +1,5 @@
-import { CheckCircleIcon, CircleNotchIcon, KeyboardIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, KeyboardIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useEffect, useRef, useState } from "react";
 import { readShortcutKeys, shortcutLabel } from "@polen/shared";
 import { ApiError } from "../../lib/api.ts";

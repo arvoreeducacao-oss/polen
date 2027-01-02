@@ -1,4 +1,4 @@
-import { CheckCircleIcon, CopyIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, CopyIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { SkeletonText } from "../../components/states.tsx";
 import { agentTone, memberInitials, memberName, type AgentView } from "./model.ts";

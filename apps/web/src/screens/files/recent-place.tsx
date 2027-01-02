@@ -1,13 +1,14 @@
+import { DotsThreeIcon } from "@phosphor-icons/react";
 import {
+  AppsIcon,
   BuildingsIcon,
   ClockCounterClockwiseIcon,
-  DotsThreeIcon,
   FileTextIcon,
+  FolderIcon,
   PresentationChartIcon,
   TableIcon,
   UsersIcon,
-} from "@phosphor-icons/react";
-import { AppsIcon, FolderIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { DriveOpened } from "@polen/shared";

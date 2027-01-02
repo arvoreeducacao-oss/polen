@@ -1,4 +1,4 @@
-import { KeyIcon, LockKeyIcon } from "@phosphor-icons/react";
+import { KeyIcon, LockKeyIcon } from "../../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import type { VaultSecret, VaultSecretList } from "@polen/shared";

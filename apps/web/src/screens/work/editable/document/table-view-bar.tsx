@@ -1,13 +1,5 @@
-import {
-  CaretDownIcon,
-  CaretRightIcon,
-  CheckIcon,
-  EyeIcon,
-  FunnelSimpleIcon,
-  PlusIcon,
-  RowsIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { CaretDownIcon, CaretRightIcon, CheckIcon, FunnelSimpleIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { EyeIcon, RowsIcon } from "../../../../components/icons.tsx";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";

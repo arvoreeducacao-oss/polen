@@ -1,4 +1,5 @@
-import { CircleNotchIcon, KeyIcon, SlackLogoIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, SlackLogoIcon } from "@phosphor-icons/react";
+import { KeyIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { PutCompanySlackAppBody, type CompanySlackApp } from "@polen/shared";

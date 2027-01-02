@@ -1,17 +1,16 @@
+import { DotsThreeOutlineIcon, type Icon } from "@phosphor-icons/react";
 import {
   AppWindowIcon,
-  BellSimpleIcon,
+  BellIcon,
   CalculatorIcon,
   CalendarBlankIcon,
   ChartBarIcon,
-  DotsThreeOutlineIcon,
   KanbanIcon,
   KeyboardIcon,
   ListChecksIcon,
   PushPinIcon,
   TimerIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { defaultAppGlyph, type AppGlyph, type AppIcon, type AppPermission, type InstalledApp } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { desktopSystem, keyboardPlatform, type KeyboardPlatform } from "../../lib/keyboard.ts";
@@ -34,7 +33,7 @@ const glyphIcons: Record<AppGlyph, Icon> = {
   timer: TimerIcon,
   "chart-bar": ChartBarIcon,
   calendar: CalendarBlankIcon,
-  bell: BellSimpleIcon,
+  bell: BellIcon,
   kanban: KanbanIcon,
 };
 
@@ -56,7 +55,7 @@ export function AppTile({ icon, size = 36 }: { icon: AppIcon; size?: number }) {
 }
 
 const permissionIcons: Record<AppPermission, Icon> = {
-  notifications: BellSimpleIcon,
+  notifications: BellIcon,
   menu_bar: DotsThreeOutlineIcon,
   global_shortcut: KeyboardIcon,
   always_on_top: PushPinIcon,

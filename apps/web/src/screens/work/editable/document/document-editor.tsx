@@ -20,7 +20,8 @@ import {
   useSelectedBlocks,
   type FilePanelProps,
 } from "@blocknote/react";
-import { ImageSquareIcon, SparkleIcon, WarningCircleIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { PictureIcon, SparkleIcon, WarningCircleIcon } from "../../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -115,7 +116,7 @@ function ReplaceImageButton() {
     <components.FormattingToolbar.Button
       mainTooltip={t("work.document.image.replace")}
       label={t("work.document.image.replace")}
-      icon={<ImageSquareIcon size={16} />}
+      icon={<PictureIcon size={16} />}
       onClick={() => panel.showMenu(block.id)}
     />
   );

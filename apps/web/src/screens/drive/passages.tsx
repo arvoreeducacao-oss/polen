@@ -1,4 +1,4 @@
-import { ChatCenteredTextIcon } from "@phosphor-icons/react";
+import { ChatCircleTextIcon } from "../../components/icons.tsx";
 import {
   createContext,
   useContext,
@@ -225,7 +225,7 @@ function SelectionButton({ container, onComment }: SelectionCommentProps) {
         setPending(null);
       }}
     >
-      <ChatCenteredTextIcon size={14} />
+      <ChatCircleTextIcon size={14} />
       {t("drive.comments.onSelection")}
     </button>
   );

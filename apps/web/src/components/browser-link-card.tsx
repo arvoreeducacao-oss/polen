@@ -1,4 +1,5 @@
-import { ArrowSquareOutIcon, BrowserIcon, CheckIcon, PuzzlePieceIcon, ShieldCheckIcon } from "@phosphor-icons/react";
+import { CheckIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, BrowserIcon, PuzzlePieceIcon, ShieldCheckIcon } from "./icons.tsx";
 import { useEffect, useState } from "react";
 import type { Approval, ApprovalDecision } from "@polen/shared";
 import { browserCanLink, rememberLinkResume, takeLinkResume } from "../lib/browser-link.ts";

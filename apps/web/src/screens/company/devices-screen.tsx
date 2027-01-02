@@ -4,9 +4,9 @@ import {
   DeviceMobileIcon,
   DevicesIcon,
   LaptopIcon,
+  SearchIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { SearchIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDeferredValue, useState, type ReactNode } from "react";
 import type { CompanyDevice } from "@polen/shared";

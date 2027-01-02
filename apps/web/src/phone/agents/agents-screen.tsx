@@ -1,4 +1,4 @@
-import { CaretRightIcon, PlusIcon, UsersThreeIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, PlusIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -16,7 +16,7 @@ import {
 import { NewAgentDialog } from "../../screens/agents/new-agent-dialog.tsx";
 import { AgentTile } from "../../screens/agents/parts.tsx";
 import { useCompanyMe } from "../../screens/company/queries.ts";
-import { CompanyAgentsIcon } from "../../components/icons.tsx";
+import { CompanyAgentsIcon, UsersThreeIcon } from "../../components/icons.tsx";
 import { PhoneRoom, RoomButton } from "../room.tsx";
 import { Segments } from "../segments.tsx";
 import { PhoneBlank } from "../states.tsx";

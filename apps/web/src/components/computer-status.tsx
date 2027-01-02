@@ -1,4 +1,5 @@
-import { ArrowClockwiseIcon, CircleNotchIcon, PlugsIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, PlugSlashIcon } from "./icons.tsx";
 import { useState } from "react";
 import { checkComputer } from "../lib/computer.ts";
 import { useComputerStatus, type ComputerStatus } from "../lib/computer-update.ts";
@@ -66,7 +67,7 @@ export function ComputerStatusView({
         onClick={() => void checkComputer()}
         data-el="computer-status"
       >
-        <PlugsIcon size={19} weight="bold" aria-hidden="true" />
+        <PlugSlashIcon size={19} weight="bold" aria-hidden="true" />
         <span className="side-label">{title}</span>
       </button>
     );
@@ -78,7 +79,7 @@ export function ComputerStatusView({
       data-el="computer-status"
     >
       <div className="desktop-update-head">
-        <PlugsIcon size={18} weight="bold" className="computer-status-plug" aria-hidden="true" />
+        <PlugSlashIcon size={18} weight="bold" className="computer-status-plug" aria-hidden="true" />
         <span className="desktop-update-title">{title}</span>
       </div>
       <p className="desktop-update-text">{t("computer.unavailable.help")}</p>
@@ -101,7 +102,7 @@ export function ComputerUnavailable() {
   return (
     <div className="center-state" role="alert">
       <div className="box">
-        <PlugsIcon size={22} className="computer-status-plug" aria-hidden="true" />
+        <PlugSlashIcon size={22} className="computer-status-plug" aria-hidden="true" />
         <div style={{ fontWeight: 500 }}>{t("computer.unavailable.title")}</div>
         <p className="sub2">{t("computer.unavailable.help")}</p>
         <RetryButton />

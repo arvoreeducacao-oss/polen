@@ -1,4 +1,4 @@
-import { ArrowSquareOutIcon, KeyIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, KeyIcon, WarningCircleIcon } from "./icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import { secretPageUrl, type Approval, type ApprovalDecision } from "@polen/shared";

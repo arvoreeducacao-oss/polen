@@ -1,4 +1,5 @@
-import { CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../components/icons.tsx";
 import { useId, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { maxAgentDescriptionChars } from "@polen/shared";

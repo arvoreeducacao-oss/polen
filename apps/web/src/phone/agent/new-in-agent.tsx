@@ -1,11 +1,10 @@
-import { StackIcon } from "@phosphor-icons/react";
 import { useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { useNavigate } from "react-router";
 import { agentSubjectLink } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
 import { personalAgentApi, useAgentMutation } from "../../screens/agents/personal/api.ts";
-import { FolderIcon } from "../../components/icons.tsx";
+import { FolderIcon, StackIcon } from "../../components/icons.tsx";
 import { OpenRow } from "../rows.tsx";
 import { Sheet } from "../sheet.tsx";
 import { feel } from "../touch.ts";

@@ -1,4 +1,4 @@
-import { CloudSlashIcon } from "@phosphor-icons/react";
+import { CloudSlashIcon } from "./icons.tsx";
 import type { ReactNode } from "react";
 
 export function OfflineNotice({ children }: { children: ReactNode }) {

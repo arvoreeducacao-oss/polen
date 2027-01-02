@@ -1,4 +1,4 @@
-import { MagnifyingGlassIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { SearchIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { Link } from "react-router";
 import type { DriveItem } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -158,7 +158,7 @@ export function PhoneDriveHome() {
       {offline ? null : <PullToRefresh />}
       {offline ? null : (
         <Link className="ph-find ph-find-go" to={findPath()} onClick={() => feel("tap")}>
-          <MagnifyingGlassIcon size={20} weight="bold" aria-hidden="true" />
+          <SearchIcon size={20} weight="bold" aria-hidden="true" />
           {t("phoneScreens.drive.search")}
         </Link>
       )}

@@ -1,10 +1,5 @@
-import {
-  CheckCircleIcon,
-  CircleNotchIcon,
-  LockSimpleIcon,
-  ShieldCheckIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, LockSimpleIcon, ShieldCheckIcon, WarningCircleIcon } from "../../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import type { CreateConnectorBody } from "@polen/shared";

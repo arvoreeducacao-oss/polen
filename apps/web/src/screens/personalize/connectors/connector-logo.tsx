@@ -1,4 +1,4 @@
-import { TerminalIcon } from "@phosphor-icons/react";
+import { TerminalIcon } from "../../../components/icons.tsx";
 import { useState } from "react";
 import { connectorCatalog } from "@polen/shared";
 import { connectorIcons } from "./connector-icons.ts";

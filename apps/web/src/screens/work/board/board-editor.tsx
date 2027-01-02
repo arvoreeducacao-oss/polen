@@ -3,7 +3,7 @@ import type { ExcalidrawElement, NonDeletedExcalidrawElement } from "@excalidraw
 import type { AppState, BinaryFiles, ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import type { RemoteExcalidrawElement } from "@excalidraw/excalidraw/data/reconcile";
 import type { Collaborator, SocketId } from "@excalidraw/excalidraw/types";
-import { ChatCenteredTextIcon } from "@phosphor-icons/react";
+import { ChatCircleTextIcon } from "../../../components/icons.tsx";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   type BoardElement,
@@ -604,7 +604,7 @@ export default function BoardEditor({
               title={pin.label}
               onClick={() => onPinOpen?.(pin.key)}
             >
-              {pin.initials ?? <ChatCenteredTextIcon size={14} weight="bold" />}
+              {pin.initials ?? <ChatCircleTextIcon size={14} weight="bold" />}
             </button>
           ))}
         </div>

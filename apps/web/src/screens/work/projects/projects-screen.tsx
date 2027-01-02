@@ -1,5 +1,5 @@
-import { PlusIcon, PushPinIcon, XIcon } from "@phosphor-icons/react";
-import { ChatIcon, ProjectsIcon } from "../../../components/icons.tsx";
+import { PlusIcon, XIcon } from "@phosphor-icons/react";
+import { ChatIcon, ProjectsIcon, PushPinIcon } from "../../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";

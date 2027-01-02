@@ -1,4 +1,5 @@
-import { CheckCircleIcon, CircleNotchIcon, KeyIcon, PlusIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, KeyIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useId, useState, type FormEvent } from "react";
 import { AgentWebhookEvent, AgentWebhookFormat, PutAgentWebhookBody, type AgentApiKey } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

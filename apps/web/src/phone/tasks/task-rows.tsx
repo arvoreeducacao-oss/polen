@@ -1,11 +1,5 @@
-import {
-  CaretRightIcon,
-  CheckCircleIcon,
-  CircleNotchIcon,
-  MinusCircleIcon,
-  WarningCircleIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { CaretRightIcon, CircleNotchIcon, XIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, MinusCircleIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { Link, useNavigate } from "react-router";
 import { agentSubjectLink, type AgentSubject, type AgentTheme } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

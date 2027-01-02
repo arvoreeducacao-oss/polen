@@ -1,4 +1,4 @@
-import { ArrowSquareOutIcon, FolderSimplePlusIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, FolderPlusIcon } from "../../components/icons.tsx";
 import { useState, type FormEvent } from "react";
 import type { Conversation } from "@polen/shared";
 import { newProjectName, useMoveToProject } from "../../components/conversation-project-dialog.tsx";
@@ -56,7 +56,7 @@ export function ProjectChoice({
       <div className="ph-sheet-rows">
         {onOpen ? <OpenRow icon={ArrowSquareOutIcon} label={t("work.project.openProject")} onOpen={onOpen} /> : null}
         <OpenRow
-          icon={FolderSimplePlusIcon}
+          icon={FolderPlusIcon}
           label={t("chat.move.newProject")}
           onOpen={() => {
             move.reset();

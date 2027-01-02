@@ -1,12 +1,11 @@
+import { ArrowDownIcon, DotsThreeIcon } from "@phosphor-icons/react";
 import {
   ArchiveIcon,
-  ArrowDownIcon,
   ChatCircleSlashIcon,
   CloudSlashIcon,
-  DetectiveIcon,
-  DotsThreeIcon,
+  TemporaryIcon,
   WifiSlashIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
@@ -125,7 +124,7 @@ function Notices({ chat }: { chat: Chat }) {
       ) : null}
       {conversation.incognito ? (
         <p className="ph-notice">
-          <DetectiveIcon size={20} weight="fill" aria-hidden="true" />
+          <TemporaryIcon size={20} weight="fill" aria-hidden="true" />
           <span className="ph-grow">{t("chat.incognitoBanner")}</span>
         </p>
       ) : null}

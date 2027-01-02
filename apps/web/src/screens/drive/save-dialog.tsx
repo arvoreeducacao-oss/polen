@@ -1,14 +1,14 @@
+import { CheckIcon } from "@phosphor-icons/react";
 import {
   AppWindowIcon,
-  CheckIcon,
+  ChatIcon,
   FileIcon,
   HardDrivesIcon,
   LockSimpleIcon,
   UserPlusIcon,
   UsersIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { ChatIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";

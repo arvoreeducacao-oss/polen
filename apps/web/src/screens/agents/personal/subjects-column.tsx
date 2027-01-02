@@ -1,4 +1,5 @@
-import { CaretRightIcon, CheckIcon, PlugsConnectedIcon, PlusIcon, StackIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, CheckIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlugIcon, StackIcon } from "../../../components/icons.tsx";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { agentSubjectLink, agentThemeLink, type AgentSubject, type PersonalAgentState } from "@polen/shared";
@@ -203,7 +204,7 @@ export function SubjectsColumn({
           title={t("personalAgent.settings.open")}
           data-el="open-connectors"
         >
-          <PlugsConnectedIcon size={18} weight="bold" />
+          <PlugIcon size={18} weight="bold" />
         </Link>
       </div>
       <div className="pa-subjects-scroll">

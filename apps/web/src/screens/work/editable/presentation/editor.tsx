@@ -1,6 +1,6 @@
 import { deckLayoutShows, type Deck, type DeckImage } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
-import { WarningCircleIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../../../components/icons.tsx";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { DeckEditor, type DeckAskRequest, type DeckComments } from "../../../slides/deck-editor.tsx";

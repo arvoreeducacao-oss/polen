@@ -1,13 +1,11 @@
+import { CircleNotchIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 import {
-  CircleNotchIcon,
+  FolderIcon,
   ListMagnifyingGlassIcon,
   LockKeyIcon,
-  PlusIcon,
   UserIcon,
   WarningCircleIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDeferredValue, useState } from "react";
 import { EmptyState } from "../../components/states.tsx";

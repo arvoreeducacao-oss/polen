@@ -1,12 +1,11 @@
+import { ArrowLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import {
   ArrowCounterClockwiseIcon,
-  ArrowLeftIcon,
-  CaretRightIcon,
+  ChatIcon,
   DownloadSimpleIcon,
-  FolderSimpleDashedIcon,
+  FolderDashedIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { ChatIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { isEditableArtifactKind, type ArtifactSummary, type LibraryFile } from "@polen/shared";
@@ -87,7 +86,7 @@ function MoveToProjectButton({ item }: { item: LibraryItem }) {
         className="btn sm"
         onClick={() => setMoving((current) => ({ open: true, session: current.session + 1 }))}
       >
-        <FolderSimpleDashedIcon size={14} />
+        <FolderDashedIcon size={14} />
         {t("files.moveTo")}
       </button>
       {moving.session > 0 ? (

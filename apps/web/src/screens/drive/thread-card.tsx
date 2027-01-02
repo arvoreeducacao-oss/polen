@@ -1,11 +1,5 @@
-import {
-  ArrowCounterClockwiseIcon,
-  CheckCircleIcon,
-  DotsThreeIcon,
-  PencilSimpleIcon,
-  TrashIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { DotsThreeIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon, CheckCircleIcon, PencilSimpleIcon, TrashIcon } from "../../components/icons.tsx";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { DriveComment, DriveFrameAnchor, DriveItem, DriveMe } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";

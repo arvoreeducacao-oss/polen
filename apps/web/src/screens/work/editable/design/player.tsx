@@ -1,11 +1,6 @@
 import { designFrameLinks, type Design, type DesignFrame, type HtmlDeckFrameEvent } from "@polen/shared";
-import {
-  ArrowCounterClockwiseIcon,
-  CaretLeftIcon,
-  CaretRightIcon,
-  CornersOutIcon,
-  HandTapIcon,
-} from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon, CornersOutIcon, HandPointingIcon } from "../../../../components/icons.tsx";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { DeckFrame, type DeckFrameAssets, type DeckFrameView } from "../../../deck/deck-frame.tsx";
@@ -216,7 +211,7 @@ export function PrototypePlayer({
         ) : null}
         {!page && (hint || links === 0) ? (
           <span className="design-player-hint" role="status">
-            <HandTapIcon size={15} />
+            <HandPointingIcon size={15} />
             {links === 0 ? t("design.play.noLinks") : t("design.play.hint")}
           </span>
         ) : null}

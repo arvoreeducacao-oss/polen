@@ -1,4 +1,5 @@
-import { CaretDownIcon, ChartBarIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { ChartBarIcon } from "../../../components/icons.tsx";
 import { deckChartTypes, deckLimits, type DeckChart, type DeckChartType } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useState } from "react";

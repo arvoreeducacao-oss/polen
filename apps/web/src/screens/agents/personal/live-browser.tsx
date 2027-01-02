@@ -1,4 +1,5 @@
-import { ArrowsOutSimpleIcon, ArrowUUpLeftIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowUUpLeftIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowsOutSimpleIcon } from "../../../components/icons.tsx";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type WheelEvent } from "react";
 import { agentBrowserKeys, agentBrowserViewport, type AgentBrowserInput } from "@polen/shared";
 import { useI18n } from "../../../lib/i18n.tsx";

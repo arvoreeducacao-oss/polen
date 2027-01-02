@@ -1,4 +1,5 @@
-import { CaretLeftIcon, KeyboardIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon } from "@phosphor-icons/react";
+import { KeyboardIcon } from "../../components/icons.tsx";
 import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { AgentBrowserInput } from "@polen/shared";

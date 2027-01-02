@@ -1,4 +1,5 @@
-import { ArrowBendUpRightIcon, LinkIcon, PencilSimpleIcon, TrashIcon, UsersIcon } from "@phosphor-icons/react";
+import { ArrowBendUpRightIcon } from "@phosphor-icons/react";
+import { LinkIcon, PencilSimpleIcon, TrashIcon, UsersIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";

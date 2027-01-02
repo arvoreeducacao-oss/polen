@@ -1,4 +1,4 @@
-import { CloudSlashIcon } from "@phosphor-icons/react";
+import { CloudSlashIcon } from "../../components/icons.tsx";
 import { useMemo, type ReactNode } from "react";
 import type { PersonalAgentState } from "@polen/shared";
 import { RastroSeal } from "../../components/rastro.tsx";

@@ -1,4 +1,4 @@
-import { EnvelopeSimpleIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { EnvelopeSimpleIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import type { EmailNotificationChoices, EmailNotificationsUpdate, MyEmailNotifications } from "@polen/shared";

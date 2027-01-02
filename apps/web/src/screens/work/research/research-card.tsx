@@ -1,5 +1,5 @@
-import { CheckCircleIcon, CircleIcon, CircleNotchIcon } from "@phosphor-icons/react";
-import { ResearchIcon } from "../../../components/icons.tsx";
+import { CircleIcon, CircleNotchIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, ResearchIcon } from "../../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { Message, MessagePart, ResearchRun, ToolPart } from "@polen/shared";

@@ -1,4 +1,5 @@
-import { ArrowsMergeIcon, CloudSlashIcon, WifiSlashIcon } from "@phosphor-icons/react";
+import { ArrowsMergeIcon } from "@phosphor-icons/react";
+import { CloudSlashIcon, WifiSlashIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { useI18n } from "../../lib/i18n.tsx";
 import { CopyChanges, copyText, type PendingCopy } from "../../screens/drive/copy-notice.tsx";

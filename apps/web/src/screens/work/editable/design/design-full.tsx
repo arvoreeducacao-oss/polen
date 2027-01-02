@@ -1,5 +1,6 @@
 import { designLimits, type Design, type DesignFrame } from "@polen/shared";
-import { SparkleIcon, WarningCircleIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { SparkleIcon, WarningCircleIcon } from "../../../../components/icons.tsx";
 import { useI18n } from "../../../../lib/i18n.tsx";
 
 export type SplitRequest = { kind: "section"; name: string; targets: string[] } | { kind: "all"; targets: string[] };

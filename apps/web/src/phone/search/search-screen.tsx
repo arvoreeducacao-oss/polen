@@ -1,4 +1,4 @@
-import { MagnifyingGlassIcon, XCircleIcon } from "@phosphor-icons/react";
+import { SearchIcon, XCircleIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
@@ -331,7 +331,7 @@ export function PhoneSearchScreen() {
       <div className="ph-find-top">
         <div className="ph-find-line">
           <label className="ph-find">
-            <MagnifyingGlassIcon size={20} weight="bold" aria-hidden="true" />
+            <SearchIcon size={20} weight="bold" aria-hidden="true" />
             <input
               ref={input}
               autoFocus={query === "" && kind === "all"}

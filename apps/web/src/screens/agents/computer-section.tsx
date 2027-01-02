@@ -1,14 +1,13 @@
+import { PlusIcon, XIcon } from "@phosphor-icons/react";
 import {
-  GlobeSimpleIcon,
+  GlobeIcon,
   HardDrivesIcon,
   IdentificationBadgeIcon,
   PackageIcon,
-  PlusIcon,
   ShareNetworkIcon,
   SparkleIcon,
   TerminalWindowIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useState, type FormEvent, type ReactNode } from "react";
 import {
   WorkloadIdentityAudience,
@@ -74,7 +73,7 @@ function BrowserLine({ agent, canEdit }: { agent: AgentView; canEdit: boolean })
       : agent.policy.browser;
   return (
     <Line
-      icon={<GlobeSimpleIcon size={16} />}
+      icon={<GlobeIcon size={16} />}
       title={t("agents.computer.browser")}
       sub={t("agents.computer.browserHelp")}
       failed={update.isError}

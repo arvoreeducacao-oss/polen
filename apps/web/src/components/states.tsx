@@ -1,13 +1,12 @@
+import { CaretDownIcon, PlusIcon } from "@phosphor-icons/react";
 import {
   ArchiveIcon,
-  CaretDownIcon,
   ExportIcon,
   MicrophoneIcon,
-  PlusIcon,
   SlidersHorizontalIcon,
   WarningCircleIcon,
   WaveformIcon,
-} from "@phosphor-icons/react";
+} from "./icons.tsx";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { ApiError } from "../lib/api.ts";
 import { computerStateOf, useComputerState } from "../lib/computer.ts";

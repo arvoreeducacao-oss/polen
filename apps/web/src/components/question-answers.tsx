@@ -1,4 +1,4 @@
-import { ListChecksIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import { ListChecksIcon, PencilSimpleIcon } from "./icons.tsx";
 import { useState } from "react";
 import { answeredQuestions, type AnsweredQuestion, type QuestionAnswersPart } from "@polen/shared";
 import type { MessageKey, Vars } from "@polen/shared/i18n";

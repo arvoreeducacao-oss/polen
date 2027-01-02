@@ -1,4 +1,5 @@
-import { CircleNotchIcon, UploadSimpleIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { UploadSimpleIcon, WarningCircleIcon } from "../../../../components/icons.tsx";
 import { deckLayoutShows, type Deck, type DeckImage } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useEffect, useRef, useState } from "react";

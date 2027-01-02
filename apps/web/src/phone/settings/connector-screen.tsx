@@ -1,4 +1,4 @@
-import { ArrowClockwiseIcon, KeyIcon, TrashIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, KeyIcon, TrashIcon } from "../../components/icons.tsx";
 import { useCallback, useState } from "react";
 import type { Connector, ConnectorTool, ToolRule } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";

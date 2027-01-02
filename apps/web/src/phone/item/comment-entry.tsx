@@ -1,4 +1,5 @@
-import { CopyIcon, DotsThreeIcon, ImageBrokenIcon, PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react";
+import { DotsThreeIcon, ImageBrokenIcon } from "@phosphor-icons/react";
+import { CopyIcon, PencilSimpleIcon, TrashIcon } from "../../components/icons.tsx";
 import { useRef, useState, type ReactNode } from "react";
 import type { DriveComment, DriveItem, DriveMe } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
