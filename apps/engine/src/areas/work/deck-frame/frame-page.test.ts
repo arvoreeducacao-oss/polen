@@ -119,8 +119,8 @@ describe("deck frame", () => {
   it("draws the scenes of a video in a worker that has no page and no network", () => {
     expect(deckFrameRuntime).toContain("new Worker(art.address)");
     expect(deckFrameRuntime).not.toContain("eval(");
-    expect(deckFramePolicy()).toContain("worker-src blob:");
-    expect(deckFramePolicy()).toContain("connect-src 'none'");
+    expect(deckFramePolicy("abc123")).toContain("worker-src blob:");
+    expect(deckFramePolicy("abc123")).toContain("connect-src 'none'");
     expect(deckFrameRuntime).toContain("if (canvas) canvas.remove();");
   });
 });
