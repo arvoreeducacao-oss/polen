@@ -3513,6 +3513,42 @@ a.menu-row {
   border-radius: 12px;
 }
 
+.skeleton-row {
+  animation: fade-in var(--dur-slow) var(--ease-out) 120ms both;
+}
+
+.av.skeleton {
+  border-radius: 999px;
+}
+
+.skeleton-switch {
+  width: 30px;
+  height: 18px;
+  border-radius: 999px;
+}
+
+.skeleton-choice {
+  width: 176px;
+  height: 30px;
+}
+
+.skeleton-button {
+  width: 72px;
+  height: 32px;
+  border-radius: 999px;
+}
+
+.skeleton-value {
+  width: 56px;
+}
+
+.skeleton-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+}
+
 .skeleton-side {
   padding: 6px 8px;
   gap: 16px;

@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import { executorOps, type ExecutorLogEntry, type ExecutorStatus } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { SettingRow, SettingSection, SettingSwitch } from "../../components/setting-row.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { keyboardPlatform } from "../../lib/keyboard.ts";
@@ -14,6 +14,7 @@ import { SettingsPage } from "../personalize/settings-layout.tsx";
 import { QuickAskShortcutField } from "../quick/shortcut-field.tsx";
 import { thisMacApi, thisMacKeys } from "./api.ts";
 import "./this-mac.css";
+import { SettingRowsSkeleton } from "../../components/row-skeletons.tsx";
 
 const folderErrors = new Set(["folder_missing", "folder_not_directory", "folder_too_broad", "too_many_folders"]);
 
@@ -69,7 +70,7 @@ function SwitchCard() {
   if (status.isLoading) {
     return (
       <SettingSection>
-        <Loading />
+        <SettingRowsSkeleton rows={1} control="switch" />
       </SettingSection>
     );
   }
@@ -126,7 +127,7 @@ function FoldersCard() {
   const failure = add.error instanceof ApiError && folderErrors.has(add.error.code) ? add.error.code : "unknown";
   return (
     <SettingSection title={t("executor.thisMac.folders")} help={<p>{t("executor.thisMac.foldersHelp")}</p>}>
-      {folders.isLoading ? <Loading /> : null}
+      {folders.isLoading ? <SettingRowsSkeleton rows={2} /> : null}
       {folders.isError ? <ErrorState error={folders.error} onRetry={() => void folders.refetch()} /> : null}
       {folders.data && folders.data.folders.length === 0 ? (
         <div className="set-row this-mac-empty">{t("executor.thisMac.foldersEmpty")}</div>
@@ -178,7 +179,7 @@ function LogCard() {
   const time = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" });
   return (
     <SettingSection title={t("executor.thisMac.log")}>
-      {log.isLoading ? <Loading /> : null}
+      {log.isLoading ? <SettingRowsSkeleton rows={3} /> : null}
       {log.isError ? <ErrorState error={log.error} onRetry={() => void log.refetch()} /> : null}
       {log.data && log.data.entries.length === 0 ? (
         <div className="set-row this-mac-empty">{t("executor.thisMac.logEmpty")}</div>

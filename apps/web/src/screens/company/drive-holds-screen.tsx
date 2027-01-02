@@ -30,6 +30,7 @@ import { DriveAdminError } from "./drive-admin-screens.tsx";
 import { holdTargetName, folderPath } from "./holds.ts";
 import { Dialog } from "./ui.tsx";
 import "./company.css";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 type Target = { kind: "person"; person: DriveAdminPerson } | { kind: "folder"; folder: DriveAdminFolder };
 
@@ -378,22 +379,7 @@ function ReleaseDialog({ hold, onClose }: { hold: DriveHold; onClose: () => void
 function HoldsTable({ onNew, onRelease }: { onNew: () => void; onRelease: (hold: DriveHold) => void }) {
   const { t } = useI18n();
   const holds = useDriveHolds();
-  if (holds.isLoading)
-    return (
-      <div className="card co-table" role="status">
-        <span className="sr-only">{t("common.loading")}</span>
-        {["58%", "46%", "64%"].map((width, row) => (
-          <div key={row} className="co-row holds-grid" aria-hidden="true">
-            <span className="skeleton" style={{ width }} />
-            <span className="skeleton" style={{ width: "70%" }} />
-            <span className="skeleton" style={{ width: 40 }} />
-            <span className="skeleton" style={{ width: 48 }} />
-            <span className="skeleton" style={{ width: 70 }} />
-            <span />
-          </div>
-        ))}
-      </div>
-    );
+  if (holds.isLoading) return <TableSkeleton grid="holds-grid" columns={6} rows={3} actions />;
   if (holds.error || !holds.data) return <DriveAdminError error={holds.error} onRetry={() => void holds.refetch()} />;
   if (holds.data.length === 0)
     return (

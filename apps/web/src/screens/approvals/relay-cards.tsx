@@ -15,6 +15,7 @@ import { ApiError, api } from "../../lib/api.ts";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useI18n } from "../../lib/i18n.tsx";
 import { thisMacApi, useMacs } from "../this-mac/api.ts";
+import { ListRowsSkeleton } from "../../components/row-skeletons.tsx";
 
 const historyErrors = new Set(["denied_on_mac", "mac_unavailable", "busy"]);
 
@@ -117,10 +118,7 @@ export function DesktopsCard() {
       <p className="sub2">{t("relay.desktops.help")}</p>
       <div className="card list">
         {devices.isLoading ? (
-          <div className="li muted">
-            <CircleNotchIcon size={16} className="spin" />
-            {t("common.loading")}
-          </div>
+          <ListRowsSkeleton rows={1} detail={false} end="button" />
         ) : list.length === 0 ? (
           <div className="li muted">{t("relay.desktops.empty")}</div>
         ) : (

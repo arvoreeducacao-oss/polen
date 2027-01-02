@@ -3,13 +3,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useId, useState, type FormEvent } from "react";
 import { maxCompanyNameLength, maxSkillPublishKeys, type SkillPublishKey } from "@polen/shared";
 import { HelpTip } from "../../components/help-tip.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { sinceText } from "../agents/model.ts";
 import { CopyField, SaveFailed } from "../agents/parts.tsx";
 import { companyApi, companyKeys } from "./api.ts";
 import { Dialog, RowMenu } from "./ui.tsx";
 import "../agents/agents.css";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 function publishUrl(): string {
   return `${window.location.origin}/gateway/org/skill-publish/skills/<name>`;
@@ -159,7 +160,7 @@ export function SkillPublishKeysSection() {
         </button>
       </div>
       {keys.isLoading ? (
-        <Loading />
+        <TableSkeleton grid="co-own-skills" columns={1} rows={1} head={false} />
       ) : keys.error || !keys.data ? (
         <ErrorState error={keys.error} onRetry={() => void keys.refetch()} />
       ) : (

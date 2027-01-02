@@ -11,6 +11,7 @@ import { RouterProvider } from "react-router";
 import { ApiError } from "./lib/api.ts";
 import { bootStaleMs, startBootQueries } from "./lib/boot-queries.ts";
 import { refreshChatsOnReturn } from "./lib/chats-on-return.ts";
+import { failedAheadOfTime, warmingPages } from "./lib/lazy-page.tsx";
 import { browserReloadPlace, reloadOnceForNewBuild } from "./lib/stale-build.ts";
 import { installSelectAllGuard } from "./lib/select-all.ts";
 import { router } from "./app.tsx";
@@ -53,7 +54,13 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 }
 
 window.addEventListener("vite:preloadError", (event) => {
-  if (reloadOnceForNewBuild(browserReloadPlace())) event.preventDefault();
+  if (!warmingPages()) {
+    if (reloadOnceForNewBuild(browserReloadPlace())) event.preventDefault();
+    return;
+  }
+  window.setTimeout(() => {
+    if (!failedAheadOfTime(event.payload)) reloadOnceForNewBuild(browserReloadPlace());
+  });
 });
 
 startBootQueries(client, window.location.pathname);

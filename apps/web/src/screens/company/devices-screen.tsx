@@ -11,7 +11,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDeferredValue, useState, type ReactNode } from "react";
 import type { CompanyDevice } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
-import { EmptyState, ErrorState } from "../../components/states.tsx";
+import { EmptyState, ErrorState, SkeletonText } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { SettingsPage } from "../personalize/settings-layout.tsx";
@@ -19,6 +19,7 @@ import { CompanyPersonAvatar } from "../../components/company-person-avatar.tsx"
 import { companyApi, type DeviceFilter } from "./api.ts";
 import { useCompanyMe, useDevices } from "./queries.ts";
 import "./company.css";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 const kindText: Record<CompanyDevice["kind"], MessageKey> = {
   desktop: "company.devices.kindDesktop",
@@ -40,12 +41,12 @@ function deviceIcon(device: CompanyDevice): ReactNode {
   return <LaptopIcon size={18} />;
 }
 
-function Count({ icon, value, label }: { icon: ReactNode; value: string; label: string }) {
+function Count({ icon, value, label }: { icon: ReactNode; value: string | null; label: string }) {
   return (
     <div className="card co-count-card">
       <span className="muted">{icon}</span>
       <div>
-        <div className="co-count-value">{value}</div>
+        <div className="co-count-value">{value ?? <SkeletonText width={36} />}</div>
         <div className="faint co-small">{label}</div>
       </div>
     </div>
@@ -125,35 +126,39 @@ function DevicesTable({ filter, company }: { filter: DeviceFilter; company: stri
   const { t, number } = useI18n();
   const devices = useDevices(filter);
   const [failure, setFailure] = useState<string | null>(null);
+  const counts = devices.data?.counts;
+  const totals = (
+    <div className="co-counts">
+      <Count
+        icon={<DesktopIcon size={20} />}
+        value={counts ? number(counts.desktops) : null}
+        label={t("company.devices.desktops")}
+      />
+      <Count
+        icon={<DeviceMobileIcon size={20} />}
+        value={counts ? number(counts.phones) : null}
+        label={t("company.devices.phones")}
+      />
+      <Count
+        icon={<CloudIcon size={20} />}
+        value={counts ? number(counts.computers) : null}
+        label={t("company.devices.computers")}
+      />
+    </div>
+  );
   if (devices.isLoading)
     return (
-      <div className="card co-table" role="status">
-        <span className="sr-only">{t("common.loading")}</span>
-        {["60%", "48%", "66%", "54%"].map((width, row) => (
-          <div key={row} className="co-row devices-grid" aria-hidden="true">
-            <span className="skeleton" style={{ width }} />
-            <span className="skeleton" style={{ width: "60%" }} />
-            <span className="skeleton" style={{ width: 80 }} />
-            <span className="skeleton" style={{ width: 60 }} />
-            <span />
-          </div>
-        ))}
-      </div>
+      <>
+        {totals}
+        <TableSkeleton grid="devices-grid" columns={5} rows={4} actions />
+      </>
     );
   if (devices.error || !devices.data)
     return <ErrorState error={devices.error} onRetry={() => void devices.refetch()} />;
-  const { counts, devices: list } = devices.data;
+  const list = devices.data.devices;
   return (
     <>
-      <div className="co-counts">
-        <Count icon={<DesktopIcon size={20} />} value={number(counts.desktops)} label={t("company.devices.desktops")} />
-        <Count
-          icon={<DeviceMobileIcon size={20} />}
-          value={number(counts.phones)}
-          label={t("company.devices.phones")}
-        />
-        <Count icon={<CloudIcon size={20} />} value={number(counts.computers)} label={t("company.devices.computers")} />
-      </div>
+      {totals}
       {failure ? (
         <div className="notice error" role="alert">
           <WarningCircleIcon size={18} />

@@ -4,10 +4,11 @@ import { useEffect, useRef } from "react";
 import type { EmailNotificationChoices, EmailNotificationsUpdate, MyEmailNotifications } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { SettingRow, SettingSection, SettingSwitch } from "../../components/setting-row.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { companyApi, companyKeys } from "../company/api.ts";
 import { useCompanyMe } from "../company/queries.ts";
+import { SettingRowsSkeleton } from "../../components/row-skeletons.tsx";
 
 export const emailSectionId = "email";
 
@@ -71,7 +72,7 @@ function EmailChoices({ company }: { company: string }) {
     <div id={emailSectionId} ref={section}>
       {query.isLoading ? (
         <SettingSection title={title}>
-          <Loading />
+          <SettingRowsSkeleton rows={topics.length} control="switch" />
         </SettingSection>
       ) : query.error || !settings ? (
         <SettingSection title={title}>

@@ -1,7 +1,7 @@
 import { PlugsConnectedIcon, PlusIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { EmptyState, ErrorState, Loading } from "../../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../../components/states.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";
 import { useConnections, useModels } from "../../../lib/queries.ts";
 import { browserTimeZone, currentMonth, useAiJobs, useUsageReport } from "../api.ts";
@@ -12,6 +12,7 @@ import { FallbackCard } from "./fallback-card.tsx";
 import { JobsSection } from "./jobs-section.tsx";
 import { LimitCard } from "./limit-card.tsx";
 import { SpendingSection } from "./spending-section.tsx";
+import { AiPageSkeleton } from "../settings-skeletons.tsx";
 
 export function AiUsageScreen() {
   const { t } = useI18n();
@@ -34,7 +35,7 @@ export function AiUsageScreen() {
   if (connections.isLoading || models.isLoading || jobs.isLoading)
     return (
       <SettingsPage title={t("settings.ai")} actions={actions}>
-        <Loading />
+        <AiPageSkeleton />
       </SettingsPage>
     );
 

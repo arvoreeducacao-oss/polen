@@ -16,7 +16,7 @@ import { Link, useParams, useSearchParams } from "react-router";
 import type { CompanyAuditEvent, CompanyChatEntry, CompanyModelSource, ProviderId } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { ProviderLogo } from "../../components/brand.tsx";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState, LoadingNote, ThreadSkeleton } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";
 import { formatClock, useI18n } from "../../lib/i18n.tsx";
 import { SettingsPage } from "../personalize/settings-layout.tsx";
@@ -28,6 +28,7 @@ import { displayName } from "./format.ts";
 import { useMoney } from "./money.ts";
 import { useAuditEvents, useChatAudit, useChatDetail, useCompanyMe } from "./queries.ts";
 import "./company.css";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 type View = "chats" | "events" | "drive";
 
@@ -49,22 +50,6 @@ function Cost({ entry }: { entry: CompanyChatEntry }) {
   const source = entry.model?.source ?? "company";
   if (source !== "company") return <span className="faint">{t(sourceText[source])}</span>;
   return <>{entry.costMicros === null ? "–" : money(entry.costMicros)}</>;
-}
-
-function TableSkeleton({ grid, cells }: { grid: string; cells: number }) {
-  const { t } = useI18n();
-  return (
-    <div className="card co-table" role="status">
-      <span className="sr-only">{t("common.loading")}</span>
-      {["60%", "48%", "66%", "54%"].map((width, row) => (
-        <div key={row} className={`co-row ${grid}`} aria-hidden="true">
-          {Array.from({ length: cells }, (_, cell) => (
-            <span key={cell} className="skeleton" style={{ width: cell === 2 ? width : 56 }} />
-          ))}
-        </div>
-      ))}
-    </div>
-  );
 }
 
 function ChatRow({ entry }: { entry: CompanyChatEntry }) {
@@ -137,7 +122,7 @@ function ChatRow({ entry }: { entry: CompanyChatEntry }) {
 function ChatsView({ filter }: { filter: ChatFilter }) {
   const { t } = useI18n();
   const chats = useChatAudit(filter);
-  if (chats.isLoading) return <TableSkeleton grid="chat-audit-grid" cells={6} />;
+  if (chats.isLoading) return <TableSkeleton grid="chat-audit-grid" columns={6} rows={6} main={2} />;
   if (chats.error || !chats.data) return <ErrorState error={chats.error} onRetry={() => void chats.refetch()} />;
   return chats.data.entries.length === 0 ? (
     <EmptyState icon={<ListMagnifyingGlassIcon size={24} />} title={t("company.audit.emptyChats")} />
@@ -209,7 +194,7 @@ function EventsView({ filter }: { filter: EventFilter }) {
   const { t } = useI18n();
   const me = useCompanyMe();
   const events = useAuditEvents(filter);
-  if (events.isLoading) return <TableSkeleton grid="events-grid" cells={4} />;
+  if (events.isLoading) return <TableSkeleton grid="events-grid" columns={4} rows={6} main={2} />;
   if (events.error || !events.data) return <ErrorState error={events.error} onRetry={() => void events.refetch()} />;
   return events.data.events.length === 0 ? (
     <EmptyState icon={<ListMagnifyingGlassIcon size={24} />} title={t("company.audit.emptyEvents")} />
@@ -349,7 +334,10 @@ export function ChatTranscriptScreen() {
     >
       <div className="co-page co-transcript">
         {detail.isLoading ? (
-          <Loading />
+          <>
+            <LoadingNote />
+            <ThreadSkeleton className="co-page" />
+          </>
         ) : detail.error instanceof ApiError && (detail.error.status === 404 || expired) ? (
           <EmptyState
             icon={<ListMagnifyingGlassIcon size={24} />}

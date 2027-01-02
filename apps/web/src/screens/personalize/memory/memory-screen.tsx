@@ -11,7 +11,7 @@ import { SearchIcon } from "../../../components/icons.tsx";
 import { useState } from "react";
 import type { Memory, MemoryPreferences, MemoryScope } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
-import { EmptyState, ErrorState, Loading } from "../../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../../components/states.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";
 import { personalizeApi, useMemory, useMemoryChange } from "../api.ts";
 import { SettingsPage } from "../settings-layout.tsx";
@@ -19,6 +19,7 @@ import { HistoryImport } from "./history-import.tsx";
 import { maxMemoryChars, scopeChoices, scopeLabels } from "./scopes.ts";
 import { SelectMenu } from "../../../components/select-menu.tsx";
 import { SettingRow, SettingSection, SettingSwitch } from "../../../components/setting-row.tsx";
+import { MemorySkeleton } from "../settings-skeletons.tsx";
 
 function Toggles({ preferences }: { preferences: MemoryPreferences }) {
   const { t } = useI18n();
@@ -185,7 +186,7 @@ export function MemoryScreen() {
   return (
     <SettingsPage title={t("settings.memory")}>
       {memory.isLoading ? (
-        <Loading />
+        <MemorySkeleton />
       ) : memory.error || !memory.data ? (
         <ErrorState error={memory.error} onRetry={() => void memory.refetch()} />
       ) : (

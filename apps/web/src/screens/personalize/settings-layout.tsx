@@ -1,15 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import { thisComputerSettingsPath } from "@polen/shared";
 import { HelpTip } from "../../components/help-tip.tsx";
 import { api } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { desktopPlatform } from "../../lib/keyboard.ts";
+import { warmPages } from "../../lib/lazy-page.tsx";
 import { keys } from "../../lib/queries.ts";
 import { usePhoneScreens } from "../../phone/phone-screens.ts";
 import { PhoneSettingsPage } from "../../phone/settings/settings-page.tsx";
 import { CompanyNavGroup } from "../company/company-nav.tsx";
+import { useCompanyMe } from "../company/queries.ts";
 import { customizeLinks, settingsLinksFor, type SettingsLink } from "./settings-links.tsx";
 import "./personalize.css";
 
@@ -35,9 +37,14 @@ function NavGroup({ title, links }: { title: string; links: SettingsLink[] }) {
   );
 }
 
-function SettingsFrame() {
+type PageCode = () => Promise<unknown>;
+
+function SettingsFrame({ personalCode, companyCode }: { personalCode: PageCode[]; companyCode: PageCode[] }) {
   const { t } = useI18n();
   const me = useQuery({ queryKey: keys.me, queryFn: api.me, retry: false });
+  const admin = useCompanyMe().data?.person.role === "admin";
+  useEffect(() => warmPages(personalCode), [personalCode]);
+  useEffect(() => (admin ? warmPages(companyCode) : undefined), [admin, companyCode]);
   const links = settingsLinksFor(me.data?.mode, desktopPlatform() !== null);
   return (
     <main className="main settings">
@@ -53,8 +60,16 @@ function SettingsFrame() {
   );
 }
 
-export function SettingsLayout() {
-  return usePhoneScreens() ? <Outlet /> : <SettingsFrame />;
+const noCode: PageCode[] = [];
+
+export function SettingsLayout({
+  personalCode = noCode,
+  companyCode = noCode,
+}: {
+  personalCode?: PageCode[];
+  companyCode?: PageCode[];
+}) {
+  return usePhoneScreens() ? <Outlet /> : <SettingsFrame personalCode={personalCode} companyCode={companyCode} />;
 }
 
 export type SettingsWidth = "column" | "wide";

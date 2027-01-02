@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { outsideReadsScope, type ApprovalKind, type CommandGrant } from "@polen/shared";
 import { SettingRow, SettingSection } from "../../components/setting-row.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import { request } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
+import { SettingRowsSkeleton } from "../../components/row-skeletons.tsx";
 
 type GrantsResponse = { grants: CommandGrant[] };
 
@@ -60,7 +61,7 @@ export function CommandGrantsSection() {
         ) : null
       }
     >
-      {grants.isLoading ? <Loading /> : null}
+      {grants.isLoading ? <SettingRowsSkeleton rows={2} control="button" /> : null}
       {grants.isError ? <ErrorState error={grants.error} onRetry={() => void grants.refetch()} /> : null}
       {grants.isSuccess && list.length === 0 ? (
         <SettingRow label={t("code.commandGrants.title")} hint={t("code.commandGrants.empty")} />

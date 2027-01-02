@@ -14,7 +14,7 @@ import {
   useBrowserLinkFlow,
 } from "../../components/browser-link-flow.tsx";
 import { SettingRow, SettingSection } from "../../components/setting-row.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import { request } from "../../lib/api.ts";
 import {
   browserCanLink,
@@ -25,6 +25,7 @@ import {
   takeLinkResume,
 } from "../../lib/browser-link.ts";
 import { useI18n } from "../../lib/i18n.tsx";
+import { SettingRowsSkeleton } from "../../components/row-skeletons.tsx";
 
 const resumeId = "settings";
 
@@ -91,7 +92,7 @@ export function LinkedBrowsersCard({ canLink = browserCanLink() }: { canLink?: b
       help={<p>{t("code.userBrowser.linked.note")}</p>}
       actions={canLink && phase === "idle" && list.length > 0 && !thisLinked ? linkButton : null}
     >
-      {listed.isLoading ? <Loading /> : null}
+      {listed.isLoading ? <SettingRowsSkeleton rows={1} control="button" /> : null}
       {listed.isError ? <ErrorState error={listed.error} onRetry={() => void listed.refetch()} /> : null}
       {listed.isSuccess && list.length === 0 ? (
         <SettingRow

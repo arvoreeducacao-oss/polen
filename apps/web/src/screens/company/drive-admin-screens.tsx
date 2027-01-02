@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import type { MessageKey } from "@polen/shared/i18n";
 import { SelectMenu } from "../../components/select-menu.tsx";
 import { SettingLocked, SettingRow, SettingSection, SettingSwitch } from "../../components/setting-row.tsx";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../components/states.tsx";
 import { formatClock, useI18n } from "../../lib/i18n.tsx";
 import { SettingsPage } from "../personalize/settings-layout.tsx";
 import { PersonAvatar } from "../../components/person-avatar.tsx";
@@ -26,6 +26,8 @@ import {
 } from "./drive-admin.ts";
 import { useCompanyMe } from "./queries.ts";
 import "./company.css";
+import { SectionsSkeleton } from "../personalize/settings-skeletons.tsx";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 export function DriveAdminError({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   const { t } = useI18n();
@@ -93,7 +95,7 @@ function PolicyPage({
     >
       <div className="co-page">
         {policy.isLoading ? (
-          <Loading />
+          <SectionsSkeleton sections={[1, 1, 1]} />
         ) : policy.error || !policy.data ? (
           <DriveAdminError error={policy.error} onRetry={() => void policy.refetch()} />
         ) : (
@@ -357,7 +359,7 @@ function DriveEventRow({ event }: { event: DriveAuditEvent }) {
 export function DriveAuditView({ filter }: { filter: DriveAuditFilter }) {
   const { t } = useI18n();
   const audit = useDriveAudit(filter);
-  if (audit.isLoading) return <Loading />;
+  if (audit.isLoading) return <TableSkeleton grid="drive-events-grid" columns={3} rows={6} main={2} />;
   if (audit.error || !audit.data) return <DriveAdminError error={audit.error} onRetry={() => void audit.refetch()} />;
   const events = audit.data.pages.flatMap((page) => page.events);
   return (

@@ -56,18 +56,19 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior-y: none;
+  scrollbar-gutter: stable;
   padding: 0 28px 32px;
 }
 
 .settings-column {
   width: 100%;
-  max-width: 720px;
+  max-width: 1040px;
   margin: 0 auto;
   container-type: inline-size;
 }
 
-.settings-column.wide {
-  max-width: 1040px;
+.settings-column:not(.wide) {
+  padding-right: max(0px, min(100%, 1040px) - 720px);
 }
 
 .settings-head {
@@ -743,6 +744,12 @@ button.li:hover {
   box-shadow: 0 0 0 1px var(--line2);
   font-size: 13.5px;
   line-height: 1.6;
+}
+
+.ws-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .ws-made {
