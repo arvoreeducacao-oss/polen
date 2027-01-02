@@ -1,5 +1,5 @@
 import { CheckIcon, CircleNotchIcon } from "@phosphor-icons/react";
-import { PlugsIcon } from "../../../components/icons.tsx";
+import { PlugIcon } from "../../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
 import type { Connector, ProjectMemoryMode } from "@polen/shared";
@@ -138,7 +138,7 @@ export function ProjectConnectors({ projectId }: { projectId: string }) {
             aria-checked={ids === null}
             onClick={() => save.mutate(null)}
           >
-            {ids === null ? <CheckIcon size={14} className="menu-check" /> : <PlugsIcon size={14} />}
+            {ids === null ? <CheckIcon size={14} className="menu-check" /> : <PlugIcon size={14} />}
             {t("work.project.connectorsShared")}
           </button>
           <div className="divider" />

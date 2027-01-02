@@ -1,4 +1,4 @@
-import { BuildingsIcon, LockSimpleIcon, PlugsIcon } from "../../components/icons.tsx";
+import { BuildingsIcon, LockSimpleIcon, PlugIcon } from "../../components/icons.tsx";
 import { Link } from "react-router";
 import { companyAllowsBrowser, type MyCompany } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -92,7 +92,7 @@ export function CompanyAiCard() {
               <span className="co-who" role="cell">
                 <span className="co-logo">
                   {connection.provider === "custom" ? (
-                    <PlugsIcon size={15} />
+                    <PlugIcon size={15} />
                   ) : (
                     <ProviderLogo provider={connection.provider} size={16} />
                   )}

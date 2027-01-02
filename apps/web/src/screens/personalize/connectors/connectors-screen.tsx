@@ -1,5 +1,5 @@
 import { CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
-import { LinkIcon, PlugsIcon, SearchIcon, TerminalIcon, WarningCircleIcon } from "../../../components/icons.tsx";
+import { LinkIcon, PlugIcon, SearchIcon, TerminalIcon, WarningCircleIcon } from "../../../components/icons.tsx";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { CatalogConnector, CompanyCalledConnector, Connector } from "@polen/shared";
@@ -216,7 +216,7 @@ export function ConnectorsScreen() {
             ) : null}
             {list.length === 0 ? (
               <div className="card">
-                <EmptyState icon={<PlugsIcon size={24} />} title={t("connectors.emptyTitle")}>
+                <EmptyState icon={<PlugIcon size={24} />} title={t("connectors.emptyTitle")}>
                   <p className="sub2">{t("connectors.emptyHelp")}</p>
                 </EmptyState>
               </div>

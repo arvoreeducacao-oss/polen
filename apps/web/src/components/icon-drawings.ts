@@ -148,7 +148,7 @@ export const drawings = {
   Terminal: [line("M5 7l5 5-5 5M12.8 17.4h6.4")],
   TerminalWindow: [frame, line("M8 9.6l2.4 2.4L8 14.4M13 14.6h3")],
   Plug: plug,
-  Plugs: [
+  PlugSlash: [
     line(
       "M9.2 3.8v4M14.8 3.8v4M9 7.8h7.6a1 1 0 0 1 1 1v1.6a5.6 5.6 0 0 1-.8 2.9M6.4 9.4v1a5.6 5.6 0 0 0 8 5M12 16v4.2",
     ),

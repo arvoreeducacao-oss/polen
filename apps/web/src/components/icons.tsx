@@ -147,7 +147,7 @@ export const TerminalWindowIcon = drawnIcon(
   tight,
 );
 export const PlugIcon = drawnIcon("PlugIcon", drawings.Plug, drawings.Plug, tight);
-export const PlugsIcon = drawnIcon("PlugsIcon", drawings.Plugs, drawings.Plugs, tight);
+export const PlugSlashIcon = drawnIcon("PlugSlashIcon", drawings.PlugSlash, drawings.PlugSlash, tight);
 export const LightningIcon = drawnIcon("LightningIcon", drawings.Lightning, filledDrawings.Lightning, tight);
 export const SparkleIcon = drawnIcon("SparkleIcon", drawings.Sparkle, filledDrawings.Sparkle, tight);
 export const GitBranchIcon = drawnIcon("GitBranchIcon", drawings.GitBranch, drawings.GitBranch, tight);

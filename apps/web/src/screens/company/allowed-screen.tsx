@@ -4,7 +4,7 @@ import {
   FileZipIcon,
   FolderIcon,
   LightningIcon,
-  PlugsIcon,
+  PlugIcon,
   WarningCircleIcon,
 } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -609,7 +609,7 @@ export function AllowedScreen() {
           <>
             <RequestsSection />
             {connectors.data.connectors.length === 0 ? (
-              <EmptyState icon={<PlugsIcon size={24} />} title={t("company.allowed.emptyConnectors")} />
+              <EmptyState icon={<PlugIcon size={24} />} title={t("company.allowed.emptyConnectors")} />
             ) : (
               <div className="card co-table" role="table">
                 <div className="co-row co-head allowed-grid" role="row">

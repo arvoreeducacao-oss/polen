@@ -1,5 +1,5 @@
 import { CaretRightIcon } from "@phosphor-icons/react";
-import { PlugsIcon, SearchIcon } from "../../components/icons.tsx";
+import { PlugIcon, SearchIcon } from "../../components/icons.tsx";
 import { useCallback, useState } from "react";
 import { Link } from "react-router";
 import type { CatalogConnector, Connector } from "@polen/shared";
@@ -99,7 +99,7 @@ function ConnectorLists({ query, offline }: { query: string; offline: boolean })
   return (
     <>
       {all.length === 0 ? (
-        <PhoneBlank icon={<PlugsIcon size={30} weight="bold" />} title={t("personalAgent.settings.noConnected")} />
+        <PhoneBlank icon={<PlugIcon size={30} weight="bold" />} title={t("personalAgent.settings.noConnected")} />
       ) : connected.length > 0 ? (
         <LeadPart title={t("personalAgent.settings.connected", { count: connected.length })}>
           <div className="ph-group ph-led" data-el="connected">

@@ -1,5 +1,5 @@
 import { PlusIcon } from "@phosphor-icons/react";
-import { LinkIcon, PlugsIcon, SearchIcon, TerminalIcon } from "../../components/icons.tsx";
+import { LinkIcon, PlugIcon, SearchIcon, TerminalIcon } from "../../components/icons.tsx";
 import { useCallback, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { CatalogConnector, CompanyCalledConnector, Connector } from "@polen/shared";
@@ -148,7 +148,7 @@ export function ConnectorLists({
         </div>
       ) : finding || managed.length + called.length > 0 ? null : (
         <PhoneBlank
-          icon={<PlugsIcon size={30} weight="bold" />}
+          icon={<PlugIcon size={30} weight="bold" />}
           title={t("connectors.emptyTitle")}
           text={t("connectors.emptyHelp")}
         />
