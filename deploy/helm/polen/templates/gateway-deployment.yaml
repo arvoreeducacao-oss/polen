@@ -136,6 +136,10 @@ spec:
             - name: POLEN_GATEWAY_ROOMS_URL
               value: {{ printf "http://%s.%s.svc:%v" (include "polen.roomsName" .) .Release.Namespace .Values.rooms.port | quote }}
             {{- end }}
+            {{- if not .Values.gateway.directFiles }}
+            - name: POLEN_GATEWAY_FILES_DIRECT
+              value: "false"
+            {{- end }}
             {{- with .Values.gateway.extensionIds }}
             - name: POLEN_GATEWAY_EXTENSION_IDS
               value: {{ join "," . | quote }}

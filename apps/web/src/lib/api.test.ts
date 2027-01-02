@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Conversation } from "@polen/shared";
+import { answeredByGateway, answeredByHeader, type Conversation } from "@polen/shared";
 import { ApiError, request } from "./api.ts";
+import { computerState, resetComputerForTests, setComputerState } from "./computer.ts";
 import { offlineChatsCache, readChatOffline, readSavedChats, saveChatOffline } from "./offline-store.ts";
 
 const conversation: Conversation = {
@@ -48,6 +49,7 @@ function fakeBrowser(answer: () => Response) {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  resetComputerForTests();
 });
 
 describe("a session that ends while the app is open", () => {
@@ -90,5 +92,37 @@ describe("an answer with no body", () => {
     await expect(
       request<void>("/api/company/admin/devices/session%3Aone", { method: "DELETE" }),
     ).resolves.toBeUndefined();
+  });
+});
+
+describe("answers while the computer starts", () => {
+  const starting = () => new Response(JSON.stringify({ error: "computer_starting" }), { status: 503 });
+  const fine = (headers: Record<string, string> = {}) => new Response(JSON.stringify({ ok: true }), { headers });
+
+  it("does not take an answer that never reached the computer as the computer being up", async () => {
+    fakeBrowser(() => fine({ [answeredByHeader]: answeredByGateway }));
+    resetComputerForTests(async () => null);
+    setComputerState("starting");
+    await request("/api/drive/mine");
+    expect(computerState()).toBe("starting");
+  });
+
+  it("takes an answer from the computer as the computer being up", async () => {
+    fakeBrowser(() => fine());
+    resetComputerForTests(async () => null);
+    setComputerState("starting");
+    await request("/api/conversations");
+    expect(computerState()).toBe("ready");
+  });
+
+  it("holds an image sent early until the computer is up, and refuses another write right away", async () => {
+    const answers = [starting(), fine(), starting()];
+    fakeBrowser(() => answers.shift() ?? fine());
+    resetComputerForTests(async () => null);
+    const sent = request("/api/files", { method: "POST", body: "image" }, { waitsForComputer: true });
+    await expect.poll(computerState).toBe("starting");
+    setComputerState("ready");
+    await expect(sent).resolves.toEqual({ ok: true });
+    await expect(request("/api/tasks", { method: "POST" })).rejects.toMatchObject({ code: "computer_starting" });
   });
 });

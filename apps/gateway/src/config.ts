@@ -66,6 +66,7 @@ const Env = z.object({
   POLEN_GATEWAY_DRIVE_URL: z.url({ protocol: /^https?$/ }).optional(),
   POLEN_GATEWAY_ROOMS_URL: z.url({ protocol: /^https?$/ }).optional(),
   POLEN_GATEWAY_ORG_URL: z.url({ protocol: /^https?$/ }).optional(),
+  POLEN_GATEWAY_FILES_DIRECT: z.enum(["true", "false"]).default("true"),
   POLEN_GATEWAY_EXTENSION_IDS: z.string().default(""),
   POLEN_GATEWAY_WEB_DIR: z.string().min(1).optional(),
   POLEN_VAPID_PUBLIC_KEY: z
@@ -131,6 +132,7 @@ export type GatewayConfig = {
         settings: DockerComputerSettings;
       };
   services?: GatewayServices;
+  directFiles?: boolean;
   webDir?: string | null;
   extensionIds?: string[];
 };
@@ -225,6 +227,7 @@ export function loadGatewayConfig(env: NodeJS.ProcessEnv = process.env): Gateway
     computers,
     webDir: values.POLEN_GATEWAY_WEB_DIR ?? null,
     services,
+    directFiles: values.POLEN_GATEWAY_FILES_DIRECT === "true",
     extensionIds,
   };
 }

@@ -17,7 +17,7 @@ import { releasePollen } from "../../components/pollen-burst.tsx";
 import { EmptyState, ErrorState, LoadingNote } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { usePopover } from "../work/shared/hooks.ts";
-import { useDriveLinks, useDriveList, useDriveStatus } from "../drive/api.ts";
+import { useDriveList, useDriveStatus } from "../drive/api.ts";
 import { useNewFolder } from "../drive/drive-screens.tsx";
 import { DriveOfflineHome } from "../drive/offline.tsx";
 import { useNewTeamFolder, useTeamFoldersState } from "../drive/team-folders.tsx";
@@ -25,7 +25,8 @@ import { useMoveToTrash } from "../drive/trash.tsx";
 import { EntryTable, EntryTableSkeleton, FolderCards, FolderCardsSkeleton, useDriveDrop } from "./entry-view.tsx";
 import { DetailsPanel } from "./details-panel.tsx";
 import { FilesHeadActions } from "./files-frame.tsx";
-import { useLibraryItems, useUpload } from "./library-data.tsx";
+import { useChatFiles, useUpload } from "./library-data.tsx";
+import { ResultsProblem } from "./results-problem.tsx";
 import { localEntry, rootEntries, sectionsByDate, sortByUpdated } from "./my-files.ts";
 
 export function NewMenu({
@@ -140,10 +141,17 @@ function SkeletonList({ drive }: { drive: boolean }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, note, children }: { title: string; note?: string | null; children: ReactNode }) {
   return (
     <section className="files-section" aria-label={title}>
-      <h2 className="files-section-title">{title}</h2>
+      <div className="files-section-head">
+        <h2 className="files-section-title">{title}</h2>
+        {note ? (
+          <span className="files-section-note" role="status">
+            {note}
+          </span>
+        ) : null}
+      </div>
       {children}
     </section>
   );
@@ -155,8 +163,7 @@ export function MyFilesPlace({ query }: { query: string }) {
   const status = useDriveStatus();
   const state = status.data?.state;
   const ready = state === "ready";
-  const library = useLibraryItems(ready ? "" : query);
-  const links = useDriveLinks(ready);
+  const chats = useChatFiles(ready, ready ? "" : query);
   const root = useDriveList(null, ready);
   const upload = useUpload(ready ? { parentId: null } : null);
   const newFolder = useNewFolder(null);
@@ -166,20 +173,20 @@ export function MyFilesPlace({ query }: { query: string }) {
   const drop = useDriveDrop();
   const [focusedKey, setFocusedKey] = useState<string | null>(null);
 
-  const linkList = useMemo(() => links.data ?? [], [links.data]);
   const { folders, files } = useMemo(
     () =>
       ready
-        ? rootEntries(root.data ?? [], library.items, linkList)
-        : { folders: [], files: sortByUpdated(library.items.map(localEntry)) },
-    [ready, root.data, library.items, linkList],
+        ? rootEntries(root.data ?? [], chats.items, chats.links)
+        : { folders: [], files: sortByUpdated(chats.items.map(localEntry)) },
+    [ready, root.data, chats.items, chats.links],
   );
   const teamFolders = team.folders.data?.items;
   const allFolders = useMemo(() => [...folders, ...(teamFolders ?? [])], [teamFolders, folders]);
   const sections = useMemo(() => sectionsByDate(files, Date.now()), [files]);
-  const loading = library.loading || (ready && (root.isLoading || links.isLoading || team.folders.isLoading));
-  const error = library.error ?? (ready ? (root.error ?? links.error ?? team.folders.error) : null);
   const empty = files.length === 0 && allFolders.length === 0 && query.length === 0;
+  const loading = chats.loading || (ready && (root.isLoading || team.folders.isLoading)) || (chats.waiting && empty);
+  const chatsFailed = ready && !empty && Boolean(chats.error);
+  const error = (chatsFailed ? null : chats.error) ?? (ready ? (root.error ?? team.folders.error) : null);
   const focused = focusedKey ? (files.find((entry) => entry.key === focusedKey) ?? null) : null;
 
   let body: ReactNode;
@@ -189,9 +196,8 @@ export function MyFilesPlace({ query }: { query: string }) {
       <ErrorState
         error={error}
         onRetry={() => {
-          void library.retry();
+          void chats.retry();
           void root.refetch();
-          void links.refetch();
           void team.folders.refetch();
         }}
       />
@@ -214,7 +220,7 @@ export function MyFilesPlace({ query }: { query: string }) {
     );
   } else {
     const list =
-      files.length === 0 ? (
+      files.length === 0 && chats.waiting ? null : files.length === 0 ? (
         <p className="sub2 lib-no-results">{t("files.noResults")}</p>
       ) : (
         <EntryTable
@@ -233,7 +239,12 @@ export function MyFilesPlace({ query }: { query: string }) {
             <FolderCards folders={allFolders} drop={drop} />
           </Section>
         ) : null}
-        {files.length > 0 || query ? <Section title={t("files.all")}>{list}</Section> : null}
+        {chatsFailed ? <ResultsProblem text={t("files.chats.failed")} onRetry={() => void chats.retry()} /> : null}
+        {files.length > 0 || query || chats.waiting ? (
+          <Section title={t("files.all")} note={chats.waiting ? t("files.chats.waiting") : null}>
+            {list}
+          </Section>
+        ) : null}
       </>
     );
   }

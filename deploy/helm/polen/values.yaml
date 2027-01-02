@@ -46,6 +46,7 @@ gateway:
     driveMasterKey: drive-master-key
   sessionHours: 168
   extensionIds: []
+  directFiles: true
   preStopSeconds: 20
   terminationGraceSeconds: 60
   resources:
@@ -53,7 +54,7 @@ gateway:
       cpu: 50m
       memory: 96Mi
     limits:
-      memory: 256Mi
+      memory: 512Mi
   nodeSelector: {}
   tolerations: []
   affinity: {}

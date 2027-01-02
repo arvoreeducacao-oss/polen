@@ -19,7 +19,7 @@ import { PhoneBlank } from "../states.tsx";
 import { feel } from "../touch.ts";
 import { AddToDrive } from "./add-to-drive.tsx";
 import { useDriveActions, type DriveActions } from "./drive-actions.tsx";
-import { ClosedDrive, DriveFailed, DriveOffline, DriveRoom, DriveSkeleton } from "./drive-parts.tsx";
+import { ChatFilesNote, ClosedDrive, DriveFailed, DriveOffline, DriveRoom, DriveSkeleton } from "./drive-parts.tsx";
 import { FileRows, FolderRows } from "./file-list.tsx";
 import { fileOfEntry, inOrder, type FileOrder, type PhoneFile } from "./files.ts";
 import type { LineAbout } from "./file-words.ts";
@@ -296,6 +296,7 @@ export function PhoneListedScreen({ place }: { place: "mine" | "shared" }) {
           picking={picking}
         />
       )}
+      {sharing || offline || loading || failed ? null : <ChatFilesNote chats={files.chats} />}
       {actions.sheets}
     </DriveRoom>
   );

@@ -59,8 +59,13 @@ export function registerDrive(
   const itemData = new DriveItemData({ data: new ArtifactDataStore(context.db), links, artifacts });
   const offline = client ? new OfflineCopies({ db: context.db, client }) : null;
   const shortcuts = client ? new DriveShortcuts({ db: context.db, client }) : null;
-  const purge = offline ? setInterval(() => void offline.purgeExpired().catch(() => 0), offlinePurgeMs) : null;
+  const tidy = () => {
+    void offline?.purgeExpired().catch(() => 0);
+    void shortcuts?.carryOver();
+  };
+  const purge = client ? setInterval(tidy, offlinePurgeMs) : null;
   purge?.unref();
+  void shortcuts?.carryOver();
   const sync = saver ? new DriveSync({ hub: context.hub, saver, links, artifacts, autoSave }) : null;
   sync?.start();
   void autoSave?.start().catch(() => undefined);

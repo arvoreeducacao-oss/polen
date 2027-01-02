@@ -242,6 +242,7 @@ export function createDriveCalls(options: { driveUrl: string | null; driveMaster
     body: Buffer | Readable | null,
     onAnswer: (status: number, headers: IncomingMessage["headers"], answer: IncomingMessage) => void,
     onError: (error?: unknown) => void,
+    timeoutMs = upstreamTimeoutMs,
   ) => {
     if (!options.driveUrl) {
       onError();
@@ -264,7 +265,7 @@ export function createDriveCalls(options: { driveUrl: string | null; driveMaster
       outgoing.destroy();
       onError(error);
     };
-    outgoing.setTimeout(upstreamTimeoutMs, () => fail());
+    outgoing.setTimeout(timeoutMs, () => fail());
     outgoing.on("error", fail);
     outgoing.on("response", (answer) => {
       if (settled) {

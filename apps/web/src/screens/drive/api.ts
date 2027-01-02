@@ -138,7 +138,11 @@ export const driveApi = {
   uploadCommentImage: (image: File) => {
     const form = new FormData();
     form.append("image", image);
-    return request<DriveCommentImageRef>("/api/drive/comment-images", { method: "POST", body: form });
+    return request<DriveCommentImageRef>(
+      "/api/drive/comment-images",
+      { method: "POST", body: form },
+      { waitsForComputer: true },
+    );
   },
   mentionable: (itemId: string, query: string) =>
     request<DriveMentionable>(`/api/drive/items/${id(itemId)}/mentionable?q=${encodeURIComponent(query)}`),
@@ -163,7 +167,11 @@ export const driveApi = {
   itemStatus: (itemId: string) => request<DriveStatusHistory>(`/api/drive/items/${id(itemId)}/status`),
   roomFiles: (itemId: string) => request<DriveRoomFiles>(`/api/drive/items/${id(itemId)}/room-files`),
   shareRoomImages: (itemId: string, fileIds: string[]) =>
-    request<DriveRoomFiles>(`/api/drive/items/${id(itemId)}/room-files`, { method: "POST", body: json({ fileIds }) }),
+    request<DriveRoomFiles>(
+      `/api/drive/items/${id(itemId)}/room-files`,
+      { method: "POST", body: json({ fileIds }) },
+      { waitsForComputer: true },
+    ),
   alias: (alias: string) => request<DriveAliasOpened>(`/api/drive/aliases/${id(alias)}`),
   screensFocus: (itemId: string) =>
     request<{ proposal: string | null }>(`/api/drive/screens-view/${id(itemId)}/api/focus`),
@@ -193,7 +201,8 @@ export const driveApi = {
     }),
   directory: (query: string) =>
     request<{ results: DrivePrincipalSummary[] }>(`/api/drive/directory?q=${encodeURIComponent(query)}`),
-  openEdit: (itemId: string) => request<DriveEditOpened>(`/api/drive/items/${id(itemId)}/edit`, { method: "POST" }),
+  openEdit: (itemId: string) =>
+    request<DriveEditOpened>(`/api/drive/items/${id(itemId)}/edit`, { method: "POST" }, { waitsForComputer: true }),
   edit: (artifactId: string) => request<{ edit: DriveEdit | null }>(`/api/drive/edits/${id(artifactId)}`),
   resolveEdit: (artifactId: string, choice: DriveEditChoice) =>
     request<{ edit: DriveEdit }>(`/api/drive/edits/${id(artifactId)}/resolve`, {
@@ -203,7 +212,11 @@ export const driveApi = {
   followEdit: (artifactId: string) =>
     request<{ edit: DriveEdit }>(`/api/drive/edits/${id(artifactId)}/follow`, { method: "POST" }),
   continueChat: (itemId: string) =>
-    request<{ conversationId: string }>(`/api/drive/items/${id(itemId)}/continue`, { method: "POST" }),
+    request<{ conversationId: string }>(
+      `/api/drive/items/${id(itemId)}/continue`,
+      { method: "POST" },
+      { waitsForComputer: true },
+    ),
   teamFolders: () => request<DriveTeamFolders>("/api/drive/team-folders"),
   createTeamFolder: (title: string, groupId: string) =>
     request<DriveItem>("/api/drive/folders", {

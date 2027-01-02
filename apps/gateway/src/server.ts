@@ -62,6 +62,7 @@ import { createDesktopCalls } from "./desktop-calls.ts";
 import { createDesktopSignInReturn } from "./desktop-sign-in-return.ts";
 import { createServiceForward, createServiceUpgrade, serviceForwardRoutes } from "./service-forward.ts";
 import { appShell } from "./app-shell.ts";
+import { createDirectFiles } from "./direct-files.ts";
 import { createDriveAppRoutes, createDriveCalls } from "./drive-apps.ts";
 import { createScheduleRoute } from "./schedule.ts";
 import { createSlackTurnsRoute } from "./slack-turns.ts";
@@ -866,6 +867,36 @@ export function createGateway(config: GatewayConfig, deps: GatewayDeps): Gateway
     json: (response, status, body) => json(response, status, body),
   });
 
+  const keepOnComputer = async (request: IncomingMessage, session: SignedInSession) => {
+    const computer = await deps.computers.running(session.computer);
+    if (!computer) return;
+    const target = requestTarget(request.url ?? "/");
+    const upstream = openUpstream(
+      computer,
+      "GET",
+      target,
+      upstreamHeaders(request, target, computer, session.person, false),
+    );
+    upstream.setTimeout(activityIntervalMs, () => upstream.destroy());
+    upstream.on("response", (answer) => answer.resume());
+    upstream.on("error", () => undefined);
+    upstream.end();
+  };
+
+  const directFiles =
+    config.services?.drive && deps.driveMasterKey && config.directFiles !== false
+      ? createDirectFiles({
+          publicOrigin: config.publicOrigin,
+          driveUrl: config.services.drive,
+          roomsUrl: config.services.rooms ?? null,
+          driveMasterKey: deps.driveMasterKey,
+          sessionKey: deps.sessionKey,
+          securityHeaders,
+          keepOnComputer: (request, session) => void keepOnComputer(request, session).catch(() => undefined),
+          track: (session, socket) => track(sessionSockets, session.sid, session.computer, socket),
+        })
+      : null;
+
   const gatewayRoute = async (request: IncomingMessage, response: ServerResponse, url: URL) => {
     if (url.pathname === signInPath && request.method === "GET") return signIn(request, response, url);
     if (url.pathname === callbackPath && request.method === "GET") return callback(request, response, url);
@@ -912,6 +943,7 @@ export function createGateway(config: GatewayConfig, deps: GatewayDeps): Gateway
     const arrivedAt = performance.now();
     const current = await sessionOf(request);
     if (current) {
+      if (await directFiles?.answer(request, response, url, current)) return;
       const signedInAt = performance.now();
       const opened = await deps.computers.open(current.person, undefined, { renewBehind: true });
       const spent = { session: signedInAt - arrivedAt, open: performance.now() - signedInAt };
@@ -1091,6 +1123,8 @@ export function createGateway(config: GatewayConfig, deps: GatewayDeps): Gateway
     const current = await sessionOf(request);
     if (!current) return refuseUpgrade(socket, 401, "Unauthorized");
     if (request.headers.origin !== config.publicOrigin) return refuseUpgrade(socket, 403, "Forbidden");
+    const url = new URL(requestTarget(request.url ?? "/"), config.publicOrigin);
+    if (directFiles?.join(request, socket, head, url, current)) return;
     const opened = await deps.computers.open(current.person);
     if (opened.state !== "ready") return refuseUpgrade(socket, 503, "Service Unavailable");
     track(sessionSockets, current.sid, current.computer, socket);

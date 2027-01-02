@@ -29,6 +29,8 @@ import type {
   WaitingMac,
 } from "@polen/shared";
 import {
+  answeredByGateway,
+  answeredByHeader,
   computerUpdatePath,
   ComputerChange,
   ComputerVersion,
@@ -61,12 +63,16 @@ export function goToSignIn(signIn: string | null): void {
   window.location.assign(`${signIn}?next=${encodeURIComponent(next)}`);
 }
 
-export async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function request<T>(
+  path: string,
+  init: RequestInit = {},
+  options: { waitsForComputer?: boolean } = {},
+): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set(requestMarkerHeader, requestMarkerValue);
   if (init.body && !(init.body instanceof FormData)) headers.set("content-type", "application/json");
   const method = (init.method ?? "GET").toUpperCase();
-  const waits = method === "GET" || method === "HEAD";
+  const waits = options.waitsForComputer ?? (method === "GET" || method === "HEAD");
   const deadline = Date.now() + startingWaitMs;
   for (;;) {
     let response: Response;
@@ -88,7 +94,7 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
       if (computer === "starting" && waits && left > 0 && (await waitForComputer(left))) continue;
       throw new ApiError(response.status, code);
     }
-    setComputerState("ready");
+    if (response.headers.get(answeredByHeader) !== answeredByGateway) setComputerState("ready");
     if (response.status === 204) return undefined as T;
     return (await response.json()) as T;
   }
@@ -221,10 +227,11 @@ export const api = {
   upload: (file: File) => {
     const form = new FormData();
     form.set("file", file);
-    return request<{ file: { id: string; name: string; mime: string; size: number } }>("/api/files", {
-      method: "POST",
-      body: form,
-    });
+    return request<{ file: { id: string; name: string; mime: string; size: number } }>(
+      "/api/files",
+      { method: "POST", body: form },
+      { waitsForComputer: true },
+    );
   },
   fileCover: (id: string) => request<{ cover: FileCover }>(`/api/files/${encodeURIComponent(id)}/cover`),
   pendingApprovals: () => request<{ approvals: Approval[] }>("/api/approvals"),

@@ -41,6 +41,12 @@ describe("gateway configuration", () => {
     );
   });
 
+  it("answers files without the person's computer unless told not to", () => {
+    expect(loadGatewayConfig(base).directFiles).toBe(true);
+    expect(loadGatewayConfig({ ...base, POLEN_GATEWAY_FILES_DIRECT: "false" }).directFiles).toBe(false);
+    expect(() => loadGatewayConfig({ ...base, POLEN_GATEWAY_FILES_DIRECT: "maybe" })).toThrow(GatewayConfigError);
+  });
+
   it("knows the phone app by its user agent only when told", () => {
     expect(loadGatewayConfig(base).phoneAppUserAgent).toBeNull();
     expect(loadGatewayConfig({ ...base, POLEN_PHONE_APP_USER_AGENT: " NorthwindApp/ " }).phoneAppUserAgent).toBe(

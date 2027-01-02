@@ -750,11 +750,24 @@
   margin-bottom: 26px;
 }
 
+.files-section-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0 0 14px;
+}
+
 .files-section-title {
   font-size: 19px;
   font-weight: 750;
   letter-spacing: -0.01em;
-  margin: 0 0 14px;
+  margin: 0;
+}
+
+.files-section-note {
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .files-folders {

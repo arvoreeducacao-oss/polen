@@ -146,9 +146,9 @@ function admitted(route: ForwardRoute, request: IncomingMessage, url: URL): bool
   return carriesProxyToken(request);
 }
 
-class BodyTooLarge extends Error {}
+export class BodyTooLarge extends Error {}
 
-function readBody(request: IncomingMessage, limit: number): Promise<Buffer> {
+export function readRequestBody(request: IncomingMessage, limit: number): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
     let total = 0;
@@ -214,7 +214,7 @@ export function createServiceForward(options: {
         return true;
       }
       try {
-        body = await readBody(request, limit);
+        body = await readRequestBody(request, limit);
       } catch (error) {
         json(response, error instanceof BodyTooLarge ? 413 : 400, { error: errors.invalid });
         return true;
@@ -463,6 +463,70 @@ function refuseUpgrade(socket: Duplex, status: number): void {
   socket.end(`HTTP/1.1 ${status} Refused\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
 }
 
+const upgradeTimeoutMs = 10_000;
+
+export function bridgeServiceSocket(options: {
+  upstream: string;
+  target: string;
+  headers: OutgoingHttpHeaders;
+  request: IncomingMessage;
+  socket: Duplex;
+  head: Buffer;
+  refused: (status: number) => void;
+}): void {
+  const { request, socket, head } = options;
+  const upstream = new URL(options.upstream);
+  const send = upstream.protocol === "https:" ? httpsRequest : httpRequest;
+  const outgoing = send({
+    protocol: upstream.protocol,
+    hostname: upstream.hostname,
+    port: upstream.port || (upstream.protocol === "https:" ? 443 : 80),
+    method: "GET",
+    path: options.target,
+    headers: {
+      connection: "Upgrade",
+      upgrade: "websocket",
+      "sec-websocket-key": single(request.headers["sec-websocket-key"]) ?? "",
+      "sec-websocket-version": single(request.headers["sec-websocket-version"]) ?? "13",
+      ...options.headers,
+    },
+  });
+  let settled = false;
+  const refuse = (status: number) => {
+    if (settled) return;
+    settled = true;
+    outgoing.destroy();
+    if (!socket.destroyed) options.refused(status);
+  };
+  outgoing.setTimeout(upgradeTimeoutMs, () => refuse(504));
+  outgoing.on("upgrade", (answer, upstreamSocket, upstreamHead) => {
+    settled = true;
+    upstreamSocket.setTimeout(0);
+    if (socket.destroyed) {
+      upstreamSocket.destroy();
+      return;
+    }
+    const lines = [`HTTP/1.1 101 ${answer.statusMessage ?? "Switching Protocols"}`];
+    for (let index = 0; index + 1 < answer.rawHeaders.length; index += 2) {
+      lines.push(`${answer.rawHeaders[index]}: ${answer.rawHeaders[index + 1]}`);
+    }
+    socket.write(`${lines.join("\r\n")}\r\n\r\n`);
+    if (upstreamHead.length > 0) socket.write(upstreamHead);
+    if (head.length > 0) upstreamSocket.write(head);
+    upstreamSocket.on("error", () => socket.destroy());
+    upstreamSocket.on("close", () => socket.destroy());
+    socket.on("close", () => upstreamSocket.destroy());
+    upstreamSocket.pipe(socket);
+    socket.pipe(upstreamSocket);
+  });
+  outgoing.on("response", (answer) => {
+    answer.resume();
+    refuse(answer.statusCode ?? 502);
+  });
+  outgoing.on("error", () => refuse(502));
+  outgoing.end();
+}
+
 export function createServiceUpgrade(options: {
   routes: readonly ForwardRoute[];
   desktops: DesktopCalls | null;
@@ -498,42 +562,15 @@ export function createServiceUpgrade(options: {
       refuseUpgrade(socket, 503);
       return true;
     }
-    const upstream = new URL(route.upstream);
-    const send = upstream.protocol === "https:" ? httpsRequest : httpRequest;
-    const outgoing = send({
-      protocol: upstream.protocol,
-      hostname: upstream.hostname,
-      port: upstream.port || (upstream.protocol === "https:" ? 443 : 80),
-      method: "GET",
-      path: target,
-      headers: {
-        connection: "Upgrade",
-        upgrade: "websocket",
-        "sec-websocket-key": single(request.headers["sec-websocket-key"]) ?? "",
-        "sec-websocket-version": single(request.headers["sec-websocket-version"]) ?? "13",
-        ...deviceHeaders(resigned),
-      },
+    bridgeServiceSocket({
+      upstream: route.upstream,
+      target,
+      headers: deviceHeaders(resigned),
+      request,
+      socket,
+      head,
+      refused: (status) => refuseUpgrade(socket, status),
     });
-    outgoing.on("upgrade", (answer, upstreamSocket, upstreamHead) => {
-      const lines = [`HTTP/1.1 101 ${answer.statusMessage ?? "Switching Protocols"}`];
-      for (let index = 0; index + 1 < answer.rawHeaders.length; index += 2) {
-        lines.push(`${answer.rawHeaders[index]}: ${answer.rawHeaders[index + 1]}`);
-      }
-      socket.write(`${lines.join("\r\n")}\r\n\r\n`);
-      if (upstreamHead.length > 0) socket.write(upstreamHead);
-      if (head.length > 0) upstreamSocket.write(head);
-      upstreamSocket.on("error", () => socket.destroy());
-      upstreamSocket.on("close", () => socket.destroy());
-      socket.on("close", () => upstreamSocket.destroy());
-      upstreamSocket.pipe(socket);
-      socket.pipe(upstreamSocket);
-    });
-    outgoing.on("response", (answer) => {
-      refuseUpgrade(socket, answer.statusCode ?? 502);
-      answer.resume();
-    });
-    outgoing.on("error", () => refuseUpgrade(socket, 502));
-    outgoing.end();
     return true;
   };
 }
