@@ -28,6 +28,7 @@ function drawnIcon(name: string, resting: IconPath[], filled = resting): Icon {
   return Drawn;
 }
 
+export const HomeIcon = drawnIcon("HomeIcon", iconPaths.home, iconPaths.homeOn);
 export const ChatIcon = drawnIcon("ChatIcon", iconPaths.chats, iconPaths.chatsOn);
 export const AgentIcon = drawnIcon("AgentIcon", iconPaths.agent, iconPaths.agentOn);
 export const CompanyAgentsIcon = drawnIcon("CompanyAgentsIcon", iconPaths.agents);

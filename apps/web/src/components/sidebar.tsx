@@ -1,11 +1,14 @@
+import { DotsThreeIcon, FolderSimpleDashedIcon, PushPinIcon, SidebarSimpleIcon } from "@phosphor-icons/react";
 import {
-  DotsThreeIcon,
-  FolderSimpleDashedIcon,
-  HouseIcon,
-  PushPinIcon,
-  SidebarSimpleIcon,
-} from "@phosphor-icons/react";
-import { AppsIcon, ChatIcon, ComposeIcon, FolderIcon, ProjectsIcon, SearchIcon, SettingsIcon } from "./icons.tsx";
+  AppsIcon,
+  ChatIcon,
+  ComposeIcon,
+  FolderIcon,
+  HomeIcon,
+  ProjectsIcon,
+  SearchIcon,
+  SettingsIcon,
+} from "./icons.tsx";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { sidebarWidthLimits, type Conversation, type SidebarSize } from "@polen/shared";
 import { readSidebarHint, rememberSidebarHint } from "../lib/sidebar-hint.ts";
@@ -198,7 +201,7 @@ export function Sidebar({ overlay = false }: { overlay?: boolean }) {
         </button>
         <nav className="nav">
           <NavLink className={({ isActive }) => `ni${isActive ? " on" : ""}`} to="/" end aria-label={t("nav.home")}>
-            <HouseIcon size={21} weight="bold" />
+            <HomeIcon size={21} />
             <span className="side-label">{t("nav.home")}</span>
           </NavLink>
           <NavLink className={`ni${inChats || conversationId ? " on" : ""}`} to={chatsPath} aria-label={t("nav.chats")}>

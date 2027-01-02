@@ -14,6 +14,7 @@ import {
   CompanyAgentsLineIcon,
   ComposeIcon,
   FolderIcon,
+  HomeIcon,
   MenuIcon,
   PictureIcon,
   ProjectsIcon,
@@ -97,6 +98,8 @@ describe("the bar at the foot of the phone", () => {
     { name: "research", drawn: <ResearchIcon /> },
     { name: "image", drawn: <PictureIcon /> },
     { name: "temporary", drawn: <TemporaryIcon /> },
+    { name: "home", drawn: <HomeIcon /> },
+    { name: "homeOn", drawn: <HomeIcon weight="fill" /> },
   ] as const)("draws $name in the app as the page draws it, and only with shapes", ({ name, drawn }) => {
     const icon = appIcon(name);
     expect(paths(icon).length).toBeGreaterThan(0);
