@@ -1,3 +1,4 @@
+import { drivePreviewPath } from "@polen/shared/frames";
 import type { AreaContext, AreaModule } from "../context.ts";
 import { PreviewSigner } from "../work/artifacts/preview-token.ts";
 import { ArtifactDataStore } from "../work/artifacts/data.ts";
@@ -11,7 +12,7 @@ import { DriveItemData } from "./item-data.ts";
 import { DriveLinks } from "./links.ts";
 import { DriveShortcuts } from "./shortcuts.ts";
 import { OfflineCopies } from "./offline.ts";
-import { drivePreviewLifetimeMs, drivePreviewPath, drivePreviewRoutes } from "./preview.ts";
+import { drivePreviewLifetimeMs, drivePreviewRoutes } from "./preview.ts";
 import { driveRoutes } from "./routes.ts";
 import { DocumentRoomSockets, documentRoomRoutes, type DocumentRoomClient } from "./document-rooms.ts";
 import { DriveSaver } from "./save.ts";

@@ -28,15 +28,15 @@ import type { ChatRepository } from "../../../chat/repository.ts";
 import type { FileService } from "../../../files/service.ts";
 import { fileSecurityPolicy } from "../../../http/file-headers.ts";
 import { markdownToBlocks } from "@polen/shared/document-edit";
+import { artifactStorageBridgeScript, previewSecurityPolicy } from "@polen/shared/frames";
 import { spreadsheetFromFile, spreadsheetTitle } from "../editable/spreadsheet/from-file.ts";
 import { checkEditableFiles } from "../editable/files.ts";
 import { parseJson } from "../../../http/validation.ts";
 import type { ProjectRepository } from "../projects/repository.ts";
-import { artifactStorageBridgeScript } from "../../apps/bridge-script.ts";
 import type { ArtifactDataStore, WriteArtifactDataResult } from "./data.ts";
 import type { ArtifactRepository } from "./repository.ts";
 import type { PreviewSigner } from "./preview-token.ts";
-import { previewDocument, previewSecurityPolicy, runtimeSource, type RuntimeName } from "./preview.ts";
+import { previewDocument, runtimeSource, type RuntimeName } from "./preview.ts";
 import { ensureGitRepository, workspaceFiles, writeWorkspace } from "./workspace.ts";
 
 const VersionParams = z.object({ id: z.string().min(1), version: z.coerce.number().int().min(1) });

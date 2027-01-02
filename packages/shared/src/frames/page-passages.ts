@@ -5,8 +5,8 @@ import {
   pagePassageFocusType,
   pagePassageMarksType,
   pagePieceCommentType,
-} from "@polen/shared";
-import { jsonForScript } from "../work/artifacts/preview.ts";
+} from "../index.ts";
+import { jsonForScript } from "./html.ts";
 import { pagePieceFunctions } from "./page-pieces.ts";
 
 const maxMarks = 1000;

@@ -2,17 +2,9 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { inlineScript, jsonForScript, previewSecurityPolicy } from "@polen/shared/frames";
 import { PreviewSigner } from "./preview-token.ts";
-import {
-  compileReact,
-  inlineScript,
-  jsonForScript,
-  previewDocument,
-  previewSecurityPolicy,
-  runtimeSource,
-  runtimeVersion,
-  useArtifactRuntimeFolder,
-} from "./preview.ts";
+import { compileReact, previewDocument, runtimeSource, runtimeVersion, useArtifactRuntimeFolder } from "./preview.ts";
 
 describe("previewSecurityPolicy", () => {
   it("keeps every preview off the network and inside a sandbox", () => {

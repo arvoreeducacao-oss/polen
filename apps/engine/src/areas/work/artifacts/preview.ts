@@ -5,8 +5,14 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { transform } from "sucrase";
 import { editableArtifactText, type ArtifactKind, type ArtifactPreviewTheme } from "@polen/shared";
-
-export type PreviewMode = "preview" | "export";
+import {
+  escapeHtml,
+  inlineScript,
+  jsonForScript,
+  previewSecurityPolicy,
+  withBootScript,
+  type PreviewMode,
+} from "@polen/shared/frames";
 
 export type RuntimeName = "react" | "mermaid";
 
@@ -25,60 +31,6 @@ const palette: Record<ArtifactPreviewTheme, { background: string; text: string; 
   light: { background: "#fcfcfb", text: "#16191a", muted: "#5b6361", error: "#a2382a" },
   dark: { background: "#171b19", text: "#e7ece9", muted: "#a0a9a5", error: "#f09a8c" },
 };
-
-const scriptedKinds = new Set<ArtifactKind>(["html", "react", "mermaid"]);
-
-export type PreviewSandboxOptions = { downloads?: boolean; popups?: boolean };
-
-export function previewSecurityPolicy(
-  kind: ArtifactKind,
-  mode: PreviewMode,
-  options: PreviewSandboxOptions = {},
-): string {
-  const scripts = scriptedKinds.has(kind)
-    ? `script-src ${mode === "preview" ? "'self' " : ""}'unsafe-inline' 'unsafe-eval'`
-    : "script-src 'none'";
-  return [
-    "default-src 'none'",
-    scripts,
-    "style-src 'unsafe-inline'",
-    "img-src data: blob:",
-    "font-src data:",
-    "media-src data: blob:",
-    "connect-src 'none'",
-    "form-action 'none'",
-    "base-uri 'none'",
-    ...(mode === "preview"
-      ? [
-          `sandbox allow-scripts allow-forms allow-modals${options.downloads ? " allow-downloads" : ""}${
-            options.popups ? " allow-popups allow-popups-to-escape-sandbox" : ""
-          }`,
-        ]
-      : []),
-  ].join("; ");
-}
-
-export function escapeHtml(text: string): string {
-  return text
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
-export function inlineScript(code: string): string {
-  return code.replace(/<\/(script)/gi, "<\\/$1").replace(/<!--/g, "<\\!--");
-}
-
-export function jsonForScript(value: unknown): string {
-  return JSON.stringify(value)
-    .replaceAll("<", "\\u003c")
-    .replaceAll(">", "\\u003e")
-    .replaceAll("&", "\\u0026")
-    .replaceAll("\u2028", "\\u2028")
-    .replaceAll("\u2029", "\\u2029");
-}
 
 function errorReporterScript(theme: ArtifactPreviewTheme): string {
   const colors = palette[theme];
@@ -200,20 +152,6 @@ function mermaidBody(input: PreviewInput): string {
   }
 })();`;
   return `<div id="root"></div><script>${errorReporterScript(input.theme)}</script>${runtimeTag("mermaid", input.mode, runtimeVersion("mermaid"))}<script>${render}</script>`;
-}
-
-const htmlOpenings = [/<head(\s[^>]*)?>/i, /<html(\s[^>]*)?>/i, /<!doctype[^>]*>/i];
-
-export function withBootScript(html: string, script: string): string {
-  const tag = `<script>${inlineScript(script)}</script>`;
-  for (const opening of htmlOpenings) {
-    const match = opening.exec(html);
-    if (match) {
-      const end = match.index + match[0].length;
-      return `${html.slice(0, end)}${tag}${html.slice(end)}`;
-    }
-  }
-  return `${tag}${html}`;
 }
 
 export function previewDocument(input: PreviewInput): string {

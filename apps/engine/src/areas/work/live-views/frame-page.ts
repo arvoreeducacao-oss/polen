@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { liveViewLimits, type LiveViewTable } from "@polen/shared";
 import { brand } from "@polen/shared/brand";
-import { escapeHtml, inlineScript, jsonForScript } from "../artifacts/preview.ts";
+import { escapeHtml, inlineScript, jsonForScript } from "@polen/shared/frames";
 
 const lightVariables = {
   "--bg": "#f4f4f2",

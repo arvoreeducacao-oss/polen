@@ -70,6 +70,7 @@ import {
   DriveRoomImagesBody,
   type DriveStatus,
 } from "@polen/shared";
+import { driveHtmlFrame, linksOpenFromAdmin, parsePageEntry } from "@polen/shared/frames";
 import { parseJson } from "../../http/validation.ts";
 import type { DriveClient } from "./client.ts";
 import type { PreviewSigner } from "../work/artifacts/preview-token.ts";
@@ -82,7 +83,7 @@ import { sharedDataRoutes } from "./shared-data-routes.ts";
 import { itemDataRoutes, type DriveItemData } from "./item-data.ts";
 import type { OfflineCopies } from "./offline.ts";
 import type { DriveShortcuts } from "./shortcuts.ts";
-import { drivePreviewUrl, linksOpenFromAdmin, pageHtmlEntry, pageLinksOpen, parsePageEntry } from "./preview.ts";
+import { drivePreviewUrl } from "./preview.ts";
 import { publicLink, type DriveLinks } from "./links.ts";
 import { fileSecurityPolicy } from "../../http/file-headers.ts";
 import type { DriveSaver } from "./save.ts";
@@ -299,11 +300,9 @@ export function driveRoutes(client: DriveClient | null, local: DriveLocal): Hono
     const chosen = theme.success ? theme.data.theme : "light";
     if (version.data.manifest.kind === "page") {
       const wanted = parsePageEntry(c.req.query());
-      if (!pageHtmlEntry(version.data.manifest, wanted)) return c.json({ error: "not_found" }, 404);
-      return c.json({
-        url: drivePreviewUrl(signer, id, number.data, chosen, wanted),
-        links: pageLinksOpen(version.data, wanted),
-      });
+      const frame = driveHtmlFrame(version.data, wanted);
+      if (!frame) return c.json({ error: "not_found" }, 404);
+      return c.json({ url: drivePreviewUrl(signer, id, number.data, chosen, wanted), links: frame.links });
     }
     if (version.data.manifest.kind !== "artifact") return c.json({ error: "not_found" }, 404);
     return c.json({

@@ -5,9 +5,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { WebSocket, WebSocketServer } from "ws";
 import { deriveDriveKey, identityHeader, type Person } from "@polen/identity";
 import { DeviceCallVerifier, deviceHeader, type DeviceRef } from "@polen/identity/device";
-import { answeredByHeader, documentRoomSocketPath, requestMarkerHeaders } from "@polen/shared";
+import { answeredByHeader, documentRoomSocketPath, pagePassageMarksType, requestMarkerHeaders } from "@polen/shared";
 import type { ComputerTarget, Computers, OpenResult } from "./computers.ts";
 import type { GatewayConfig } from "./config.ts";
+import { FrameSeals } from "./frame-seals.ts";
 import { OidcClient } from "./oidc.ts";
 import { MemoryPersonStore } from "./push/store.ts";
 import { RoomTickets } from "./room-tickets.ts";
@@ -225,6 +226,7 @@ async function setup(
     };
     return {
       cookie,
+      sid,
       ask,
       join,
       signOut: () => people.update(computerOf(person), (state) => withoutSession(state, sid)),
@@ -582,6 +584,165 @@ describe("live documents that do not wait for the person's computer", () => {
     const answer = await ask(enter);
     expect(answer.status).toBe(503);
     expect(await answer.json()).toEqual({ error: "unavailable" });
+    expect(context.opens()).toBe(0);
+  });
+});
+
+describe("pages that do not wait for the person's computer", () => {
+  const brief = "launch_brief_001";
+  const author = "person_bruno_001";
+  const markup = "<!doctype html><html><head><title>Brief</title></head><body><h1>Launch brief</h1></body></html>";
+  const blob = { sha256: sha, size: markup.length, mediaType: "text/html", name: "brief.html" };
+  const html = { kind: "artifact", artifactKind: "html", language: null, content: blob };
+  const page = {
+    kind: "page",
+    tabs: {
+      document: [
+        {
+          number: 2,
+          itemVersion: 3,
+          content: { type: "html", blob },
+          label: null,
+          authorId: author,
+          createdAt: "2026-11-25T12:00:00.000Z",
+        },
+      ],
+    },
+  };
+  const versionOf = (manifest: unknown, admins: string[] = []) => ({
+    itemId: brief,
+    number: 3,
+    authorId: author,
+    manifest,
+    createdAt: "2026-11-25T12:00:00.000Z",
+    adminAuthorIds: admins,
+  });
+  const driveWith =
+    (version: unknown, allowed: () => boolean = () => true) =>
+    (seen: Seen): Answer => {
+      const computer = seen.device?.kind === "computer" ? seen.device.name : "";
+      if (computer !== "moss-ada" || !allowed()) return { status: 404, body: { error: "not_found" } };
+      if (seen.target.includes("/blobs/")) return { status: 200, body: markup, type: "application/octet-stream" };
+      return { status: 200, body: version };
+    };
+  const pageAddress = `/api/drive/items/${brief}/versions/3/preview-url?theme=light&tab=document&entry=2`;
+  const artifactAddress = `/api/drive/items/${brief}/versions/3/preview-url?theme=light`;
+  type Session = Awaited<ReturnType<Awaited<ReturnType<typeof setup>>["signIn"]>>;
+  const linkTo = async (session: Session, address: string) =>
+    (await (await session.ask(address)).json()) as { url: string; links: boolean };
+
+  it("opens a page while the computer is asleep, in a sandbox with no network", async () => {
+    const context = await setup({ answer: driveWith(versionOf(page)) });
+    const session = await context.signIn(ada);
+    const link = await linkTo(session, pageAddress);
+    expect(link.links).toBe(false);
+    expect(link.url).toMatch(new RegExp(`^/api/drive-preview/${brief}/3\\?seal=`));
+    const frame = await session.ask(link.url);
+    expect(frame.status).toBe(200);
+    expect(frame.headers.get("content-type")).toBe("text/html; charset=utf-8");
+    expect(frame.headers.get("cache-control")).toBe("private, no-store");
+    expect(frame.headers.get("set-cookie")).toBeNull();
+    const policy = frame.headers.get("content-security-policy") ?? "";
+    expect(policy).toContain("connect-src 'none'");
+    expect(policy).toMatch(/sandbox allow-scripts allow-forms allow-modals allow-downloads$/);
+    const body = await frame.text();
+    expect(body).toContain("<h1>Launch brief</h1>");
+    expect(body).toContain(pagePassageMarksType);
+    expect(body).not.toContain('window, "polen"');
+    expect(context.drive.seen.map((seen) => seen.target)).toEqual([
+      `/drive/api/items/${brief}/versions/3`,
+      `/drive/api/items/${brief}/blobs/${sha}`,
+    ]);
+    expect(context.opens()).toBe(0);
+  });
+
+  it("gives an app its storage, and lets links open only when an admin wrote it", async () => {
+    for (const admins of [[], [author]]) {
+      const context = await setup({ answer: driveWith(versionOf(html, admins)) });
+      const session = await context.signIn(ada);
+      const link = await linkTo(session, `${artifactAddress}&links=1&admin=1`);
+      expect(link.links).toBe(admins.length > 0);
+      const frame = await session.ask(`${link.url}&links=1&admin=1`);
+      const policy = frame.headers.get("content-security-policy") ?? "";
+      expect(policy.includes("allow-popups")).toBe(admins.length > 0);
+      expect(policy).not.toContain("allow-same-origin");
+      const body = await frame.text();
+      expect(body).toContain('window, "polen"');
+      expect(body.includes("noopener,noreferrer")).toBe(admins.length > 0);
+    }
+  });
+
+  it("opens a page only through the link of that person, that session and that version", async () => {
+    const context = await setup({ answer: driveWith(versionOf(page)) });
+    const session = await context.signIn(ada);
+    const { url } = await linkTo(session, pageAddress);
+    const other = await context.signIn(bruno);
+    expect((await other.ask(pageAddress)).status).toBe(404);
+    const asked = context.drive.seen.length;
+    expect((await other.ask(url)).status).toBe(403);
+    expect((await (await context.signIn(ada)).ask(url)).status).toBe(403);
+    expect((await session.ask(url.replace("/3?", "/2?"))).status).toBe(403);
+    expect((await session.ask(url.replace(brief, "another_brief_01"))).status).toBe(403);
+    expect((await session.ask(url.replace(/seal=([^.]+)\.[^.]+/, "seal=$1.e30"))).status).toBe(403);
+    expect((await session.ask(`/api/drive-preview/${brief}/3?seal=forged`)).status).toBe(403);
+    const late = new FrameSeals({ key: sessionKey, nowSeconds: () => 1_000 });
+    const old = late.issue(
+      { itemId: brief, version: 3 },
+      { sha256: sha, links: true, app: true },
+      { computer: "moss-ada", sid: session.sid },
+    );
+    expect((await session.ask(`/api/drive-preview/${brief}/3?seal=${old}`)).status).toBe(403);
+    expect(context.drive.seen).toHaveLength(asked);
+    await session.signOut();
+    expect((await session.ask(url)).status).toBe(401);
+  });
+
+  it("asks the Drive again when the page opens, so access taken away in between closes it", async () => {
+    let allowed = true;
+    const context = await setup({ answer: driveWith(versionOf(page), () => allowed) });
+    const session = await context.signIn(ada);
+    const { url } = await linkTo(session, pageAddress);
+    allowed = false;
+    const frame = await session.ask(url);
+    expect(frame.status).toBe(404);
+    expect(await frame.text()).toBe("Not found");
+  });
+
+  it("leaves what needs the computer's tools, and what is too large, to the computer", async () => {
+    const large = { ...html, content: { ...blob, size: 9 * 1024 * 1024 } };
+    for (const manifest of [{ ...html, artifactKind: "react" }, { ...html, artifactKind: "mermaid" }, large]) {
+      const context = await setup({ awake: true, answer: driveWith(versionOf(manifest)) });
+      const session = await context.signIn(ada);
+      expect(await (await session.ask(artifactAddress)).json()).toEqual({ from: "computer" });
+      const signedByComputer = `/api/drive-preview/${brief}/3?exp=1&sig=signature&theme=light`;
+      expect(await (await session.ask(signedByComputer)).json()).toEqual({ from: "computer" });
+    }
+  });
+
+  it("lets a computer that is awake keep its own copy of the page", async () => {
+    const context = await setup({ awake: true, answer: driveWith(versionOf(page)) });
+    const session = await context.signIn(ada);
+    await session.ask((await linkTo(session, pageAddress)).url);
+    await expect
+      .poll(() => context.asked)
+      .toEqual([{ method: "GET", target: `/api/drive/items/${brief}/blobs/${sha}`, identity: true }]);
+  });
+
+  it("reads and writes what people share inside a page while the computer is asleep", async () => {
+    const context = await setup();
+    const { ask } = await context.signIn(ada);
+    const calls: [string, string][] = [
+      ["GET", `/items/${plan}/shared-data?prefix=vote`],
+      ["GET", `/items/${plan}/shared-data/vote%3Aada`],
+      ["PUT", `/items/${plan}/shared-data/vote%3Aada`],
+      ["DELETE", `/items/${plan}/shared-data/vote%3Aada`],
+    ];
+    for (const [method, path] of calls) {
+      const body = method === "PUT" ? JSON.stringify({ value: "yes" }) : null;
+      const answer = await ask(`/api/drive${path}`, { method, body });
+      expect([method, path, answer.status]).toEqual([method, path, 200]);
+      expect(context.drive.seen.at(-1)).toMatchObject({ method, target: `/drive/api${path}`, body: body ?? "" });
+    }
     expect(context.opens()).toBe(0);
   });
 });

@@ -24,11 +24,11 @@ import {
   type AppList,
   type AppPermission,
 } from "@polen/shared";
+import { appBridgeScript, previewSecurityPolicy } from "@polen/shared/frames";
 import { parseJson } from "../../http/validation.ts";
 import type { ArtifactDataStore } from "../work/artifacts/data.ts";
 import type { PreviewSigner } from "../work/artifacts/preview-token.ts";
-import { previewDocument, previewSecurityPolicy } from "../work/artifacts/preview.ts";
-import { appBridgeScript } from "./bridge-script.ts";
+import { previewDocument } from "../work/artifacts/preview.ts";
 import type { AppConnectorCalls } from "./connector-calls.ts";
 import type { AppEvents } from "./events.ts";
 import { isAllowed, type AppRepository, type LoadedApp } from "./repository.ts";
