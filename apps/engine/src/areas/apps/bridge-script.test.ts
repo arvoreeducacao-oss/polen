@@ -7,8 +7,8 @@ import {
   artifactStorageMethods,
   declaredAsks,
 } from "@polen/shared";
+import { appBridgeScript, artifactStorageBridgeScript } from "@polen/shared/frames";
 import { previewDocument } from "../work/artifacts/preview.ts";
-import { appBridgeScript, artifactStorageBridgeScript } from "./bridge-script.ts";
 
 type Listener = (event: { source: unknown; data: unknown }) => void;
 

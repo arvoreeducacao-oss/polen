@@ -1,4 +1,5 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
+import { useId } from "react";
 import type {
   ArtifactPreviewTheme,
   DriveAccessList,
@@ -407,14 +408,15 @@ export function useDriveEdit(artifactId: string, latestVersion: number, enabled:
   });
 }
 
+const linkOfOneFrame = { staleTime: "static", gcTime: 0, retry: false } as const;
+
 export function useDrivePreviewUrl(itemId: string, number: number, theme: ArtifactPreviewTheme, enabled: boolean) {
+  const frame = useId();
   return useQuery({
-    queryKey: driveKeys.preview(itemId, number, theme),
+    queryKey: [...driveKeys.preview(itemId, number, theme), frame],
     queryFn: () => driveApi.previewUrl(itemId, number, theme),
     enabled,
-    staleTime: 30_000,
-    gcTime: 30_000,
-    retry: false,
+    ...linkOfOneFrame,
   });
 }
 
@@ -426,13 +428,12 @@ export function useDrivePagePreviewUrl(
   entry: number,
   enabled: boolean,
 ) {
+  const frame = useId();
   return useQuery({
-    queryKey: driveKeys.pagePreview(itemId, number, theme, tab, entry),
+    queryKey: [...driveKeys.pagePreview(itemId, number, theme, tab, entry), frame],
     queryFn: () => driveApi.pagePreviewUrl(itemId, number, theme, tab, entry),
     enabled,
-    staleTime: 30_000,
-    gcTime: 30_000,
-    retry: false,
+    ...linkOfOneFrame,
   });
 }
 

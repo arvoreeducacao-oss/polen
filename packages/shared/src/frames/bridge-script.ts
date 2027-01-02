@@ -1,5 +1,5 @@
-import { appBridgeCallType, appBridgeResultType } from "@polen/shared";
-import { jsonForScript } from "../work/artifacts/preview.ts";
+import { appBridgeCallType, appBridgeResultType } from "../index.ts";
+import { jsonForScript } from "./html.ts";
 
 const storageMembers = `storage: {
       get: function(key){ return call("storage.get", { key: text(key) }); },

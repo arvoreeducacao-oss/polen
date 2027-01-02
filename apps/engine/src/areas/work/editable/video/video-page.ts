@@ -15,7 +15,7 @@ import {
   type Video,
 } from "@polen/shared";
 import { deckFrameDocument } from "@polen/shared/deck-frame";
-import { jsonForScript } from "../../artifacts/preview.ts";
+import { jsonForScript } from "@polen/shared/frames";
 
 export type VideoPageFont = { family: string; weight: string; style: "normal" | "italic"; path: string };
 

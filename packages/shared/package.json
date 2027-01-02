@@ -15,6 +15,7 @@
     "./spreadsheet/office-files": "./src/spreadsheet/office-files.ts",
     "./document-edit": "./src/document-edit.ts",
     "./deck-frame": "./src/frames/deck-frame.ts",
+    "./frames": "./src/frames/index.ts",
     "./handover": "./src/handover.ts",
     "./document-room": "./src/editable/document-room.ts",
     "./live-room": "./src/editable/live-room.ts",

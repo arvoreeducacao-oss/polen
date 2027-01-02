@@ -1,9 +1,4 @@
-import {
-  pagePassageCommentType,
-  pagePassageFocusType,
-  pagePassageMarksType,
-  pagePieceCommentType,
-} from "@polen/shared";
+import { pagePassageCommentType, pagePassageFocusType, pagePassageMarksType, pagePieceCommentType } from "../index.ts";
 import { describe, expect, it } from "vitest";
 import { pagePassageScript } from "./page-passages.ts";
 

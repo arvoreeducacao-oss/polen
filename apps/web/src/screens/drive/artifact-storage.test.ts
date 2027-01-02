@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "../../lib/api.ts";
+import { computerState, resetComputerForTests, setComputerState } from "../../lib/computer.ts";
 import { answerStorageCall, parseStorageCall } from "../apps/bridge.ts";
 import { driveItemStorageHost } from "./artifact-storage.ts";
 
@@ -21,6 +22,7 @@ function stubDrive(answer: (url: string, method: string) => Response): Fetched[]
 }
 
 afterEach(() => {
+  resetComputerForTests();
   vi.unstubAllGlobals();
 });
 
@@ -71,6 +73,20 @@ describe("driveItemStorageHost", () => {
     });
     expect(await answerStorageCall(storage, shared!)).toMatchObject({ ok: false, error: "shared_unavailable" });
     await expect(storage.shared.read("ticket:1042")).rejects.toBeInstanceOf(ApiError);
+  });
+
+  it("holds what a page saves until the person's computer is up", async () => {
+    resetComputerForTests(async () => null);
+    let up = false;
+    const fetched = stubDrive(() =>
+      up ? new Response(null, { status: 204 }) : Response.json({ error: "computer_starting" }, { status: 503 }),
+    );
+    const saved = driveItemStorageHost("item_queue_0001").writeData("filters", { owner: "lin" });
+    await expect.poll(computerState).toBe("starting");
+    up = true;
+    setComputerState("ready");
+    await saved;
+    expect(fetched.map((call) => call.body)).toEqual([{ value: { owner: "lin" } }, { value: { owner: "lin" } }]);
   });
 
   it("rejects an answer of the wrong shape", async () => {

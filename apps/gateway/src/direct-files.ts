@@ -12,12 +12,21 @@ import {
   DriveCommentImageType,
   DriveError,
   DriveMe,
+  DriveVersion,
   hasRequestMarker,
   type DocumentRoomEntry,
   type DocumentRoomTicket,
   type DriveStatus,
 } from "@polen/shared";
+import {
+  driveFrameHeaders,
+  driveHtmlDocument,
+  driveHtmlFrame,
+  drivePreviewPath,
+  parsePageEntry,
+} from "@polen/shared/frames";
 import { createDriveCalls, type DriveCalls } from "./drive-apps.ts";
+import { FrameSeals } from "./frame-seals.ts";
 import { BodyTooLarge, bridgeServiceSocket, readRequestBody, serviceAnswerPolicy } from "./service-forward.ts";
 import { RoomTickets } from "./room-tickets.ts";
 
@@ -28,6 +37,8 @@ const roomsPrefix = "/drive/rooms/api";
 const maxBodyBytes = 1_000_000;
 const maxRoomSeedBytes = 48 * 1024 * 1024;
 const maxSmallAnswerBytes = 64 * 1024;
+const maxVersionBytes = 4 * 1024 * 1024;
+const maxFrameBytes = 8 * 1024 * 1024;
 const answerTimeoutMs = 10_000;
 const contentTimeoutMs = 60_000;
 
@@ -40,6 +51,7 @@ const segments: Record<string, string> = {
   sha256: "[a-f0-9]{64}",
   frame: "f_[0-9a-z]{4,32}",
   position: "[0-9]{1,2}",
+  key: "(?:[A-Za-z0-9._:-]|%3[Aa]){1,384}",
   alias: "[a-z][a-z0-9-]*(?::|%3[Aa])[A-Za-z0-9._~-]{1,200}",
 };
 
@@ -84,6 +96,10 @@ const driveRoutes: readonly DriveRoute[] = [
   driveRoute("POST", "/items/:id/versions/:number/restore"),
   driveRoute("GET", "/items/:id/blobs/:sha256", { content: { kind: "attachment" }, keptByComputer: true }),
   driveRoute("GET", "/items/:id/room-files"),
+  driveRoute("GET", "/items/:id/shared-data"),
+  driveRoute("GET", "/items/:id/shared-data/:key"),
+  driveRoute("PUT", "/items/:id/shared-data/:key"),
+  driveRoute("DELETE", "/items/:id/shared-data/:key"),
   driveRoute("GET", "/items/:id/design-pictures/:frame", {
     content: { kind: "picture", types: ["image/webp"], cacheControl: "private, max-age=3600" },
   }),
@@ -121,6 +137,8 @@ const driveRoutes: readonly DriveRoute[] = [
   driveRoute("DELETE", "/shortcuts/pins/:id"),
 ];
 
+const previewUrlPath = pathPattern("/items/(:id)/versions/(:number)/preview-url");
+const framePath = new RegExp(`^${drivePreviewPath}/(${segments.id})/(${segments.number})$`);
 const roomPath = pathPattern("/items/(:id)/room");
 const roomSeedPath = pathPattern("/items/(:id)/room/seed");
 const roomTicketPath = pathPattern("/items/(:id)/room/ticket");
@@ -143,7 +161,7 @@ export type DirectFiles = {
   join(request: IncomingMessage, socket: Duplex, head: Buffer, url: URL, session: FilesSession): boolean;
 };
 
-async function readAnswer(stream: Readable, limit: number): Promise<unknown> {
+async function readText(stream: Readable, limit: number): Promise<string | null> {
   const chunks: Buffer[] = [];
   let total = 0;
   try {
@@ -153,7 +171,16 @@ async function readAnswer(stream: Readable, limit: number): Promise<unknown> {
       if (total > limit) return null;
       chunks.push(bytes);
     }
-    return JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown;
+    return new TextDecoder().decode(Buffer.concat(chunks));
+  } catch {
+    return null;
+  }
+}
+
+async function readAnswer(stream: Readable, limit: number): Promise<unknown> {
+  const text = await readText(stream, limit);
+  try {
+    return text === null ? null : (JSON.parse(text) as unknown);
   } catch {
     return null;
   }
@@ -192,7 +219,7 @@ export function createDirectFiles(options: {
   driveMasterKey: Buffer;
   sessionKey: Buffer;
   securityHeaders: () => OutgoingHttpHeaders;
-  keepOnComputer: (request: IncomingMessage, session: FilesSession) => void;
+  keepOnComputer: (request: IncomingMessage, session: FilesSession, target?: string) => void;
   track: (session: FilesSession, socket: Duplex) => void;
   nowSeconds?: () => number;
 }): DirectFiles {
@@ -200,10 +227,9 @@ export function createDirectFiles(options: {
   const rooms = options.roomsUrl
     ? createDriveCalls({ driveUrl: options.roomsUrl, driveMasterKey: options.driveMasterKey })
     : null;
-  const tickets = new RoomTickets({
-    key: options.sessionKey,
-    ...(options.nowSeconds ? { nowSeconds: options.nowSeconds } : {}),
-  });
+  const signing = { key: options.sessionKey, ...(options.nowSeconds ? { nowSeconds: options.nowSeconds } : {}) };
+  const tickets = new RoomTickets(signing);
+  const frames = new FrameSeals(signing);
   const refusedRooms = new WebSocketServer({ noServer: true });
 
   const signed = (session: FilesSession, method: string, target: string, body: Buffer | null) =>
@@ -303,6 +329,48 @@ export function createDirectFiles(options: {
     return reply(call, failure.status, { error: failure.error });
   };
 
+  const previewUrl = async (call: Call, itemId: string, version: number): Promise<boolean> => {
+    const target = `${drivePrefix}/items/${itemId}/versions/${version}`;
+    const answered = await ask(drive, call.session, "GET", target, null, answerTimeoutMs);
+    if (!answered) return false;
+    if (answered.status !== 200) {
+      const failure = await failureOf(answered);
+      return failure.error === "signed_out" ? false : reply(call, failure.status, { error: failure.error });
+    }
+    const opened = DriveVersion.safeParse(await readAnswer(answered.stream, maxVersionBytes));
+    const wanted = parsePageEntry(Object.fromEntries(call.url.searchParams));
+    const frame = opened.success ? driveHtmlFrame(opened.data, wanted) : null;
+    if (!frame || frame.blob.size > maxFrameBytes) return false;
+    const { links, app } = frame;
+    const seal = frames.issue({ itemId, version }, { sha256: frame.blob.sha256, links, app }, call.session);
+    return reply(call, 200, { url: `${drivePreviewPath}/${itemId}/${version}?seal=${seal}`, links });
+  };
+
+  const sendFrame = (call: Call, status: number, body: string, headers: OutgoingHttpHeaders) => {
+    call.response.writeHead(status, { ...commonHeaders(call), ...headers });
+    call.response.end(body);
+    return true;
+  };
+
+  const refuseFrame = (call: Call, status: number, reason: string) =>
+    sendFrame(call, status, reason, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" });
+
+  const frame = async (call: Call, itemId: string, version: number): Promise<boolean> => {
+    const sealed = frames.open(call.url.searchParams.get("seal"), { itemId, version }, call.session);
+    if (!sealed) return refuseFrame(call, 403, "This preview link expired. Reopen the item.");
+    const blob = `/items/${itemId}/blobs/${sealed.sha256}`;
+    const answered = await ask(drive, call.session, "GET", `${drivePrefix}${blob}`, null, contentTimeoutMs);
+    if (!answered) return refuseFrame(call, 503, "The file did not answer. Reopen the item.");
+    if (answered.status !== 200) {
+      answered.stream.destroy();
+      return refuseFrame(call, 404, "Not found");
+    }
+    const html = await readText(answered.stream, maxFrameBytes);
+    if (html === null) return refuseFrame(call, 502, "The file did not arrive whole. Reopen the item.");
+    options.keepOnComputer(call.request, call.session, `${browserPrefix}${blob}`);
+    return sendFrame(call, 200, driveHtmlDocument(html, sealed), driveFrameHeaders("html", sealed.links));
+  };
+
   const status = async (call: Call): Promise<boolean> => {
     const answered = await ask(drive, call.session, "GET", `${drivePrefix}/me`, null, answerTimeoutMs);
     if (!answered) return false;
@@ -369,6 +437,8 @@ export function createDirectFiles(options: {
 
   const workFor = (method: string, path: string): ((call: Call) => Promise<boolean>) | null => {
     if (method === "GET" && path === "/status") return status;
+    const previewed = method === "GET" ? previewUrlPath.exec(path) : null;
+    if (previewed?.[1]) return (call) => previewUrl(call, previewed[1] as string, Number(previewed[2]));
     if (rooms) {
       const seeded = method === "POST" ? roomSeedPath.exec(path)?.[1] : undefined;
       if (seeded) return (call) => roomSeed(rooms, call, seeded);
@@ -390,9 +460,13 @@ export function createDirectFiles(options: {
 
   return {
     answer: async (request, response, url, session) => {
-      if (!url.pathname.startsWith(`${browserPrefix}/`)) return false;
+      const method = request.method ?? "GET";
+      const framed = method === "GET" && url.searchParams.has("seal") ? framePath.exec(url.pathname) : null;
+      if (!framed && !url.pathname.startsWith(`${browserPrefix}/`)) return false;
       const path = url.pathname.slice(browserPrefix.length);
-      const work = workFor(request.method ?? "GET", path);
+      const work = framed?.[1]
+        ? (call: Call) => frame(call, framed[1] as string, Number(framed[2]))
+        : workFor(method, path);
       if (!work) return false;
       const call = { request, response, path, url, session, startedAt: performance.now() };
       const refusal = refusalOf(request);

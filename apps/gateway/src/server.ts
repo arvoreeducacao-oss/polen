@@ -869,10 +869,9 @@ export function createGateway(config: GatewayConfig, deps: GatewayDeps): Gateway
     json: (response, status, body) => json(response, status, body),
   });
 
-  const keepOnComputer = async (request: IncomingMessage, session: SignedInSession) => {
+  const keepOnComputer = async (request: IncomingMessage, session: SignedInSession, target: string) => {
     const computer = await deps.computers.running(session.computer);
     if (!computer) return;
-    const target = requestTarget(request.url ?? "/");
     const upstream = openUpstream(
       computer,
       "GET",
@@ -894,7 +893,8 @@ export function createGateway(config: GatewayConfig, deps: GatewayDeps): Gateway
           driveMasterKey: deps.driveMasterKey,
           sessionKey: deps.sessionKey,
           securityHeaders,
-          keepOnComputer: (request, session) => void keepOnComputer(request, session).catch(() => undefined),
+          keepOnComputer: (request, session, target = requestTarget(request.url ?? "/")) =>
+            void keepOnComputer(request, session, target).catch(() => undefined),
           track: (session, socket) => track(sessionSockets, session.sid, session.computer, socket),
         })
       : null;

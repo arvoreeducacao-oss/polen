@@ -1,5 +1,5 @@
 import { ArrowClockwiseIcon, ArrowsOutIcon } from "@phosphor-icons/react";
-import { useContext, useMemo, useRef, useState } from "react";
+import { useContext, useMemo, useRef } from "react";
 import type { DriveItem, DriveManifest } from "@polen/shared";
 import { ErrorState, Loading } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -142,17 +142,20 @@ function AppFrame({
   manifest,
   src,
   links,
+  openedAt,
   passages,
+  onReload,
 }: {
   item: DriveItem;
   manifest: ArtifactManifest;
   src: string;
   links: boolean;
+  openedAt: number;
   passages: PagePassages;
+  onReload: () => void;
 }) {
   const { t } = useI18n();
   const frame = useRef<HTMLIFrameElement>(null);
-  const [round, setRound] = useState(0);
   useFrameStorage(item.id, driveItemStorageHost, frame);
   const sendPassages = usePagePassages(frame, "document", passages);
   const runnable = runnableKinds.has(manifest.artifactKind);
@@ -163,7 +166,7 @@ function AppFrame({
           <span className="drive-app-dot" aria-hidden="true" />
           <span>{t("drive.app.running")}</span>
           <span className="sp" />
-          <button type="button" className="btn sm" onClick={() => setRound((value) => value + 1)}>
+          <button type="button" className="btn sm" onClick={onReload}>
             <ArrowClockwiseIcon size={15} weight="bold" />
             {t("drive.app.reload")}
           </button>
@@ -177,7 +180,7 @@ function AppFrame({
       ) : null}
       <iframe
         ref={frame}
-        key={`${src}:${round}`}
+        key={openedAt}
         className="artifact-frame"
         onLoad={sendPassages}
         title={item.title}
@@ -254,5 +257,15 @@ export function ArtifactView({
   }
   if (url.isLoading) return <ArtifactLoading kind={manifest.artifactKind} />;
   if (url.error || !url.data) return <ErrorState error={url.error} onRetry={() => void url.refetch()} />;
-  return <AppFrame item={item} manifest={manifest} src={url.data.url} links={url.data.links} passages={passages} />;
+  return (
+    <AppFrame
+      item={item}
+      manifest={manifest}
+      src={url.data.url}
+      links={url.data.links}
+      openedAt={url.dataUpdatedAt}
+      passages={passages}
+      onReload={() => void url.refetch()}
+    />
+  );
 }

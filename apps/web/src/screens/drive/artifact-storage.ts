@@ -3,16 +3,17 @@ import { request } from "../../lib/api.ts";
 import type { SharedStorage, StorageHost } from "../apps/bridge.ts";
 
 const json = (body: unknown) => JSON.stringify(body);
+const untilComputerStarts = { waitsForComputer: true };
 
 function sharedStorageAt(base: string): SharedStorage {
   const at = (key: string) => `${base}/${encodeURIComponent(key)}`;
   return {
     read: async (key) => SharedDataRead.parse(await request(at(key))).entry?.value ?? null,
     write: async (key, value) => {
-      await request(at(key), { method: "PUT", body: json({ value }) });
+      await request(at(key), { method: "PUT", body: json({ value }) }, untilComputerStarts);
     },
     remove: async (key) => {
-      await request(at(key), { method: "DELETE" });
+      await request(at(key), { method: "DELETE" }, untilComputerStarts);
     },
     list: async (prefix) => {
       const path = prefix ? `${base}?${new URLSearchParams({ prefix }).toString()}` : base;
@@ -31,10 +32,10 @@ export function driveItemStorageHost(itemId: string): StorageHost {
   return {
     readData: async (key) => ArtifactDataEntry.parse(await request(at(key))).value,
     writeData: async (key, value) => {
-      await request(at(key), { method: "PUT", body: json({ value }) });
+      await request(at(key), { method: "PUT", body: json({ value }) }, untilComputerStarts);
     },
     removeData: async (key) => {
-      await request(at(key), { method: "DELETE" });
+      await request(at(key), { method: "DELETE" }, untilComputerStarts);
     },
     shared: sharedStorageAt(`/api/drive/items/${item}/shared-data`),
   };
