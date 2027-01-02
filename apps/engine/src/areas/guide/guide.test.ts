@@ -35,6 +35,8 @@ describe("Pólen guide", () => {
   it("names every screen and button with the label the person sees, in their language", () => {
     expect(guideTopic("automatic", "pt-BR")).toContain('"Automático: Sonnet 5.5" · "slides e design"');
     expect(guideTopic("automatic", "en")).toContain('"Redo only this answer with"');
+    expect(guideTopic("search", "en")).toContain('"See all" beside a group');
+    expect(guideTopic("search", "pt-BR")).toContain('"Ver tudo"');
     expect(guideTopic("web_search", "en")).toContain('"Tools" (the sliders icon');
     expect(guideTopic("web_search", "en")).toContain('"Web search"');
     expect(guideTopic("web_search", "pt-BR")).toContain('"Ferramentas"');

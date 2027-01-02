@@ -171,7 +171,6 @@ export const drivePtBR: Record<keyof typeof driveEn, string> = {
   "drive.search.count_other": "{count} resultados",
   "drive.search.local": "Seu {brand}, só você",
   "drive.search.shared": "Compartilhado comigo",
-  "drive.search.empty": "Nada que você pode abrir tem “{query}”.",
   "drive.search.driveFailed": "O {brand} não conseguiu buscar no Drive agora. Estes resultados vêm só do seu {brand}.",
   "drive.tool.searching": "Buscando no Drive",
   "drive.tool.searched": "Buscou no Drive",

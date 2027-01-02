@@ -1777,13 +1777,6 @@ a.files-tree-row.on:hover {
   text-overflow: ellipsis;
 }
 
-.files-two .search-hit {
-  background: var(--accent-soft);
-  color: inherit;
-  border-radius: 4px;
-  padding: 0 2px;
-}
-
 .files-where {
   display: flex;
   align-items: center;

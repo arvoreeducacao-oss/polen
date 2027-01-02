@@ -11,6 +11,8 @@ How the interface looks and moves. The tokens live in `apps/web/src/styles/polen
 - Figtree for text, JetBrains Mono for shortcuts and code. The logo is the Rastro seal (`RastroSeal`).
 - Every icon of the app (web, phone, desktop) and every page the gateway serves on its own (computer starting, sign-in refused, consent) shows the seal. While the computer starts, the Rastro draws itself in the seal above a honey bar, with one short title and one line.
 - Asking for something on the phone (install, notifications) is a bottom sheet with the seal, a title, one line and two buttons, never a full screen of text.
+- An icon on a tile sits on a neutral fill (`--well`), or on its file type color in the Drive and in search. Honey behind an icon means the thing is on or selected, never decoration.
+- A search match is marked by weight and ink (`.search-hit`), never by a honey fill.
 - The home writing box is the one place where the composer floats: 26px corners, a soft shadow instead of a line, 38px round controls and a 52 by 40 honey voice button. The home shortcuts sit as outline pills in a `--well` tray tucked under it. On a phone it stays the docked composer.
 
 ## Motion

@@ -57,6 +57,7 @@ export function ConversationMenu({
   current,
   onRename,
   onMove,
+  onGone,
   onClose,
 }: {
   conversation: Pick<Conversation, "pinned"> & MovableConversation;
@@ -64,6 +65,7 @@ export function ConversationMenu({
   current: boolean;
   onRename: () => void;
   onMove: () => void;
+  onGone?: () => void;
   onClose: () => void;
 }) {
   const { t } = useI18n();
@@ -78,7 +80,10 @@ export function ConversationMenu({
     },
     onSuccess: (_, done) => {
       refresh();
-      if (current && leavesConversation(done)) navigate("/");
+      if (leavesConversation(done)) {
+        if (current) navigate("/");
+        onGone?.();
+      }
       onClose();
     },
   });

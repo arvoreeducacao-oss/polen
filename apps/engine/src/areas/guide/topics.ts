@@ -7,6 +7,7 @@ export const guideTopicIds = [
   "fallback",
   "compare",
   "automatic",
+  "search",
   "web_search",
   "thinking",
   "browser",
@@ -110,6 +111,15 @@ const topics: Record<GuideTopicId, GuideTopic> = {
       `Under an answer from ${l("picker.auto")}, a line names the model and the kind of work, for example ${l("auto.line", { model: "Sonnet 5.5" })} · ${l("auto.kind.slides_design")}.`,
       `Point at the line or click it to see why: what pointed to that kind, and whether the choice came from your company, from you in ${l("usage.jobsTitle")} or from ${brand.name}'s default for that kind. It also says when a model was skipped, such as a plan at its limit.`,
       `In the same card, ${l("auto.redo")} redoes only that answer with the model you pick. The chat stays on ${l("picker.auto")}.`,
+    ],
+  },
+  search: {
+    summary: "Find a chat, an artifact, a project or a file, and go through the chats the person has.",
+    body: (l) => [
+      `The magnifying glass at the top of the sidebar (${l("nav.search")}) opens the search, and so does ⌘K (Ctrl+K on Windows and Linux). Sidebar → ${l("nav.chats")} opens the same screen with only the chats.`,
+      `Before anything is typed, ${l("drive.search.kind.all")} shows the chats and the company Drive items the person used last, by day, and ${l("drive.search.kind.conversation")} shows the chats, with ${l("search.chats.pinned")} first.`,
+      `The search looks at titles and at what was said or written inside, and each result shows the passage that matched. Results come in groups: ${l("drive.search.kind.conversation")}, ${l("drive.search.kind.artifact")}, ${l("drive.search.kind.project")} and ${l("drive.search.kind.file")}. ${l("search.seeAll")} beside a group opens the rest of it. The chips at the top show one kind only; they need the company Drive, and without it the search covers the chats on this computer.`,
+      `The arrow keys move through the list, Enter opens a result and Esc clears the search. The ⋯ button on a chat, or a right click on it, renames, pins, moves to a project, archives or deletes it.`,
     ],
   },
   web_search: {

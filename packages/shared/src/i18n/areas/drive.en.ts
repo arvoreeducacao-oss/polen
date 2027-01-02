@@ -167,7 +167,6 @@ export const driveEn = {
   "drive.search.count_other": "{count} results",
   "drive.search.local": "Your {brand}, only you",
   "drive.search.shared": "Shared with me",
-  "drive.search.empty": "Nothing you can open matches “{query}”.",
   "drive.search.driveFailed": "{brand} couldn't search the Drive just now. These results come only from your {brand}.",
   "drive.tool.searching": "Searching the Drive",
   "drive.tool.searched": "Searched the Drive",
