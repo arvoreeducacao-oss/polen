@@ -12,7 +12,7 @@ import { FrameSeals } from "./frame-seals.ts";
 import { OidcClient } from "./oidc.ts";
 import { MemoryPersonStore } from "./push/store.ts";
 import { RoomTickets } from "./room-tickets.ts";
-import { createGateway } from "./server.ts";
+import { createGateway, signOutPath } from "./server.ts";
 import { withoutSession } from "./sessions.ts";
 import { signedInCookie } from "./testing/sessions.ts";
 
@@ -693,7 +693,7 @@ describe("pages that do not wait for the person's computer", () => {
     );
     expect((await session.ask(`/api/drive-preview/${brief}/3?seal=${old}`)).status).toBe(403);
     expect(context.drive.seen).toHaveLength(asked);
-    await session.signOut();
+    expect((await session.ask(signOutPath, { method: "POST", redirect: "manual" })).status).toBe(303);
     expect((await session.ask(url)).status).toBe(401);
   });
 
