@@ -19,11 +19,12 @@ import {
 } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { HelpTip } from "../../components/help-tip.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState, LoadingNote, SkeletonText } from "../../components/states.tsx";
 import { api, request } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { ConnectorLogo } from "./connectors/connector-logo.tsx";
 import { SettingsPage } from "./settings-layout.tsx";
+import { InstructionsSkeleton } from "./settings-skeletons.tsx";
 
 const instructionsKey = ["personal-instructions"] as const;
 const writingStyleKey = ["writing-style"] as const;
@@ -215,7 +216,12 @@ function WritingStyleSection() {
         ) : null}
       </div>
       {query.isLoading ? (
-        <Loading />
+        <div className="ws-traits ws-loading">
+          <SkeletonText width="88%" />
+          <SkeletonText width="72%" />
+          <SkeletonText width="80%" />
+          <LoadingNote />
+        </div>
       ) : query.error ? (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       ) : style ? (
@@ -274,7 +280,7 @@ export function InstructionsScreen() {
         {t("instructions.intro")}
       </p>
       {query.isLoading ? (
-        <Loading />
+        <InstructionsSkeleton />
       ) : query.error || !query.data ? (
         <ErrorState error={query.error} onRetry={() => void query.refetch()} />
       ) : (

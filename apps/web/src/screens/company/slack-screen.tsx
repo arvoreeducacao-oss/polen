@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { PutCompanySlackAppBody, type CompanySlackApp } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { SettingsPage } from "../personalize/settings-layout.tsx";
@@ -12,6 +12,7 @@ import { formatCompanyDay } from "./format.ts";
 import { useCompanyMe, useSlackApp } from "./queries.ts";
 import { Dialog } from "./ui.tsx";
 import "./company.css";
+import { SlackSkeleton } from "../personalize/settings-skeletons.tsx";
 
 const slackFailureText: Record<string, MessageKey> = {
   slack_bot_token_refused: "company.slack.failed.slack_bot_token_refused",
@@ -192,7 +193,7 @@ export function SlackScreen() {
       <div className="co-page">
         <p className="sub2">{t("company.slack.intro")}</p>
         {slack.isLoading ? (
-          <Loading />
+          <SlackSkeleton />
         ) : slack.error || !slack.data ? (
           <ErrorState error={slack.error} onRetry={() => void slack.refetch()} />
         ) : slack.data.configured ? (

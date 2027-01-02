@@ -24,7 +24,7 @@ import type {
 import type { MessageKey } from "@polen/shared/i18n";
 import { ProviderLogo } from "../../components/brand.tsx";
 import { HelpTip } from "../../components/help-tip.tsx";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { dollarsToMicros, microsToDollars } from "../personalize/api.ts";
 import { SettingsPage } from "../personalize/settings-layout.tsx";
@@ -48,6 +48,8 @@ import { useCompanyMe, useGroups, useModelRules, useSpendLimits } from "./querie
 import { SetupGuide } from "./setup-guide.tsx";
 import { Dialog, RowMenu } from "./ui.tsx";
 import "./company.css";
+import { ControlSkeleton } from "../../components/row-skeletons.tsx";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 type GroupName = { id: string; name: string };
 
@@ -681,7 +683,12 @@ export function ModelsScreen() {
           </div>
         </div>
         {rules.isLoading ? (
-          <Loading />
+          <>
+            <div className="co-model-tools skeleton-row" aria-hidden="true">
+              <ControlSkeleton shape="choice" />
+            </div>
+            <TableSkeleton grid="co-matrix-skeleton" columns={5} rows={6} actions />
+          </>
         ) : rules.error || !rules.data ? (
           <ErrorState error={rules.error} onRetry={() => void rules.refetch()} />
         ) : rules.data.rows.length === 0 ? (
@@ -706,7 +713,7 @@ export function ModelsScreen() {
         </div>
         <p className="sub2 co-limit-scope">{t("company.limits.scope")}</p>
         {limits.isLoading ? (
-          <Loading />
+          <TableSkeleton grid="limits-grid" columns={5} rows={3} actions />
         ) : limits.error || !limits.data ? (
           <ErrorState error={limits.error} onRetry={() => void limits.refetch()} />
         ) : (

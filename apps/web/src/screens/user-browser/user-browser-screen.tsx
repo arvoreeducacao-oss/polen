@@ -4,12 +4,13 @@ import { keys } from "../../lib/queries.ts";
 import type { UserBrowserAlwaysSite, UserBrowserStatus } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { SettingRow, SettingSection, SettingSwitch } from "../../components/setting-row.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { SettingsPage } from "../personalize/settings-layout.tsx";
 import { userBrowserApi, userBrowserKeys } from "./api.ts";
 import { LinkedBrowsersCard } from "./linked-browsers.tsx";
 import "./user-browser.css";
+import { SettingRowsSkeleton } from "../../components/row-skeletons.tsx";
 
 function stateKey(status: UserBrowserStatus): MessageKey {
   if (!status.allowed) return "code.userBrowser.notAllowed";
@@ -76,7 +77,7 @@ function SwitchCard() {
   if (status.isLoading) {
     return (
       <SettingSection>
-        <Loading />
+        <SettingRowsSkeleton rows={1} control="switch" />
       </SettingSection>
     );
   }
@@ -150,7 +151,7 @@ function SitesCard() {
         ) : null
       }
     >
-      {sites.isLoading ? <Loading /> : null}
+      {sites.isLoading ? <SettingRowsSkeleton rows={2} control="button" /> : null}
       {sites.isError ? <ErrorState error={sites.error} onRetry={() => void sites.refetch()} /> : null}
       {sites.isSuccess && list.length === 0 ? (
         <SettingRow label={t("code.userBrowser.sites.title")} hint={t("code.userBrowser.sites.empty")} />

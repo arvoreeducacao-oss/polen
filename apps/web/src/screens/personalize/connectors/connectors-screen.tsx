@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { CatalogConnector, CompanyCalledConnector, Connector } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
-import { EmptyState, ErrorState, Loading } from "../../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../../components/states.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";
 import { personalizeApi, useConnectorAction, useConnectors } from "../api.ts";
 import { SettingsPage } from "../settings-layout.tsx";
@@ -19,6 +19,7 @@ import { AddConnectorDialog, type AddDraft } from "./add-connector-dialog.tsx";
 import { ConnectorDetail } from "./connector-detail.tsx";
 import { ConnectorLogo } from "./connector-logo.tsx";
 import { connectorState } from "./connector-state.ts";
+import { ConnectorsSkeleton } from "../settings-skeletons.tsx";
 
 function describe(connector: Connector, t: (key: MessageKey, vars?: Record<string, string | number>) => string) {
   const state = connectorState(connector, t);
@@ -198,7 +199,7 @@ export function ConnectorsScreen() {
   return (
     <SettingsPage title={t("settings.connectors")} help={<p>{t("connectors.intro")}</p>} actions={actions}>
       {connectors.isLoading ? (
-        <Loading />
+        <ConnectorsSkeleton />
       ) : connectors.error || !connectors.data ? (
         <ErrorState error={connectors.error} onRetry={() => void connectors.refetch()} />
       ) : (

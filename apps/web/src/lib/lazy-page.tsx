@@ -1,5 +1,45 @@
 import { Suspense, lazy, type ComponentType, type ReactNode } from "react";
 
+type LoadCode = () => Promise<unknown>;
+type WhenIdle = (run: () => void) => () => void;
+
+let warming = 0;
+
+export function warmingPages(): boolean {
+  return warming > 0;
+}
+
+const whenBrowserIdle: WhenIdle = (run) => {
+  if (typeof window.requestIdleCallback !== "function") {
+    const timer = window.setTimeout(run, 300);
+    return () => window.clearTimeout(timer);
+  }
+  const handle = window.requestIdleCallback(run, { timeout: 2000 });
+  return () => window.cancelIdleCallback(handle);
+};
+
+export function warmPages(loads: LoadCode[], whenIdle: WhenIdle = whenBrowserIdle): () => void {
+  let stopped = false;
+  const loadInTurn = async () => {
+    for (const load of loads) {
+      if (stopped) return;
+      warming += 1;
+      try {
+        await load();
+      } catch {
+        continue;
+      } finally {
+        warming -= 1;
+      }
+    }
+  };
+  const cancel = whenIdle(() => void loadInTurn());
+  return () => {
+    stopped = true;
+    cancel();
+  };
+}
+
 export function lazyNamed<Module extends Record<Name, ComponentType<never>>, Name extends keyof Module & string>(
   load: () => Promise<Module>,
   name: Name,

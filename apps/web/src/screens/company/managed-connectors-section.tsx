@@ -24,7 +24,7 @@ import {
 import type { MessageKey } from "@polen/shared/i18n";
 import { HelpTip } from "../../components/help-tip.tsx";
 import { SelectMenu } from "../../components/select-menu.tsx";
-import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../components/states.tsx";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { ConnectorLogo } from "../personalize/connectors/connector-logo.tsx";
@@ -33,6 +33,7 @@ import { AudienceDialog } from "./audience-dialog.tsx";
 import { AudiencePicker, audienceIsValid, audienceLabel } from "./audience.tsx";
 import { useGroups, useManagedConnectors } from "./queries.ts";
 import { Dialog, RowMenu } from "./ui.tsx";
+import { TableSkeleton } from "./table-skeleton.tsx";
 
 type Translate = ReturnType<typeof useI18n>["t"];
 type Plural = ReturnType<typeof useI18n>["plural"];
@@ -1114,7 +1115,7 @@ export function ManagedConnectorsSection() {
       </div>
       <p className="faint co-small co-managed-intro">{t("company.managed.intro")}</p>
       {managed.isLoading ? (
-        <Loading />
+        <TableSkeleton grid="managed-grid" columns={5} lead="logo" actions />
       ) : managed.error || !managed.data ? (
         <ErrorState error={managed.error} onRetry={() => void managed.refetch()} />
       ) : managed.data.length === 0 ? (

@@ -4,9 +4,10 @@ import { useState } from "react";
 import type { AllowEverything, AllowEverythingCompany, CompanyAlwaysAsk } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { SettingRow, SettingSection, SettingSwitch } from "../../components/setting-row.tsx";
-import { ErrorState, Loading } from "../../components/states.tsx";
+import { ErrorState } from "../../components/states.tsx";
 import { request } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
+import { SettingRowsSkeleton } from "../../components/row-skeletons.tsx";
 
 type AllowEverythingResponse = { allowEverything: AllowEverything; company: AllowEverythingCompany };
 
@@ -71,7 +72,7 @@ export function AllowEverythingSection() {
   const company = setting.data?.company;
   return (
     <SettingSection title={t("allowEverything.title")} help={<p>{t("allowEverything.help")}</p>}>
-      {setting.isLoading ? <Loading /> : null}
+      {setting.isLoading ? <SettingRowsSkeleton rows={1} control="switch" /> : null}
       {setting.isError ? <ErrorState error={setting.error} onRetry={() => void setting.refetch()} /> : null}
       {current ? (
         <SettingRow

@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { MyCompanySkill, MyCompanySkills, Skill, SkillDetail } from "@polen/shared";
 import { Markdown } from "../../../components/markdown.tsx";
-import { EmptyState, ErrorState, Loading } from "../../../components/states.tsx";
+import { EmptyState, ErrorState, LoadingNote } from "../../../components/states.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";
 import {
   personalizeApi,
@@ -28,6 +28,8 @@ import { SettingsPage } from "../settings-layout.tsx";
 import { ImportSkillDialog } from "./import-skill-dialog.tsx";
 import { NewSkillDialog } from "./new-skill-dialog.tsx";
 import { companyOrder, saveProblem, skillBody, sourceLabels } from "./skill-words.ts";
+import { PanelSkeleton } from "../../../components/row-skeletons.tsx";
+import { SkillsSkeleton } from "../settings-skeletons.tsx";
 
 function SkillEditor({ skill, onDone }: { skill: SkillDetail; onDone: () => void }) {
   const { t } = useI18n();
@@ -77,9 +79,10 @@ function SkillPanel({ id, offAt, onRemoved }: { id: string; offAt: string | null
 
   if (skill.isLoading)
     return (
-      <div className="card" style={{ minHeight: 240, display: "flex" }}>
-        <Loading />
-      </div>
+      <>
+        <PanelSkeleton lines={6} />
+        <LoadingNote />
+      </>
     );
   if (skill.error || !skill.data)
     return (
@@ -303,7 +306,7 @@ export function SkillsScreen() {
   return (
     <SettingsPage title={t("settings.skills")} help={<p>{t("skills.intro")}</p>} actions={offAt ? undefined : actions}>
       {skills.isLoading || company.isLoading ? (
-        <Loading />
+        <SkillsSkeleton />
       ) : skills.error || !skills.data ? (
         <ErrorState error={skills.error} onRetry={() => void skills.refetch()} />
       ) : (

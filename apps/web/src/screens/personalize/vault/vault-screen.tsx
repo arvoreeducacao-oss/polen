@@ -2,12 +2,13 @@ import { KeyIcon, LockKeyIcon } from "@phosphor-icons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import type { VaultSecret, VaultSecretList } from "@polen/shared";
-import { EmptyState, ErrorState, Loading } from "../../../components/states.tsx";
+import { EmptyState, ErrorState } from "../../../components/states.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";
 import { SettingsPage } from "../settings-layout.tsx";
 import { vaultApi, vaultKey } from "./api.ts";
 import { SecretField } from "./secret-field.tsx";
 import { secretLine } from "./secret-line.ts";
+import { SecretsSkeleton } from "../settings-skeletons.tsx";
 
 function SecretRow({ secret }: { secret: VaultSecret }) {
   const { t, locale } = useI18n();
@@ -119,7 +120,7 @@ export function VaultScreen() {
   return (
     <SettingsPage title={t("settings.vault")} help={<p>{t("vault.help")}</p>}>
       {vault.isLoading ? (
-        <Loading />
+        <SecretsSkeleton />
       ) : vault.error || !vault.data ? (
         <ErrorState error={vault.error} onRetry={() => void vault.refetch()} />
       ) : (
