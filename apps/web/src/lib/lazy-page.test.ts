@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { warmPages, warmingPages } from "./lazy-page.tsx";
+import { failedAheadOfTime, warmPages, warmingPages } from "./lazy-page.tsx";
 
 const atOnce = (run: () => void) => {
   run();
@@ -28,6 +28,16 @@ describe("loading the code of the other pages ahead of time", () => {
       "skills starts",
       "skills ends",
     ]);
+  });
+
+  it("tells a page that failed ahead of time from one the person was opening", async () => {
+    const ahead = new Error("gone");
+    const opening = new Error("gone");
+    warmPages([() => Promise.reject(ahead)], atOnce);
+    await vi.waitFor(() => expect(warmingPages()).toBe(false));
+    expect(failedAheadOfTime(ahead)).toBe(true);
+    expect(failedAheadOfTime(opening)).toBe(false);
+    expect(failedAheadOfTime(undefined)).toBe(false);
   });
 
   it("stops when the person leaves", async () => {

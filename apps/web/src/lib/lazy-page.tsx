@@ -4,9 +4,14 @@ type LoadCode = () => Promise<unknown>;
 type WhenIdle = (run: () => void) => () => void;
 
 let warming = 0;
+const failedAhead = new WeakSet<object>();
 
 export function warmingPages(): boolean {
   return warming > 0;
+}
+
+export function failedAheadOfTime(error: unknown): boolean {
+  return typeof error === "object" && error !== null && failedAhead.has(error);
 }
 
 const whenBrowserIdle: WhenIdle = (run) => {
@@ -26,8 +31,8 @@ export function warmPages(loads: LoadCode[], whenIdle: WhenIdle = whenBrowserIdl
       warming += 1;
       try {
         await load();
-      } catch {
-        continue;
+      } catch (error) {
+        if (typeof error === "object" && error !== null) failedAhead.add(error);
       } finally {
         warming -= 1;
       }
