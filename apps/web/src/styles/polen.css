@@ -201,9 +201,12 @@ a {
 
 .mono,
 code,
-pre,
-kbd {
+pre {
   font-family: var(--mono);
+}
+
+kbd {
+  font-family: var(--font);
 }
 
 .sr-only {
@@ -501,7 +504,8 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 1px;
-  font: 500 11px var(--mono);
+  font: 500 13px var(--font);
+  letter-spacing: 0.06em;
   color: var(--muted);
   background: transparent;
   border: 0;
@@ -3364,10 +3368,11 @@ a.menu-row {
 }
 
 .kbd {
-  font: 11px var(--mono);
+  font: 500 12px var(--font);
+  letter-spacing: 0.04em;
   color: var(--faint);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 0 4px;
 }
 
