@@ -1,13 +1,8 @@
 import { createHash } from "node:crypto";
 import { htmlDeckSlideCss } from "@polen/shared";
+import { deckFrameCacheControl, deckFramePolicy, deckFrameRuntime } from "@polen/shared/deck-frame";
 import { describe, expect, it } from "vitest";
-import {
-  deckFrameCacheControl,
-  deckFramePage,
-  deckFramePolicy,
-  deckFrameRoutes,
-  deckFrameRuntime,
-} from "./frame-page.ts";
+import { deckFramePage, deckFrameRoutes } from "./frame-page.ts";
 
 describe("deck frame", () => {
   it("runs only its own script, in a sandbox with no network and no same origin", () => {

@@ -23,6 +23,7 @@ import {
   signDeviceCall,
 } from "@polen/identity/device";
 import { brandImages, gatewayAccessPath, gatewayDevicesPath, signInHeader, webManifestPath } from "@polen/shared";
+import { deckFramePolicy, deckFrameRuntime } from "@polen/shared/deck-frame";
 import { StaticComputers, type ComputerTarget, type Computers, type OpenResult } from "./computers.ts";
 import type { GatewayConfig } from "./config.ts";
 import type { DeviceNotice, DeviceNotifier } from "./device-notices.ts";
@@ -124,7 +125,7 @@ async function fakeIssuer() {
   };
 }
 
-const slideFramePolicy =
+const previewFramePolicy =
   "default-src 'none'; script-src 'nonce-0123456789abcdef'; frame-ancestors 'self'; sandbox allow-scripts";
 
 async function fakeComputer() {
@@ -173,12 +174,12 @@ async function fakeComputer() {
       setTimeout(() => response.end("data: two\n\n"), 400);
       return;
     }
-    if (request.url === "/api/deck-frame") {
+    if (request.url === "/api/artifact-preview/one") {
       response.writeHead(200, {
         "content-type": "text/html; charset=utf-8",
-        "content-security-policy": slideFramePolicy,
+        "content-security-policy": previewFramePolicy,
       });
-      response.end("<!doctype html><title>Slides</title>");
+      response.end("<!doctype html><title>Preview</title>");
       return;
     }
     response.setHeader("content-type", "application/json");
@@ -375,10 +376,10 @@ describe("gateway", () => {
     expect(api.headers.get(signInHeader)).toBe("/gateway/sign-in");
   });
 
-  it("loads a slide frame in an iframe with the computer's own policy and nothing of its own", async () => {
+  it("loads a preview frame in an iframe with the computer's own policy and nothing of its own", async () => {
     const context = await setup();
     const { session } = await signIn(context);
-    const frame = await context.call("/api/deck-frame", {
+    const frame = await context.call("/api/artifact-preview/one", {
       headers: {
         cookie: `__Host-polen_session=${session}`,
         accept: "text/html",
@@ -387,9 +388,32 @@ describe("gateway", () => {
       },
     });
     expect(frame.status).toBe(200);
-    expect(frame.headers.get("content-security-policy")).toBe(slideFramePolicy);
+    expect(frame.headers.get("content-security-policy")).toBe(previewFramePolicy);
     expect(frame.headers.get("x-frame-options")).toBeNull();
-    expect(await frame.text()).toBe("<!doctype html><title>Slides</title>");
+    expect(await frame.text()).toBe("<!doctype html><title>Preview</title>");
+  });
+
+  it("serves the slide frame itself, so slides draw while the computer starts", async () => {
+    const context = await setup({ computers: new StartingComputers() });
+    const { session } = await signIn(context);
+    const frame = await context.call("/api/deck-frame?build=one", {
+      headers: {
+        cookie: `__Host-polen_session=${session}`,
+        accept: "text/html",
+        "sec-fetch-dest": "iframe",
+        "sec-fetch-mode": "navigate",
+      },
+    });
+    expect(frame.status).toBe(200);
+    expect(frame.headers.get("content-type")).toBe("text/html; charset=utf-8");
+    expect(frame.headers.get("x-frame-options")).toBeNull();
+    expect(frame.headers.get("set-cookie")).toBeNull();
+    const html = await frame.text();
+    const script = /<script>([\s\S]*)<\/script>/.exec(html)?.[1] ?? "";
+    expect(script).toBe(deckFrameRuntime);
+    const hash = createHash("sha256").update(script).digest("base64");
+    expect(frame.headers.get("content-security-policy")).toBe(deckFramePolicy(hash));
+    expect((await context.call("/api/deck-frame", { method: "POST" })).status).toBe(401);
   });
 
   it("serves the icons and the app manifest without a session, as an installed app asks for them", async () => {
