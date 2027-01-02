@@ -1,8 +1,7 @@
 import "./pointer-menu.css";
-import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Floating } from "./floating.tsx";
-import { nextEnabledIndex } from "./select-keys.ts";
 
 type Icon = ComponentType<{ size?: number; className?: string }>;
 
@@ -20,19 +19,6 @@ export function menuPointOf(event: PointerSource): MenuPoint {
   if (!target || !("getBoundingClientRect" in target)) return { x: 0, y: 0 };
   const rect = target.getBoundingClientRect();
   return { x: rect.left + 12, y: rect.bottom };
-}
-
-export function menuIndexAfter(key: string, at: number, total: number): number {
-  const rows = new Array<boolean>(total).fill(true);
-  if (key === "ArrowDown") return nextEnabledIndex(rows, at, 1);
-  if (key === "ArrowUp") return nextEnabledIndex(rows, at < 0 ? total : at, -1);
-  if (key === "Home") return nextEnabledIndex(rows, -1, 1);
-  if (key === "End") return nextEnabledIndex(rows, total, -1);
-  return -1;
-}
-
-function menuRows(): HTMLButtonElement[] {
-  return [...document.querySelectorAll<HTMLButtonElement>(".pointer-menu .menu-row:not(:disabled)")];
 }
 
 export function MenuRow({
@@ -74,14 +60,11 @@ export function MenuConfirm({
   onCancel: () => void;
   onConfirm: () => void;
 }) {
-  const textId = useId();
-  const safe = useRef<HTMLButtonElement>(null);
-  useEffect(() => safe.current?.focus({ preventScroll: true }), []);
   return (
-    <div className="pointer-menu-confirm" role="group" aria-labelledby={textId}>
-      <p id={textId}>{text}</p>
+    <div className="pointer-menu-confirm" role="group">
+      <p>{text}</p>
       <div className="pointer-menu-confirm-actions">
-        <button ref={safe} className="btn sm" onClick={onCancel}>
+        <button className="btn sm" onClick={onCancel}>
           {cancel}
         </button>
         <button className="btn sm danger" onClick={onConfirm} disabled={busy}>
@@ -110,25 +93,11 @@ export function PointerMenu({
   const anchor = useRef<HTMLSpanElement>(null);
   const [anchored, setAnchored] = useState(false);
   useEffect(() => {
-    const opener = document.activeElement;
-    return () => {
-      if (document.activeElement !== document.body) return;
-      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
-    };
-  }, []);
-  useEffect(() => {
     setAnchored(true);
     const close = (event: Event) => {
       const menu = document.querySelector(".pointer-menu");
       if (event instanceof KeyboardEvent) {
         if (event.key === "Escape") onClose();
-        const rows = menuRows();
-        const next =
-          rows[menuIndexAfter(event.key, rows.indexOf(document.activeElement as HTMLButtonElement), rows.length)];
-        if (next) {
-          event.preventDefault();
-          next.focus();
-        }
         return;
       }
       if (menu && event.target instanceof Node && menu.contains(event.target)) return;
@@ -144,9 +113,7 @@ export function PointerMenu({
     };
   }, [onClose]);
   useEffect(() => {
-    if (!anchored) return;
-    const frame = requestAnimationFrame(() => menuRows()[0]?.focus({ preventScroll: true }));
-    return () => cancelAnimationFrame(frame);
+    if (anchored) document.querySelector<HTMLButtonElement>(".pointer-menu .menu-row:not(:disabled)")?.focus();
   }, [anchored]);
   return (
     <>
