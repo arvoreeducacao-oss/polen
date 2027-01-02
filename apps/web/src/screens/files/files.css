@@ -1565,6 +1565,8 @@ a.files-tree-row.on:hover {
 
 .files-tree-icon {
   display: grid;
+  width: 18px;
+  justify-content: center;
   color: var(--muted);
   flex: none;
 }

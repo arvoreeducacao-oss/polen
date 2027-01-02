@@ -1,12 +1,5 @@
-import {
-  CaretLeftIcon,
-  CaretRightIcon,
-  MonitorIcon,
-  PresentationIcon,
-  SquaresFourIcon,
-  StackIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon, MonitorIcon, PresentationIcon, StackIcon, XIcon } from "@phosphor-icons/react";
+import { AppsIcon } from "../../../../components/icons.tsx";
 import { htmlDeckSlideTitle, type HtmlDeck, type HtmlDeckFrameEvent } from "@polen/shared";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
@@ -302,7 +295,7 @@ export default function HtmlDeckPresenter({ content, startTarget, onExit }: Edit
                   {nextLabel}
                 </button>
                 <button className="deck-present-btn" onClick={() => setGrid(true)}>
-                  <SquaresFourIcon size={16} />
+                  <AppsIcon size={16} />
                   {t("slides.present.allSlides")}
                 </button>
                 <BuildDots step={move.step} steps={steps} />
@@ -361,7 +354,7 @@ export default function HtmlDeckPresenter({ content, startTarget, onExit }: Edit
               <kbd>P</kbd>
             </button>
             <button className="deck-present-btn" onClick={() => setGrid(true)}>
-              <SquaresFourIcon size={16} />
+              <AppsIcon size={16} />
               {t("slides.present.allSlides")}
               <kbd>G</kbd>
             </button>

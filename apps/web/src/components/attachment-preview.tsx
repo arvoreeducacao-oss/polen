@@ -4,11 +4,11 @@ import {
   FilePdfIcon,
   FileTextIcon,
   FileZipIcon,
-  ImageIcon,
   PresentationIcon,
   TableIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { PictureIcon } from "./icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -22,7 +22,7 @@ import "./attachment-preview.css";
 export type AttachedFile = { id: string; name: string; mime: string; size: number };
 
 const kindIcons: Record<AttachmentKind, typeof FileIcon> = {
-  image: ImageIcon,
+  image: PictureIcon,
   pdf: FilePdfIcon,
   word: FileTextIcon,
   spreadsheet: TableIcon,

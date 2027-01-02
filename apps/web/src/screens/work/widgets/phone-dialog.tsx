@@ -1,13 +1,5 @@
-import {
-  ClockIcon,
-  DeviceMobileIcon,
-  EyeIcon,
-  HandTapIcon,
-  LockSimpleIcon,
-  MagnifyingGlassIcon,
-  SquaresFourIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+import { ClockIcon, DeviceMobileIcon, EyeIcon, HandTapIcon, LockSimpleIcon, type Icon } from "@phosphor-icons/react";
+import { AppsIcon, SearchIcon } from "../../../components/icons.tsx";
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { PhonePlatform } from "@polen/shared";
@@ -38,8 +30,8 @@ const platformNames: Record<PhonePlatform, string> = { ios: "iPhone", android: "
 function stepsOn(platform: PhonePlatform): Row[] {
   return [
     { icon: HandTapIcon, title: "widget.phone.steps.hold", help: holdHelp[platform] },
-    { icon: MagnifyingGlassIcon, title: "widget.phone.steps.find", help: "widget.phone.steps.findHelp" },
-    { icon: SquaresFourIcon, title: "widget.phone.steps.pick", help: "widget.phone.steps.pickHelp" },
+    { icon: SearchIcon, title: "widget.phone.steps.find", help: "widget.phone.steps.findHelp" },
+    { icon: AppsIcon, title: "widget.phone.steps.pick", help: "widget.phone.steps.pickHelp" },
   ];
 }
 

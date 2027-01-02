@@ -1,11 +1,5 @@
-import {
-  ArrowDownIcon,
-  CheckIcon,
-  CloudSlashIcon,
-  ColumnsIcon,
-  DetectiveIcon,
-  ExportIcon,
-} from "@phosphor-icons/react";
+import { ArrowDownIcon, CheckIcon, CloudSlashIcon, ColumnsIcon, ExportIcon } from "@phosphor-icons/react";
+import { TemporaryIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router";
 import { modelDisplayName, type Message } from "@polen/shared";
@@ -136,7 +130,7 @@ function ChatConversation() {
         {data.conversation.incognito ? (
           <div className="col" style={{ paddingTop: 10 }}>
             <div className="notice info">
-              <DetectiveIcon size={18} />
+              <TemporaryIcon size={18} />
               <div className="nx" style={{ fontSize: 13 }}>
                 {t("chat.incognitoBanner")}
               </div>

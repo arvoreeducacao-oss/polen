@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { translate } from "@polen/shared/i18n";
 import { I18nProvider } from "../lib/i18n.tsx";
-import { appIcon } from "./app-icons.ts";
+import { appIcon } from "../components/icon-paths.ts";
 import { agentDestination, phoneDestinations } from "./destinations.ts";
 import {
   AgentIcon,
@@ -22,7 +22,7 @@ import {
   SettingsIcon,
   TasksIcon,
   TemporaryIcon,
-} from "./icons.tsx";
+} from "../components/icons.tsx";
 import { barForApp, PhoneTabBarView } from "./tab-bar.tsx";
 
 const places = phoneDestinations.length;

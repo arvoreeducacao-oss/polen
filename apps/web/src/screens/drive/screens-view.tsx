@@ -1,4 +1,5 @@
-import { CaretRightIcon, FolderSimpleIcon, LockSimpleIcon, UserPlusIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, LockSimpleIcon, UserPlusIcon } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { canDo, type DriveItem } from "@polen/shared";
@@ -108,7 +109,7 @@ export function ScreensItemView({ item }: { item: DriveItem }) {
           <span>{t("drive.screens.readOnly.notice")}</span>
           {designsFolder ? (
             <Link className="btn sm" to={`/drive/f/${encodeURIComponent(designsFolder)}`}>
-              <FolderSimpleIcon size={15} aria-hidden="true" />
+              <FolderIcon size={15} aria-hidden="true" />
               {t("drive.screens.readOnly.openFolder")}
             </Link>
           ) : null}

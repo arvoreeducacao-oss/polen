@@ -1,4 +1,4 @@
-import { FolderSimpleIcon } from "@phosphor-icons/react";
+import { ProjectsIcon } from "../../../components/icons.tsx";
 import { Link } from "react-router";
 import type { Conversation } from "@polen/shared";
 import { useI18n } from "../../../lib/i18n.tsx";
@@ -15,7 +15,7 @@ export function WorkChatHeader({ conversation }: { conversation: Conversation })
       title={t("work.project.openProject")}
       aria-label={t("work.project.inProject", { name: project.data.project.name })}
     >
-      <FolderSimpleIcon size={14} />
+      <ProjectsIcon size={14} />
       <span>{project.data.project.name}</span>
     </Link>
   );

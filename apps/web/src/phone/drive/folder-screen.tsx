@@ -10,7 +10,7 @@ import { useDriveGate } from "../../screens/drive/drive-gate.tsx";
 import type { Words } from "../../screens/files/folder-line.ts";
 import { useLibraryItems } from "../../screens/files/library-data.tsx";
 import { folderEntries } from "../../screens/files/my-files.ts";
-import { FolderIcon } from "../icons.tsx";
+import { FolderIcon } from "../../components/icons.tsx";
 import type { ItemMenuEntry } from "../item-menu.tsx";
 import { MenuButton } from "../menu-button.tsx";
 import { useKeptScroll } from "../scroller.ts";

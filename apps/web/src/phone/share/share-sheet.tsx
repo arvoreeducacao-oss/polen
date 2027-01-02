@@ -27,7 +27,7 @@ import {
   type Sharing,
 } from "../../screens/drive/sharing.ts";
 import { folderPath } from "../drive/paths.ts";
-import { FolderIcon } from "../icons.tsx";
+import { FolderIcon } from "../../components/icons.tsx";
 import type { ItemMenuEntry } from "../item-menu.tsx";
 import { MenuRow } from "../menu-row.tsx";
 import { PageFailure } from "../page-parts.tsx";

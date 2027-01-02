@@ -9,7 +9,7 @@ import { useRefreshProjects } from "../../screens/work/projects/project-changes.
 import { projectNameLimit } from "../../screens/work/projects/project-menu.tsx";
 import { useBackCloses } from "../back-guard.tsx";
 import { FindLine } from "../find-line.tsx";
-import { ProjectsIcon } from "../icons.tsx";
+import { ProjectsIcon } from "../../components/icons.tsx";
 import { heldRowOf, ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { PhoneRoom } from "../room.tsx";
 import { useRowTouch } from "../row-touch.ts";

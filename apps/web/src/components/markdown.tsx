@@ -1,4 +1,5 @@
-import { CheckIcon, CopyIcon, ImageIcon } from "@phosphor-icons/react";
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
+import { PictureIcon } from "./icons.tsx";
 import { createContext, memo, useContext, useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import ReactMarkdown, { type Options } from "react-markdown";
 import { Link, useInRouterContext } from "react-router";
@@ -152,7 +153,7 @@ function MarkdownImage({ src, alt, title }: { src?: unknown; alt?: string; title
     : alt || t("chat.imageNotShown");
   const content = (
     <>
-      <ImageIcon size={14} aria-hidden />
+      <PictureIcon size={14} aria-hidden />
       <span>{label}</span>
     </>
   );

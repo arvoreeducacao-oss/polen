@@ -2,13 +2,13 @@ import {
   CircleNotchIcon,
   DotsThreeIcon,
   FolderSimpleDashedIcon,
-  FolderSimpleIcon,
   PlusIcon,
   PushPinIcon,
   UsersIcon,
   WarningCircleIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { FolderIcon, ProjectsIcon } from "../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { createElement, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -388,7 +388,7 @@ export function ProjectScreen() {
   if (detail.error instanceof ApiError && detail.error.status === 404) {
     return (
       <main className="main">
-        <EmptyState icon={<FolderSimpleIcon size={26} />} title={t("work.projects.notFound")}>
+        <EmptyState icon={<ProjectsIcon size={26} />} title={t("work.projects.notFound")}>
           <Link className="btn" to="/projects">
             {t("work.projects.backToList")}
           </Link>
@@ -578,7 +578,7 @@ export function ProjectScreen() {
                           </div>
                           {folder ? (
                             <span className={`code-chat-folder${folder.missing ? " missing" : ""}`}>
-                              {folder.missing ? <FolderSimpleDashedIcon size={12} /> : <FolderSimpleIcon size={12} />}
+                              {folder.missing ? <FolderSimpleDashedIcon size={12} /> : <FolderIcon size={12} />}
                               <span className="code-ellipsis">{folder.name}</span>
                             </span>
                           ) : null}

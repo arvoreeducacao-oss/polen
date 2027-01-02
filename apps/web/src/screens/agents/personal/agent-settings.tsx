@@ -1,12 +1,5 @@
-import {
-  ArrowLeftIcon,
-  CaretRightIcon,
-  LockSimpleIcon,
-  MagnifyingGlassIcon,
-  PauseIcon,
-  PlayIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { ArrowLeftIcon, CaretRightIcon, LockSimpleIcon, PauseIcon, PlayIcon, XIcon } from "@phosphor-icons/react";
+import { SearchIcon } from "../../../components/icons.tsx";
 import { useState } from "react";
 import { Link } from "react-router";
 import {
@@ -305,7 +298,7 @@ export function AgentSettingsScreen() {
       <div className="pa-settings-grid">
         <div className="pa-settings-main">
           <label className="pa-search">
-            <MagnifyingGlassIcon size={17} weight="bold" aria-hidden="true" />
+            <SearchIcon size={17} weight="bold" aria-hidden="true" />
             <input
               type="search"
               value={query}

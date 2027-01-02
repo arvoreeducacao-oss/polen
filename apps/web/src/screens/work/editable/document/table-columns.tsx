@@ -27,12 +27,9 @@ import {
   DotsSixVerticalIcon,
   DotsThreeIcon,
   EyeIcon,
-  FolderSimpleIcon,
   HashIcon,
   IdentificationBadgeIcon,
-  ImageIcon,
   LinkSimpleIcon,
-  MagnifyingGlassIcon,
   MinusIcon,
   PencilSimpleIcon,
   PlusIcon,
@@ -45,6 +42,7 @@ import {
   XIcon,
   type Icon,
 } from "@phosphor-icons/react";
+import { FolderIcon, PictureIcon, SearchIcon } from "../../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useCallback,
@@ -335,7 +333,7 @@ const typeIcons: Record<DocumentColumnType, Icon> = {
   checkbox: CheckSquareIcon,
   number: HashIcon,
   link: LinkSimpleIcon,
-  image: ImageIcon,
+  image: PictureIcon,
   id: IdentificationBadgeIcon,
 };
 
@@ -957,7 +955,7 @@ function PersonPicker({
   return (
     <>
       <label className="document-person-search">
-        <MagnifyingGlassIcon size={16} />
+        <SearchIcon size={16} />
         <input
           autoFocus
           value={query}
@@ -1200,7 +1198,7 @@ function ImagePicker({
           if (file) void upload(file);
         }}
       >
-        <ImageIcon size={20} />
+        <PictureIcon size={20} />
         {uploading ? (
           <span>{t("work.document.cellImage.uploading")}</span>
         ) : (
@@ -1237,7 +1235,7 @@ function ImagePicker({
         disabled={uploading}
         onClick={() => setBrowsing((open) => !open)}
       >
-        <FolderSimpleIcon size={16} />
+        <FolderIcon size={16} />
         {t("work.document.cellImage.fromFiles")}
       </button>
       {browsing ? (

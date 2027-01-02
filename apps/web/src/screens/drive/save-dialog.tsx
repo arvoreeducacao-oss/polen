@@ -1,6 +1,5 @@
 import {
   AppWindowIcon,
-  ChatCircleIcon,
   CheckIcon,
   FileIcon,
   HardDrivesIcon,
@@ -9,6 +8,7 @@ import {
   UsersIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { ChatIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
@@ -98,7 +98,7 @@ export function DriveSaveDialog({
         <div className="drive-save-card">
           <span className={`drive-kind ${target.kind}`} aria-hidden="true">
             {isChat ? (
-              <ChatCircleIcon size={16} />
+              <ChatIcon size={16} />
             ) : target.kind === "file" ? (
               <FileIcon size={16} />
             ) : (

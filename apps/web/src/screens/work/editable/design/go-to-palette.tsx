@@ -1,11 +1,6 @@
 import type { Design } from "@polen/shared";
-import {
-  ArrowDownIcon,
-  ArrowElbowDownLeftIcon,
-  ArrowUpIcon,
-  MagnifyingGlassIcon,
-  SquaresFourIcon,
-} from "@phosphor-icons/react";
+import { ArrowDownIcon, ArrowElbowDownLeftIcon, ArrowUpIcon } from "@phosphor-icons/react";
+import { AppsIcon, SearchIcon } from "../../../../components/icons.tsx";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { DeviceIcon } from "./device-icon.tsx";
@@ -88,7 +83,7 @@ export function GoToPalette({
     >
       <div className="design-go-to" role="dialog" aria-modal="true" aria-label={t("design.goTo")}>
         <label className="design-go-to-input">
-          <MagnifyingGlassIcon size={18} aria-hidden="true" />
+          <SearchIcon size={18} aria-hidden="true" />
           <input
             autoFocus
             value={query}
@@ -135,7 +130,7 @@ export function GoToPalette({
               {results.sections.map((hit, position) => (
                 <button key={hit.id} type="button" {...row(results.frames.length + position)}>
                   <span className="design-go-to-number" />
-                  <SquaresFourIcon size={15} />
+                  <AppsIcon size={15} />
                   <span className="design-go-to-name">
                     <Marked text={hit.name} match={hit.match} />
                   </span>

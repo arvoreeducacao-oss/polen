@@ -2,14 +2,12 @@ import {
   CaretDownIcon,
   CaretRightIcon,
   CheckIcon,
-  FolderSimpleIcon,
   FolderSimpleUserIcon,
-  FoldersIcon,
-  MagnifyingGlassIcon,
   UserIcon,
   UsersIcon,
   UsersThreeIcon,
 } from "@phosphor-icons/react";
+import { FolderIcon, SearchIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { canDo, type DriveItem } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -67,7 +65,7 @@ function FolderBranch({ folder, depth, scope }: { folder: DriveItem; depth: numb
           {folder.teamFolder ? (
             <FolderSimpleUserIcon size={16} weight="fill" className="drive-pick-folder team" />
           ) : (
-            <FolderSimpleIcon size={16} weight="fill" className="drive-pick-folder" />
+            <FolderIcon size={16} weight="fill" className="drive-pick-folder" />
           )}
           <span className="drive-pick-title">{folder.title}</span>
           <TeamNote folder={folder} />
@@ -119,7 +117,7 @@ export function FolderPicker({
   return (
     <>
       <label className="field drive-pick-search">
-        <MagnifyingGlassIcon size={15} className="muted" />
+        <SearchIcon size={15} className="muted" />
         <input
           type="search"
           value={query}
@@ -155,7 +153,7 @@ export function FolderPicker({
               className={`drive-pick-row drive-pick-name root${rootSelected ? " selected" : ""}`}
               onClick={() => onChoose({ id: null, title: t("files.title"), folder: null })}
             >
-              <FoldersIcon size={16} />
+              <FolderIcon size={16} />
               <span className="drive-pick-title">{t("drive.pick.root")}</span>
               <span className="drive-pick-note">{t("drive.save.onlyYou")}</span>
               {rootHere ? <span className="drive-pick-here">{t("drive.pick.here")}</span> : null}

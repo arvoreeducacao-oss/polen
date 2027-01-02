@@ -14,7 +14,6 @@ import {
   HardDrivesIcon,
   InfoIcon,
   LockSimpleIcon,
-  MagnifyingGlassIcon,
   PencilSimpleIcon,
   PlayIcon,
   ShieldCheckIcon,
@@ -23,6 +22,7 @@ import {
   WarningCircleIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { SearchIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router";
@@ -1764,7 +1764,7 @@ export function ItemView({
   if (find) {
     moreRows.push({
       key: "find",
-      Icon: MagnifyingGlassIcon,
+      Icon: SearchIcon,
       label: t("work.document.find.open"),
       hint: shortcutText("Mod+F"),
       onClick: find,

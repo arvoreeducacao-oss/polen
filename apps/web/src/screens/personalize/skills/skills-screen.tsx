@@ -1,7 +1,6 @@
 import {
   CircleNotchIcon,
   FileCodeIcon,
-  FolderSimpleIcon,
   LightningIcon,
   LockSimpleIcon,
   PlusIcon,
@@ -10,6 +9,7 @@ import {
   UploadSimpleIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { FolderIcon } from "../../../components/icons.tsx";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { MyCompanySkill, MyCompanySkills, Skill, SkillDetail } from "@polen/shared";
@@ -139,7 +139,7 @@ function SkillPanel({ id, offAt, onRemoved }: { id: string; offAt: string | null
             <div className="row" style={{ gap: 6, marginTop: 16, flexWrap: "wrap" }}>
               {data.files.slice(0, 12).map((file) => (
                 <span key={file} className="tag">
-                  {file.includes("/") ? <FolderSimpleIcon size={12} /> : <FileCodeIcon size={12} />}
+                  {file.includes("/") ? <FolderIcon size={12} /> : <FileCodeIcon size={12} />}
                   {file}
                 </span>
               ))}

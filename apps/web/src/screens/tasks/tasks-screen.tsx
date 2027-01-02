@@ -3,13 +3,12 @@ import {
   CaretDownIcon,
   CheckIcon,
   CircleNotchIcon,
-  ListChecksIcon,
-  MagnifyingGlassIcon,
   PaperPlaneTiltIcon,
   PlusIcon,
   StackIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { SearchIcon, TasksIcon } from "../../components/icons.tsx";
 import { useMemo, useState, type ComponentType, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import {
@@ -204,7 +203,7 @@ function LookNow({ agent, title }: { agent: PersonalAgentState; title: string })
       })
     : null;
   return (
-    <EmptyState icon={<ListChecksIcon size={26} />} title={title}>
+    <EmptyState icon={<TasksIcon size={26} />} title={title}>
       <p className="sub2">{time ? t("tasks.noneHelp", { time }) : t("tasks.noneHelpPaused")}</p>
       {agent.status === "on" ? (
         <button type="button" className="btn" disabled={looking} onClick={() => run.mutate(undefined)}>
@@ -283,7 +282,7 @@ export function TasksScreen() {
   else if (isEmpty(list, view, filtering ? 0 : dismissed.length)) {
     if (filtering)
       body = (
-        <EmptyState icon={<MagnifyingGlassIcon size={26} />} title={t("tasks.noMatch")}>
+        <EmptyState icon={<SearchIcon size={26} />} title={t("tasks.noMatch")}>
           <button
             type="button"
             className="btn"
@@ -383,7 +382,7 @@ export function TasksScreen() {
               aria-expanded={search !== null}
               onClick={() => setSearch(search === null ? "" : null)}
             >
-              {search === null ? <MagnifyingGlassIcon size={16} weight="bold" /> : <XIcon size={16} weight="bold" />}
+              {search === null ? <SearchIcon size={16} weight="bold" /> : <XIcon size={16} weight="bold" />}
             </button>
             {!agent && !loading ? (
               <button type="button" className="btn" onClick={() => setEditing("new")}>

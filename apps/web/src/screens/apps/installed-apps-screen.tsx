@@ -1,4 +1,5 @@
-import { AppWindowIcon, CaretDownIcon, FolderSimpleIcon, PlugIcon } from "@phosphor-icons/react";
+import { AppWindowIcon, CaretDownIcon, PlugIcon } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -351,7 +352,7 @@ export function InstalledAppsList({
         ))}
       </div>
       <p className="app-where" data-el="where-installed">
-        <FolderSimpleIcon size={14} aria-hidden="true" />
+        <FolderIcon size={14} aria-hidden="true" />
         {whereAppsLive(t).settings} {t("apps.settings.uninstallNote")}
       </p>
     </>

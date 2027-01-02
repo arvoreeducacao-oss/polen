@@ -1,11 +1,5 @@
-import {
-  CircleNotchIcon,
-  LockSimpleIcon,
-  MagnifyingGlassIcon,
-  PlusIcon,
-  UsersThreeIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react";
+import { CircleNotchIcon, LockSimpleIcon, PlusIcon, UsersThreeIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { SearchIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDeferredValue, useState } from "react";
 import { useSearchParams } from "react-router";
@@ -295,10 +289,7 @@ function PeopleTable({
   const rows = people.data.people;
   if (rows.length === 0)
     return filter.query ? (
-      <EmptyState
-        icon={<MagnifyingGlassIcon size={24} />}
-        title={t("company.people.noMatch", { query: filter.query })}
-      />
+      <EmptyState icon={<SearchIcon size={24} />} title={t("company.people.noMatch", { query: filter.query })} />
     ) : (
       <EmptyState icon={<UsersThreeIcon size={24} />} title={t("company.people.emptyTitle")}>
         <p className="sub2">{t("company.people.emptyHelp", { company })}</p>
@@ -400,7 +391,7 @@ export function PeopleScreen() {
           {tab === "people" ? (
             <>
               <label className="field co-search">
-                <MagnifyingGlassIcon size={15} className="faint" />
+                <SearchIcon size={15} className="faint" />
                 <input
                   value={text}
                   onChange={(event) => setText(event.target.value)}

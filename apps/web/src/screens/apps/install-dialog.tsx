@@ -1,12 +1,5 @@
-import {
-  AppWindowIcon,
-  BrowserIcon,
-  DownloadSimpleIcon,
-  InfoIcon,
-  PlugIcon,
-  SquaresFourIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { AppWindowIcon, BrowserIcon, DownloadSimpleIcon, InfoIcon, PlugIcon, XIcon } from "@phosphor-icons/react";
+import { AppsIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 import {
@@ -300,7 +293,7 @@ export function InstallAppDialog({
         </div>
         {picking ? <IconPicker icon={icon} onChange={setIcon} /> : null}
         <div className="app-install-where" data-el="where-it-shows">
-          <SquaresFourIcon size={15} className="accent" aria-hidden="true" />
+          <AppsIcon size={15} className="accent" aria-hidden="true" />
           <span>{whereAppsLive(t).install}</span>
         </div>
 

@@ -1,4 +1,5 @@
-import { ChatCenteredTextIcon, CheckIcon, FunnelSimpleIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
+import { ChatCenteredTextIcon, CheckIcon, FunnelSimpleIcon, XIcon } from "@phosphor-icons/react";
+import { SearchIcon } from "../../components/icons.tsx";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type {
   DriveBlockAnchor,
@@ -501,7 +502,7 @@ function DesignFilters({
     <>
       <div className="drive-cm-find">
         <label className="field drive-cm-search">
-          <MagnifyingGlassIcon size={15} className="muted" aria-hidden="true" />
+          <SearchIcon size={15} className="muted" aria-hidden="true" />
           <input
             type="search"
             value={filter.query}
@@ -714,7 +715,7 @@ function BarThreads({
       {listed.length === 0 ? (
         <div className="drive-cm-empty">
           {searching ? (
-            <MagnifyingGlassIcon size={22} aria-hidden="true" />
+            <SearchIcon size={22} aria-hidden="true" />
           ) : (
             <ChatCenteredTextIcon size={22} aria-hidden="true" />
           )}

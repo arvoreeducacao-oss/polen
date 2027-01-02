@@ -4,9 +4,9 @@ import {
   DeviceMobileIcon,
   DevicesIcon,
   LaptopIcon,
-  MagnifyingGlassIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { SearchIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDeferredValue, useState, type ReactNode } from "react";
 import type { CompanyDevice } from "@polen/shared";
@@ -164,10 +164,7 @@ function DevicesTable({ filter, company }: { filter: DeviceFilter; company: stri
       ) : null}
       {list.length === 0 ? (
         filter.query ? (
-          <EmptyState
-            icon={<MagnifyingGlassIcon size={24} />}
-            title={t("company.devices.noMatch", { query: filter.query })}
-          />
+          <EmptyState icon={<SearchIcon size={24} />} title={t("company.devices.noMatch", { query: filter.query })} />
         ) : (
           <EmptyState icon={<DevicesIcon size={24} />} title={t("company.devices.emptyTitle")}>
             <p className="sub2">{t("company.devices.emptyHelp", { company })}</p>
@@ -203,7 +200,7 @@ export function DevicesScreen() {
       help={<p>{t("company.devices.footer", { company: me.data?.company.name ?? "" })}</p>}
       actions={
         <label className="field co-search">
-          <MagnifyingGlassIcon size={15} className="faint" />
+          <SearchIcon size={15} className="faint" />
           <input
             value={text}
             onChange={(event) => setText(event.target.value)}

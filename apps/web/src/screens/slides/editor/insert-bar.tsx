@@ -3,7 +3,6 @@ import {
   CaretDownIcon,
   ChartBarIcon,
   CircleIcon,
-  ImageIcon,
   LineSegmentIcon,
   RectangleIcon,
   ShapesIcon,
@@ -12,6 +11,7 @@ import {
   TextTIcon,
   TriangleIcon,
 } from "@phosphor-icons/react";
+import { PictureIcon } from "../../../components/icons.tsx";
 import { deckShapeTypes, type DeckShapeType } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import type { ReactNode } from "react";
@@ -85,7 +85,7 @@ export function InsertBar({
         onClick={() => onInsert("text")}
       />
       <InsertButton
-        icon={<ImageIcon size={16} />}
+        icon={<PictureIcon size={16} />}
         label={t("slides.insert.image")}
         compact={compact}
         disabled={!canPickImage}

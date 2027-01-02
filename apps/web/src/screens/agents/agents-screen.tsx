@@ -1,4 +1,5 @@
-import { PlusIcon, RobotIcon, SlackLogoIcon, UsersThreeIcon, WhatsappLogoIcon, KeyIcon } from "@phosphor-icons/react";
+import { PlusIcon, SlackLogoIcon, UsersThreeIcon, WhatsappLogoIcon, KeyIcon } from "@phosphor-icons/react";
+import { AgentIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -240,7 +241,7 @@ export function AgentsScreen() {
     );
   else if (all.length === 0)
     body = (
-      <EmptyState icon={<RobotIcon size={26} />} title={t("agents.empty")}>
+      <EmptyState icon={<AgentIcon size={26} />} title={t("agents.empty")}>
         <p className="sub2">{t("agents.emptyHelp")}</p>
         {admin ? (
           <button className="btn p" onClick={() => setCreating(true)}>

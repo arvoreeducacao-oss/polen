@@ -10,11 +10,11 @@ import {
   FilmStripIcon,
   GlobeIcon,
   LockSimpleIcon,
-  MagnifyingGlassIcon,
   TerminalWindowIcon,
   WrenchIcon,
   XCircleIcon,
 } from "@phosphor-icons/react";
+import { SearchIcon } from "./icons.tsx";
 import { useId, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router";
 import {
@@ -98,7 +98,7 @@ function ToolIcon({ name }: { name: string }) {
   if (name in taskToolLabels) return <AlarmIcon {...props} />;
   if (isSecretTool(name)) return <LockSimpleIcon {...props} weight="fill" className="wt-icon wt-icon-vault" />;
   if (/search|find|read|list|describe|get|guide/.test(name) || name === driveToolNames.read) {
-    return <MagnifyingGlassIcon {...props} />;
+    return <SearchIcon {...props} />;
   }
   return <WrenchIcon {...props} />;
 }

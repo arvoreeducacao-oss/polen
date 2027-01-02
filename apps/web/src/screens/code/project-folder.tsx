@@ -1,4 +1,5 @@
-import { FolderSimpleIcon, FolderSimpleMinusIcon, GitBranchIcon } from "@phosphor-icons/react";
+import { FolderSimpleMinusIcon, GitBranchIcon } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import type { CodeFolder, ProjectFolder } from "@polen/shared";
@@ -194,7 +195,7 @@ export function ProjectFolderCard({ projectId }: { projectId: string }) {
               ) : data.isGit ? (
                 <GitBranchIcon size={16} />
               ) : (
-                <FolderSimpleIcon size={16} />
+                <FolderIcon size={16} />
               )}
             </span>
             <span className="code-folder-row-text">

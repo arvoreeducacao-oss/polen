@@ -1,5 +1,6 @@
 import type { DesignFrame, HtmlDeckFrameEvent } from "@polen/shared";
-import { CubeIcon, SquaresFourIcon, XIcon } from "@phosphor-icons/react";
+import { CubeIcon, XIcon } from "@phosphor-icons/react";
+import { AppsIcon } from "../../../../components/icons.tsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { DeckFrame, useDeckAssets, type DeckFrameHandle, type DeckFrameView } from "../../../deck/deck-frame.tsx";
@@ -179,7 +180,7 @@ export function ComponentPreview({
         </div>
       </div>
       <p className="design-component-where">
-        <SquaresFourIcon size={15} aria-hidden="true" />
+        <AppsIcon size={15} aria-hidden="true" />
         <span>{count === 0 ? t("design.components.unused") : plural("design.components.highlighted", count)}</span>
       </p>
       <div className="design-inspect-body">{facts ? <InspectFactsView facts={facts} full={false} /> : null}</div>

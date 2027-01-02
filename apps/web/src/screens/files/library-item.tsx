@@ -1,6 +1,5 @@
 import {
   AppWindowIcon,
-  ChatCircleIcon,
   CodeIcon,
   DotsThreeIcon,
   DownloadSimpleIcon,
@@ -12,13 +11,13 @@ import {
   FolderSimpleDashedIcon,
   FrameCornersIcon,
   HardDrivesIcon,
-  ImageIcon,
   PenNibIcon,
   PresentationChartIcon,
   TableIcon,
   TrashIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { ChatIcon, PictureIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState, type AriaRole, type ReactNode } from "react";
 import { Link } from "react-router";
@@ -66,7 +65,7 @@ export const categoryTypeLabel: Record<LibraryCategory, MessageKey> = {
 export function CategoryIcon({ category, size }: { category: LibraryCategory; size: number }): ReactNode {
   if (category === "document") return <FileTextIcon size={size} />;
   if (category === "app") return <AppWindowIcon size={size} />;
-  if (category === "image") return <ImageIcon size={size} />;
+  if (category === "image") return <PictureIcon size={size} />;
   if (category === "spreadsheet") return <TableIcon size={size} />;
   if (category === "code") return <CodeIcon size={size} />;
   if (category === "pdf") return <FilePdfIcon size={size} />;
@@ -327,7 +326,7 @@ export function LibraryItemMenu({ item, inDrive }: { item: LibraryItem; inDrive:
           </Link>
           {item.chat ? (
             <Link className="menu-row" role="menuitem" to={`/c/${item.chat.id}`} onClick={close}>
-              <ChatCircleIcon size={15} className="menu-icon" />
+              <ChatIcon size={15} className="menu-icon" />
               {t("files.openChat")}
             </Link>
           ) : null}

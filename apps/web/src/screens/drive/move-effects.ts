@@ -1,18 +1,12 @@
-import {
-  BuildingsIcon,
-  FoldersIcon,
-  LockSimpleIcon,
-  UsersIcon,
-  UsersThreeIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+import { BuildingsIcon, LockSimpleIcon, UsersIcon, UsersThreeIcon, type Icon } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import type { Words } from "../files/folder-line.ts";
 import type { FolderDestination } from "./folder-picker.tsx";
 
 export type MoveEffectLine = { key: string; icon: Icon; title: string; detail: string | null };
 
 export function moveEffects({ folder }: FolderDestination, { t, plural }: Words): MoveEffectLine[] {
-  if (!folder) return [{ key: "root", icon: FoldersIcon, title: t("drive.moveTo.effectRoot"), detail: null }];
+  if (!folder) return [{ key: "root", icon: FolderIcon, title: t("drive.moveTo.effectRoot"), detail: null }];
   const readers = folder.readers;
   const count = readers?.count ?? 0;
   const lines: MoveEffectLine[] = [];

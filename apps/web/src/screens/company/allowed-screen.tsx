@@ -3,12 +3,12 @@ import {
   CheckCircleIcon,
   CircleNotchIcon,
   FileZipIcon,
-  FolderOpenIcon,
   LightningIcon,
   PlugsIcon,
   PlusIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import {
@@ -125,7 +125,7 @@ export function SkillPackageField({
       />
       <div className="co-file-actions">
         <button type="button" className="btn sm" disabled={reading} onClick={() => folderInput.current?.click()}>
-          <FolderOpenIcon size={14} />
+          <FolderIcon size={14} />
           {t("company.allowed.skillChooseFolder")}
         </button>
         <button type="button" className="btn sm" disabled={reading} onClick={() => zipInput.current?.click()}>

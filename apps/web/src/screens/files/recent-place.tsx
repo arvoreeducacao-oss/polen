@@ -3,12 +3,11 @@ import {
   ClockCounterClockwiseIcon,
   DotsThreeIcon,
   FileTextIcon,
-  FolderIcon,
   PresentationChartIcon,
-  SquaresFourIcon,
   TableIcon,
   UsersIcon,
 } from "@phosphor-icons/react";
+import { AppsIcon, FolderIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { DriveOpened } from "@polen/shared";
@@ -31,7 +30,7 @@ const kindLabel: Record<RecentKind, MessageKey> = {
 };
 
 function KindIcon({ kind }: { kind: RecentKind }) {
-  if (kind === "app") return <SquaresFourIcon size={15} weight="bold" />;
+  if (kind === "app") return <AppsIcon size={15} weight="bold" />;
   if (kind === "document") return <FileTextIcon size={15} weight="bold" />;
   if (kind === "spreadsheet") return <TableIcon size={15} weight="bold" />;
   if (kind === "presentation") return <PresentationChartIcon size={15} weight="bold" />;

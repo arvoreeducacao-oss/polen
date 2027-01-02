@@ -1,4 +1,5 @@
-import { CheckIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { CheckIcon } from "@phosphor-icons/react";
+import { SearchIcon } from "./icons.tsx";
 import type { CSSProperties, ReactNode } from "react";
 import { formatUsd, modelDisplayName, type Connection, type ModelOption } from "@polen/shared";
 import { useI18n } from "../lib/i18n.tsx";
@@ -65,7 +66,7 @@ export function ModelMenuSearch({ value, onChange }: { value: string; onChange: 
   const { t } = useI18n();
   return (
     <div className="field model-menu-search">
-      <MagnifyingGlassIcon size={16} className="faint" />
+      <SearchIcon size={16} className="faint" />
       <input
         autoFocus
         placeholder={t("picker.search")}

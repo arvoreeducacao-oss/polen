@@ -1,4 +1,5 @@
-import { FolderSimpleIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState } from "react";
 import type { CodeFolder, FolderSuggestion } from "@polen/shared";
@@ -123,7 +124,7 @@ export function FolderDialog({
                 className="menu-row"
                 onClick={() => setPath(`${suggestion.path}/`)}
               >
-                <FolderSimpleIcon size={16} className="muted" />
+                <FolderIcon size={16} className="muted" />
                 <span className="mono">{suggestion.name}</span>
               </button>
             ))}

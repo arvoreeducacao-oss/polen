@@ -14,13 +14,13 @@ import {
   HandIcon,
   ListIcon,
   LockSimpleIcon,
-  MagnifyingGlassIcon,
   PencilSimpleIcon,
   ProhibitIcon,
   TerminalIcon,
   WarningCircleIcon,
   WrenchIcon,
 } from "@phosphor-icons/react";
+import { SearchIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import {
   bridgeToolName,
@@ -268,7 +268,7 @@ function ToolStep({ part }: { part: ToolPart }) {
       const pattern = field(part.input, "pattern", "query") ?? part.title ?? "";
       const where = field(part.input, "path", "glob");
       return (
-        <Step part={part} icon={<MagnifyingGlassIcon size={15} />}>
+        <Step part={part} icon={<SearchIcon size={15} />}>
           <b>{t("code.step.searched")}</b>
           <span className="code-ellipsis">
             {t("code.step.searchedFor", { pattern })}

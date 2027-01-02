@@ -1,12 +1,12 @@
 import {
   CircleNotchIcon,
   LinkSimpleIcon,
-  MagnifyingGlassIcon,
   PlugsIcon,
   PlusIcon,
   TerminalIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { SearchIcon } from "../../../components/icons.tsx";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { CatalogConnector, CompanyCalledConnector, Connector } from "@polen/shared";
@@ -126,7 +126,7 @@ function Catalog({
         <h2 className="h2">{t("connectors.addMore")}</h2>
         <span className="sp" />
         <div className="field" style={{ height: 30, width: 220 }}>
-          <MagnifyingGlassIcon size={14} className="faint" />
+          <SearchIcon size={14} className="faint" />
           <input
             aria-label={t("connectors.search")}
             placeholder={t("connectors.searchCount", { count: catalog.length })}

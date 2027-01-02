@@ -1,4 +1,5 @@
-import { ChatCircleIcon, DotsThreeIcon, HardDrivesIcon, LaptopIcon, PushPinIcon } from "@phosphor-icons/react";
+import { DotsThreeIcon, HardDrivesIcon, LaptopIcon, PushPinIcon } from "@phosphor-icons/react";
+import { ChatIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { Link } from "react-router";
 import type { DriveMe, DriveSearchResult } from "@polen/shared";
@@ -86,7 +87,7 @@ export function LocalResultRow({ result, words }: { result: LocalResult; words: 
     >
       <Link to={`/c/${conversation.id}`} className="search-result search-result-link">
         <span className="drive-kind conversation" aria-hidden="true">
-          <ChatCircleIcon size={16} />
+          <ChatIcon size={16} />
         </span>
         <span className="search-result-body">
           <span className="tt">

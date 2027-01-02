@@ -37,7 +37,7 @@ import { DeleteChoice, RenameForm, useChatActions } from "../chats/chat-actions.
 import { ProjectChoice } from "../chats/project-choice.tsx";
 import { ModelPage } from "../composer/add-pages.tsx";
 import { chosenModel } from "../composer/pick-model.ts";
-import { ComposeIcon, ProjectsIcon } from "../icons.tsx";
+import { ComposeIcon, ProjectsIcon } from "../../components/icons.tsx";
 import { useLeave } from "../leave.ts";
 import { OpenRow } from "../rows.tsx";
 import { ShareTarget } from "../share/share-target.tsx";

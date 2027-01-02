@@ -9,7 +9,6 @@ import {
   ArrowUpIcon,
   ColumnsIcon,
   CopyIcon,
-  ImageIcon,
   EqualsIcon,
   MinusIcon,
   PaintBucketIcon,
@@ -25,6 +24,7 @@ import {
   TextBIcon,
   TrashIcon,
 } from "@phosphor-icons/react";
+import { PictureIcon } from "../../../components/icons.tsx";
 import type { DeckAlignEdge, DeckElement, DeckElementPatch } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import type { CSSProperties, ReactNode } from "react";
@@ -274,7 +274,7 @@ export function ElementToolbar({
       {kept ? (
         <>
           <span className="deck-tool-badge" data-kept={kept}>
-            <ImageIcon size={13} />
+            <PictureIcon size={13} />
             {t(kept === "picture" ? "slides.import.picture" : "slides.import.placeholder")}
           </span>
           <span className="deck-tool-sep" />

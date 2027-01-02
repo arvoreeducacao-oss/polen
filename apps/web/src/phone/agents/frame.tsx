@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { useI18n } from "../../lib/i18n.tsx";
-import { CompanyAgentsIcon } from "../icons.tsx";
+import { CompanyAgentsIcon } from "../../components/icons.tsx";
 import { PhoneRoom } from "../room.tsx";
 import { PhoneBlank, PhoneListError, PhoneListSkeleton } from "../states.tsx";
 import { companyAgentsPath } from "./parts.ts";

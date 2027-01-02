@@ -1,5 +1,6 @@
 import "../../components/move-to-project.css";
-import { CheckIcon, FolderSimpleStarIcon, HardDrivesIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
+import { CheckIcon, FolderSimpleStarIcon, HardDrivesIcon, XIcon } from "@phosphor-icons/react";
+import { SearchIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
@@ -101,7 +102,7 @@ export function MoveToProjectDialog({
         ) : (
           <>
             <label className="field lib-move-search">
-              <MagnifyingGlassIcon size={16} className="muted" />
+              <SearchIcon size={16} className="muted" />
               <input
                 ref={search}
                 type="search"

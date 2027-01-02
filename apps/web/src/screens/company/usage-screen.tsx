@@ -1,4 +1,5 @@
-import { ChartBarIcon, DetectiveIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
+import { ChartBarIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
+import { TemporaryIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { CompanyUsage } from "@polen/shared";
@@ -220,7 +221,7 @@ function Report({ usage, month, warnAt }: { usage: CompanyUsage; month: string; 
         </div>
       </div>
       <div className="card co-incognito">
-        <DetectiveIcon size={18} className="muted" />
+        <TemporaryIcon size={18} className="muted" />
         <div className="co-grow">
           <div className="co-name">
             {plural("company.usage.incognito", usage.incognito.chats, {

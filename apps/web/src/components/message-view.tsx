@@ -14,11 +14,11 @@ import {
   HourglassMediumIcon,
   PauseCircleIcon,
   ArrowsInSimpleIcon,
-  ChatsCircleIcon,
   PencilSimpleIcon,
   ProhibitIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { ChatIcon } from "./icons.tsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Message, MessagePart, MessageVersions, ModelOption } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -251,7 +251,7 @@ export function ContextFullNotice({ onNewChat }: { onNewChat?: (() => void) | un
   const { t } = useI18n();
   return (
     <div className="notice" style={{ margin: "4px 0 12px" }} data-el="context-full">
-      <ChatsCircleIcon size={18} />
+      <ChatIcon size={18} />
       <div className="nx">{t("chat.contextFull")}</div>
       {onNewChat ? (
         <button type="button" className="btn sm" onClick={onNewChat}>

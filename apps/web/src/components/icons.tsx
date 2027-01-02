@@ -1,24 +1,29 @@
-import type { Icon, IconProps } from "@phosphor-icons/react";
-import { forwardRef } from "react";
-import { iconPaths, type IconPath } from "./app-icons.ts";
+import { IconContext, type Icon, type IconProps } from "@phosphor-icons/react";
+import { forwardRef, useContext } from "react";
+import { iconPaths, type IconPath } from "./icon-paths.ts";
 
 function drawnIcon(name: string, resting: IconPath[], filled = resting): Icon {
-  const Drawn = forwardRef<SVGSVGElement, IconProps>(({ size = 24, weight, ...rest }, ref) => (
-    <svg ref={ref} width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" {...rest}>
-      {(weight === "fill" ? filled : resting).map(({ d, line, solid, holes }) => (
-        <path
-          key={d}
-          d={d}
-          fill={solid ? "currentColor" : "none"}
-          fillRule={holes ? "evenodd" : undefined}
-          stroke={line ? "currentColor" : undefined}
-          strokeWidth={line}
-          strokeLinecap={line ? "round" : undefined}
-          strokeLinejoin={line ? "round" : undefined}
-        />
-      ))}
-    </svg>
-  ));
+  const Drawn = forwardRef<SVGSVGElement, IconProps>(({ size = 24, weight, ...rest }, ref) => {
+    const around = useContext(IconContext);
+    const shapes = (weight ?? around.weight) === "fill" ? filled : resting;
+    const hidden = rest["aria-label"] ? undefined : true;
+    return (
+      <svg ref={ref} width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden={hidden} {...rest}>
+        {shapes.map(({ d, line, solid, holes }) => (
+          <path
+            key={d}
+            d={d}
+            fill={solid ? "currentColor" : "none"}
+            fillRule={holes ? "evenodd" : undefined}
+            stroke={line ? "currentColor" : undefined}
+            strokeWidth={line}
+            strokeLinecap={line ? "round" : undefined}
+            strokeLinejoin={line ? "round" : undefined}
+          />
+        ))}
+      </svg>
+    );
+  });
   Drawn.displayName = name;
   return Drawn;
 }

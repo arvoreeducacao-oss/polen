@@ -1,4 +1,5 @@
-import { CalendarCheckIcon, ClockClockwiseIcon } from "@phosphor-icons/react";
+import { ClockClockwiseIcon } from "@phosphor-icons/react";
+import { TasksIcon } from "../../components/icons.tsx";
 import { useMemo } from "react";
 import { NavLink } from "react-router";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -9,7 +10,7 @@ export function TasksNavLink() {
   useReportPerson(locale);
   return (
     <NavLink className={({ isActive }) => `ni${isActive ? " on" : ""}`} to="/tasks" aria-label={t("tasks.nav")}>
-      <CalendarCheckIcon size={19} weight="bold" />
+      <TasksIcon size={21} />
       <span className="side-label">{t("tasks.nav")}</span>
     </NavLink>
   );

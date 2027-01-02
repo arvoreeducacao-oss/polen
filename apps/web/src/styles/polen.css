@@ -268,7 +268,7 @@ kbd {
 }
 
 .side .ni > svg {
-  margin-inline: calc((var(--rail-slot) - 19px) / 2);
+  margin-inline: calc((var(--rail-slot) - 21px) / 2);
 }
 
 .side .acct .av {

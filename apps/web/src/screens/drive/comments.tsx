@@ -1,4 +1,5 @@
-import { ImageIcon, PaperPlaneTiltIcon, WarningCircleIcon, XIcon } from "@phosphor-icons/react";
+import { PaperPlaneTiltIcon, WarningCircleIcon, XIcon } from "@phosphor-icons/react";
+import { PictureIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { Fragment, useId, useMemo, useRef, type ReactNode, type RefObject } from "react";
 import {
@@ -301,7 +302,7 @@ export function Composer({
               disabled={busy || draft.full}
               onClick={() => fileRef.current?.click()}
             >
-              <ImageIcon size={16} />
+              <PictureIcon size={16} />
             </button>
           </>
         ) : null}

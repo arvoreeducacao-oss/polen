@@ -1,15 +1,13 @@
 import {
-  ChatCircleIcon,
   CircleNotchIcon,
   CloudSlashIcon,
-  FilesIcon,
   FolderPlusIcon,
   FolderSimpleUserIcon,
   PlusIcon,
-  SquaresFourIcon,
   UploadSimpleIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { AppsIcon, ChatIcon, FolderIcon } from "../../components/icons.tsx";
 import { useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { Floating } from "../../components/floating.tsx";
@@ -114,7 +112,7 @@ export function NewMenu({
                 onScreens();
               }}
             >
-              <SquaresFourIcon size={15} className="menu-icon" />
+              <AppsIcon size={15} className="menu-icon" />
               {t("drive.newScreens")}
             </button>
           ) : null}
@@ -204,11 +202,11 @@ export function MyFilesPlace({ query }: { query: string }) {
     );
   } else if (empty) {
     body = (
-      <EmptyState icon={<FilesIcon size={26} />} title={t("files.empty")}>
+      <EmptyState icon={<FolderIcon size={26} />} title={t("files.empty")}>
         <p className="sub2">{t("files.emptyHelp")}</p>
         <div className="row lib-empty-actions">
           <button className="btn p" onClick={() => navigate("/")}>
-            <ChatCircleIcon size={15} />
+            <ChatIcon size={15} />
             {t("files.startChat")}
           </button>
           <button className="btn" onClick={upload.pick}>

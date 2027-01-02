@@ -3,7 +3,6 @@ import {
   CaretDownIcon,
   CursorClickIcon,
   CursorTextIcon,
-  ImageIcon,
   LinkBreakIcon,
   LinkSimpleIcon,
   ListBulletsIcon,
@@ -14,6 +13,7 @@ import {
   TextboxIcon,
   TextHIcon,
 } from "@phosphor-icons/react";
+import { PictureIcon } from "../../../../components/icons.tsx";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import type { CanvasSize } from "./canvas-math.ts";
@@ -33,7 +33,7 @@ export function ElementIcon({ kind, size }: { kind: ElementKind; size: number })
   if (kind === "heading") return <TextHIcon size={size} />;
   if (kind === "text") return <TextAlignLeftIcon size={size} />;
   if (kind === "button") return <CursorClickIcon size={size} />;
-  if (kind === "image") return <ImageIcon size={size} />;
+  if (kind === "image") return <PictureIcon size={size} />;
   if (kind === "drawing") return <ShapesIcon size={size} />;
   if (kind === "field") return <TextboxIcon size={size} />;
   if (kind === "list") return <ListBulletsIcon size={size} />;

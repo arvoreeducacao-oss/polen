@@ -1,11 +1,6 @@
 import "./move-to-project.css";
-import {
-  CheckIcon,
-  FolderSimplePlusIcon,
-  FolderSimpleStarIcon,
-  MagnifyingGlassIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { CheckIcon, FolderSimplePlusIcon, FolderSimpleStarIcon, XIcon } from "@phosphor-icons/react";
+import { SearchIcon } from "./icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Conversation } from "@polen/shared";
@@ -121,7 +116,7 @@ export function ConversationProjectDialog({
           </button>
         </div>
         <label className="field lib-move-search">
-          <MagnifyingGlassIcon size={16} className="muted" />
+          <SearchIcon size={16} className="muted" />
           <input
             ref={search}
             type="search"

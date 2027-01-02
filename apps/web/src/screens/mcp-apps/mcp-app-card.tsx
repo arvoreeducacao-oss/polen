@@ -3,9 +3,9 @@ import {
   ArrowsOutIcon,
   CircleNotchIcon,
   HourglassMediumIcon,
-  SquaresFourIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { AppsIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -112,7 +112,7 @@ function CardHead({ app, mode, onToggle }: { app: McpAppRef; mode?: McpAppDispla
   const label = mode === "fullscreen" ? t("mcpApp.exitFullscreen") : t("mcpApp.fullscreen");
   return (
     <div className="mcp-app-head">
-      <SquaresFourIcon size={15} className="faint" />
+      <AppsIcon size={15} className="faint" />
       <span className="mcp-app-title">{app.title}</span>
       <span className="mcp-app-server">{t("mcpApp.serverApp", { server: app.connectorName })}</span>
       {onToggle ? (

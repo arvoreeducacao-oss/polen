@@ -1,12 +1,12 @@
 import {
   CalendarBlankIcon,
-  ChatCircleIcon,
   CheckIcon,
   EnvelopeSimpleIcon,
   HandIcon,
   LinkSimpleIcon,
   PaperPlaneTiltIcon,
 } from "@phosphor-icons/react";
+import { ChatIcon } from "../../../components/icons.tsx";
 import { useId, useState } from "react";
 import { isOutsideReads, type AgentSource, type Approval } from "@polen/shared";
 import { ApprovalCard, approvalHeading } from "../../../components/approval-card.tsx";
@@ -27,7 +27,7 @@ import {
 function KindIcon({ kind }: { kind: DraftKind }) {
   if (kind === "email") return <EnvelopeSimpleIcon size={15} weight="fill" />;
   if (kind === "event") return <CalendarBlankIcon size={15} weight="fill" />;
-  if (kind === "message") return <ChatCircleIcon size={15} weight="fill" />;
+  if (kind === "message") return <ChatIcon size={15} weight="fill" />;
   return <HandIcon size={15} weight="fill" />;
 }
 

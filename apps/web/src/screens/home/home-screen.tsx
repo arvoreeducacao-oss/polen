@@ -1,11 +1,5 @@
-import {
-  BinocularsIcon,
-  DetectiveIcon,
-  FolderSimpleIcon,
-  ImageIcon,
-  PlugsConnectedIcon,
-  WaveformIcon,
-} from "@phosphor-icons/react";
+import { PlugsConnectedIcon, WaveformIcon } from "@phosphor-icons/react";
+import { PictureIcon, ProjectsIcon, ResearchIcon, TemporaryIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { Composer } from "../../components/composer.tsx";
@@ -84,7 +78,7 @@ export function HomeScreen() {
       onClick={toggleIncognito}
       style={incognito ? { background: "var(--accent-soft)", color: "var(--accent-text)" } : undefined}
     >
-      <DetectiveIcon size={18} weight={incognito ? "fill" : "regular"} />
+      <TemporaryIcon size={18} weight={incognito ? "fill" : "regular"} />
     </button>
   );
 
@@ -150,11 +144,11 @@ export function HomeScreen() {
                   />
                   <div className="home-tray">
                     <button type="button" className="home-pill" onClick={() => navigate("/research")}>
-                      <BinocularsIcon size={17} weight="bold" />
+                      <ResearchIcon size={17} weight="bold" />
                       {t("home.research")}
                     </button>
                     <button type="button" className="home-pill" onClick={() => navigate("/image")}>
-                      <ImageIcon size={17} weight="bold" />
+                      <PictureIcon size={17} weight="bold" />
                       {t("home.image")}
                     </button>
                     <button type="button" className="home-pill" onClick={() => navigate("/voice")}>
@@ -162,7 +156,7 @@ export function HomeScreen() {
                       {t("home.talk")}
                     </button>
                     <button type="button" className="home-pill" onClick={() => navigate("/projects")}>
-                      <FolderSimpleIcon size={17} weight="bold" />
+                      <ProjectsIcon size={17} weight="bold" />
                       {t("home.project")}
                     </button>
                   </div>

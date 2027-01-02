@@ -4,13 +4,11 @@ import {
   ArrowSquareOutIcon,
   ArrowsClockwiseIcon,
   CalendarBlankIcon,
-  ChatsCircleIcon,
   CheckIcon,
   CircleNotchIcon,
   DownloadSimpleIcon,
   FileZipIcon,
   FolderOpenIcon,
-  FoldersIcon,
   LightningIcon,
   ListBulletsIcon,
   MonitorIcon,
@@ -18,6 +16,7 @@ import {
   TrayArrowDownIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { ChatIcon, ProjectsIcon } from "../../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState, type DragEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -388,12 +387,12 @@ export function BringScreen() {
                 </div>
                 <div className="bring-acts">
                   <Link className="btn p" to={chatsPath}>
-                    <ChatsCircleIcon size={16} aria-hidden="true" />
+                    <ChatIcon size={16} aria-hidden="true" />
                     {t("bring.summary.openChats")}
                   </Link>
                   {totals.projects > 0 ? (
                     <Link className="btn" to="/projects">
-                      <FoldersIcon size={16} aria-hidden="true" />
+                      <ProjectsIcon size={16} aria-hidden="true" />
                       {t("bring.summary.openProjects")}
                     </Link>
                   ) : null}
@@ -490,7 +489,7 @@ export function BringScreen() {
             </button>
           </div>
           <ChecklistRow
-            icon={<ChatsCircleIcon size={19} weight="fill" />}
+            icon={<ChatIcon size={19} weight="fill" />}
             tone="sky"
             title={t(source === "claude" ? "bring.chats.titleClaude" : "bring.chats.titleChatgpt")}
             pill={<Pill state={chatsPill}>{pillText(chatsPill, pendingParts.length)}</Pill>}
