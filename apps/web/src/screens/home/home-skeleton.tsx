@@ -50,7 +50,7 @@ export function HomeComposerSkeleton() {
           <span className="cbtn o home-sk-control" />
           <span className="cbtn home-sk-control home-sk-tools" />
           <span className="sp" />
-          <span className="skeleton home-sk-model" />
+          <span className="cbtn home-sk-control home-sk-model" />
           <span className="send home-sk-control" />
         </div>
       </div>

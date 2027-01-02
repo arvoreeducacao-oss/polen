@@ -95,8 +95,12 @@
   display: grid;
   place-items: center;
   border-radius: 17px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--well);
+  color: var(--muted);
+}
+
+.bring-drop-icon {
+  background: var(--surface);
 }
 
 .bring-drop h2,

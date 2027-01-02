@@ -1583,6 +1583,21 @@ a.cite:hover {
   background: var(--hover);
 }
 
+.model-caret {
+  color: var(--muted);
+}
+
+.ctools .model {
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 550;
+}
+
+.ctools .model[aria-expanded="true"] {
+  background: var(--hover);
+}
+
 .model .src {
   font-weight: 400;
   color: var(--muted);
@@ -3410,8 +3425,8 @@ a.menu-row {
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--well);
+  color: var(--muted);
 }
 
 .empty-icon svg {
@@ -3942,8 +3957,8 @@ a.menu-row {
 }
 
 .secret-card .secret-card-tile {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--well);
+  color: var(--muted);
 }
 
 .secret-card-field {

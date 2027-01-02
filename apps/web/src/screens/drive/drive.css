@@ -95,11 +95,6 @@
   color: var(--accent-text);
 }
 
-.drive-kind.conversation {
-  background: var(--accent-soft);
-  color: var(--accent-text);
-}
-
 .drive-kind.page {
   background: var(--key-soft);
   color: var(--key-ink);

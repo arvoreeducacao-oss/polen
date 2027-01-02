@@ -152,9 +152,7 @@
 }
 
 .home-sk-model {
-  width: 150px;
-  height: 13px;
-  margin-right: 10px;
+  width: 104px;
 }
 
 @media (min-width: 761px) {
@@ -261,10 +259,8 @@
 
   .composer-home .model {
     height: 38px;
-    padding: 0 10px;
-    border-radius: 999px;
+    padding: 0 14px;
     font-size: 14px;
-    font-weight: 600;
   }
 
   .composer-home .model .src {
@@ -274,6 +270,16 @@
   .composer-home .send {
     width: 52px;
     height: 40px;
+  }
+
+  @container composer-tools (max-width: 540px) {
+    .composer-home .wide-only {
+      display: none;
+    }
+
+    .composer-home .cbtn:has(> .wide-only) {
+      padding: 0;
+    }
   }
 
   .home-sk-field {

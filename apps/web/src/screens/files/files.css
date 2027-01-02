@@ -735,11 +735,6 @@
   color: var(--type-board-ink);
 }
 
-.files-type.conversation {
-  background: var(--accent-soft);
-  color: var(--accent-text);
-}
-
 .files-type.page {
   background: var(--type-page-soft);
   color: var(--type-page-ink);

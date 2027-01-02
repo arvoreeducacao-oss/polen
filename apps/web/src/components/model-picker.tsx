@@ -135,7 +135,7 @@ export function ModelPicker({
           setOpen((current) => !current);
         }}
       >
-        {auto ? <SparkleIcon size={16} className="accent" /> : null}
+        {auto ? <SparkleIcon size={16} weight="bold" /> : null}
         {connection ? (
           <ProviderLogo
             provider={model ? modelLogo(model.modelId, connection.provider) : connection.provider}
@@ -150,7 +150,7 @@ export function ModelPicker({
           </span>
         )}
         {!compact && source ? <span className="src">{source}</span> : null}
-        <CaretDownIcon size={14} />
+        <CaretDownIcon size={12} weight="bold" className="model-caret" />
       </button>
       {menu.mounted ? (
         <Floating
@@ -182,7 +182,7 @@ export function ModelPicker({
                     setOpen(false);
                   }}
                 >
-                  <SparkleIcon size={16} className="accent" />
+                  <SparkleIcon size={16} weight="bold" />
                   <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
                     <span style={{ fontWeight: 500 }}>{t("picker.auto")}</span>
                     <span className="faint" style={{ fontSize: 12 }}>
