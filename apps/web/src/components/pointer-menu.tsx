@@ -122,9 +122,10 @@ export function PointerMenu({
       const menu = document.querySelector(".pointer-menu");
       if (event instanceof KeyboardEvent) {
         if (event.key === "Escape") onClose();
+        const active = document.activeElement;
+        if (active !== document.body && !menu?.contains(active)) return;
         const rows = menuRows();
-        const next =
-          rows[menuIndexAfter(event.key, rows.indexOf(document.activeElement as HTMLButtonElement), rows.length)];
+        const next = rows[menuIndexAfter(event.key, rows.indexOf(active as HTMLButtonElement), rows.length)];
         if (next) {
           event.preventDefault();
           next.focus();
