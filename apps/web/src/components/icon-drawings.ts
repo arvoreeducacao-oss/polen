@@ -1,5 +1,7 @@
 import type { IconPath } from "./icon-paths.ts";
 
+type Shapes = [IconPath, ...IconPath[]];
+
 const line = (d: string, width = 2): IconPath => ({ d, line: width });
 const solid = (d: string): IconPath => ({ d, solid: true });
 const ringPath = (x: number, y: number, r: number) =>
@@ -34,8 +36,8 @@ const check = line("M8.6 12.3l2.4 2.4 4.5-4.9");
 const bubble = line("M12 3.8a8.2 8.2 0 1 1-3.9 15.4l-3.2.9a.8.8 0 0 1-1-1l.9-3.2A8.2 8.2 0 0 1 12 3.8z");
 const frame = box(3.8, 5, 16.4, 14, 4.2);
 const grid = box(4, 4.6, 16, 14.8, 4.2);
-const person = [ring(10, 8.2, 3.9), line("M3.6 20c.5-3.5 3.1-5.8 6.4-5.8 1.3 0 2.5.35 3.5 1")];
-const plug = [
+const person: [IconPath, IconPath] = [ring(10, 8.2, 3.9), line("M3.6 20c.5-3.5 3.1-5.8 6.4-5.8 1.3 0 2.5.35 3.5 1")];
+const plug: Shapes = [
   line("M6.4 8.8a1 1 0 0 1 1-1h9.2a1 1 0 0 1 1 1v1.6a5.6 5.6 0 0 1-11.2 0z"),
   line("M9.2 3.8v4M14.8 3.8v4M12 16v4.2"),
 ];
@@ -52,14 +54,14 @@ const bell = line(
 );
 const backwards = line("M4.6 12a7.4 7.4 0 1 0 2.2-5.2L4.6 9M4.4 4.6V9h4.4");
 const forwards = line("M19.4 12a7.4 7.4 0 1 1-2.2-5.2L19.4 9M19.6 4.6V9h-4.4");
-const globe = [
+const globe: Shapes = [
   disc,
   line("M4 12h16M12 3.8c2.3 2.3 3.4 5 3.4 8.2s-1.1 5.9-3.4 8.2c-2.3-2.3-3.4-5-3.4-8.2s1.1-5.9 3.4-8.2z"),
 ];
 const corners = line(
   "M4.4 9V8A3.6 3.6 0 0 1 8 4.4h1M15 4.4h1A3.6 3.6 0 0 1 19.6 8v1M19.6 15v1a3.6 3.6 0 0 1-3.6 3.6h-1M9 19.6H8A3.6 3.6 0 0 1 4.4 16v-1",
 );
-const clipboard = [
+const clipboard: [IconPath, IconPath] = [
   line("M8.4 5.6H8A3.4 3.4 0 0 0 4.6 9v7.6A3.4 3.4 0 0 0 8 20h8a3.4 3.4 0 0 0 3.4-3.4V9A3.4 3.4 0 0 0 16 5.6h-.4"),
   box(8.4, 3.8, 7.2, 3.8, 1.6),
 ];
@@ -504,7 +506,7 @@ export const drawings = {
     ring(17, 15.4, 2.6),
     line("M9.6 17V7.6a2 2 0 0 1 1.6-2l6.4-1.3a1.6 1.6 0 0 1 2 1.6v9.5M9.6 10l10-2"),
   ],
-} satisfies Record<string, IconPath[]>;
+} satisfies Record<string, Shapes>;
 
 const cut = (d: string, width = 2): IconPath => ({ d, line: width, cut: true });
 const hole = (x: number, y: number, r = 1.15): IconPath => ({ d: ringPath(x, y, r), solid: true, cut: true });
