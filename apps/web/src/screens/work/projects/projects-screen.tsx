@@ -1,4 +1,5 @@
-import { ChatCircleIcon, FolderSimpleIcon, PlusIcon, PushPinIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon, PushPinIcon, XIcon } from "@phosphor-icons/react";
+import { ChatIcon, ProjectsIcon } from "../../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -148,7 +149,7 @@ export function ProjectsScreen() {
   else if (projects.error) body = <ErrorState error={projects.error} onRetry={() => void projects.refetch()} />;
   else if (!projects.data?.length) {
     body = (
-      <EmptyState icon={<FolderSimpleIcon size={26} />} title={t("work.projects.empty")}>
+      <EmptyState icon={<ProjectsIcon size={26} />} title={t("work.projects.empty")}>
         <p className="sub2">{t("work.projects.emptyHelp")}</p>
         <button className="btn p" onClick={() => setCreating(true)}>
           <PlusIcon size={15} />
@@ -164,13 +165,13 @@ export function ProjectsScreen() {
             <Link to={`/projects/${project.id}`} className="project-tile-link">
               <div className="row" style={{ gap: 10 }}>
                 <span className="project-tile-icon">
-                  <FolderSimpleIcon size={18} />
+                  <ProjectsIcon size={18} />
                 </span>
                 <span className="project-tile-name">{project.name}</span>
               </div>
               {project.description ? <p className="project-tile-description">{project.description}</p> : null}
               <div className="project-tile-meta">
-                <ChatCircleIcon size={13} />
+                <ChatIcon size={13} />
                 {plural("work.projects.chats", project.chatCount)} ·{" "}
                 {t("work.projects.updated", { time: relativeTime(project.lastActivityAt) })}
               </div>

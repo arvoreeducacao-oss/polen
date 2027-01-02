@@ -1,7 +1,6 @@
 import {
   ArrowArcLeftIcon,
   ArrowArcRightIcon,
-  ImageIcon,
   MinusIcon,
   PlayIcon,
   PlusIcon,
@@ -11,6 +10,7 @@ import {
   WarningCircleIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { PictureIcon } from "../../components/icons.tsx";
 import {
   DeckError,
   alignDeckFrames,
@@ -477,7 +477,7 @@ export function DeckEditor({
           disabled={!onPickImage}
           onClick={() => void pickImage()}
         >
-          <ImageIcon size={40} />
+          <PictureIcon size={40} />
           {onPickImage ? t("slides.editor.chooseImage") : t("slides.editor.imageSoon")}
         </button>
       );
@@ -737,7 +737,7 @@ export function DeckEditor({
         {readOnly ? <p className="deck-readonly">{t("slides.editor.readOnly")}</p> : null}
         {keptSlides.length > 0 && !importNoticeHidden ? (
           <div className="notice deck-import-notice" role="status">
-            <ImageIcon size={16} />
+            <PictureIcon size={16} />
             <span>{t("slides.import.notice")}</span>
             {keptSlides.slice(0, 8).map((at) => (
               <button key={at} className="deck-import-slide" onClick={() => select(deck, at)}>

@@ -1,5 +1,4 @@
 import {
-  ChatsCircleIcon,
   CheckCircleIcon,
   CircleNotchIcon,
   CopyIcon,
@@ -7,6 +6,7 @@ import {
   DeviceMobileIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { ChatIcon } from "../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { RelayBrowserLinkBody, RelayLinkBody, type RelayLinkStatus } from "@polen/shared";
@@ -37,7 +37,7 @@ function BringHistory({ deviceId, connected }: { deviceId: string; connected: bo
           title={t("executor.history.help")}
           onClick={() => bring.mutate()}
         >
-          {bring.isPending ? <CircleNotchIcon size={14} className="spin" /> : <ChatsCircleIcon size={14} />}
+          {bring.isPending ? <CircleNotchIcon size={14} className="spin" /> : <ChatIcon size={14} />}
           {t("executor.history.bring")}
         </button>
       ) : (

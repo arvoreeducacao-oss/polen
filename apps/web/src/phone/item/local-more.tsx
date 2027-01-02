@@ -32,7 +32,7 @@ import { FileTile } from "../drive/tiles.tsx";
 import { ExportPage } from "../file/export-page.tsx";
 import { exportsOf } from "../file/file-exports.ts";
 import { GiveRow } from "../file/give-list.tsx";
-import { ChatIcon } from "../icons.tsx";
+import { ChatIcon } from "../../components/icons.tsx";
 import { ChoiceRow, OpenRow } from "../rows.tsx";
 import { useSheetPages } from "../sheet-pages.tsx";
 import { Sheet } from "../sheet.tsx";

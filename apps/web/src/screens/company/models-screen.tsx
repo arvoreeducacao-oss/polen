@@ -3,12 +3,12 @@ import {
   CaretRightIcon,
   CircleNotchIcon,
   InfoIcon,
-  MagnifyingGlassIcon,
   PencilSimpleIcon,
   PlusIcon,
   SlidersHorizontalIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { SearchIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Fragment, useState } from "react";
 import type {
@@ -416,7 +416,7 @@ function ModelMatrix({ rows, groups, company }: { rows: CompanyModelRule[]; grou
     <>
       <div className="co-model-tools">
         <label className="field co-search co-model-search">
-          <MagnifyingGlassIcon size={15} className="faint" />
+          <SearchIcon size={15} className="faint" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}

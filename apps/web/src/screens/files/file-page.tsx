@@ -2,11 +2,11 @@ import {
   ArrowCounterClockwiseIcon,
   ArrowLeftIcon,
   CaretRightIcon,
-  ChatCircleIcon,
   DownloadSimpleIcon,
   FolderSimpleDashedIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { ChatIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { isEditableArtifactKind, type ArtifactSummary, type LibraryFile } from "@polen/shared";
@@ -206,7 +206,7 @@ function ArtifactPage({ id }: { id: string }) {
               title={t("files.page.keepEditing")}
               aria-label={t("files.page.keepEditing")}
             >
-              <ChatCircleIcon size={15} />
+              <ChatIcon size={15} />
               <span className="top-label">{t("files.page.keepEditing")}</span>
             </Link>
           ) : null}
@@ -268,7 +268,7 @@ function ArtifactPage({ id }: { id: string }) {
             <DetailRow label={t("files.page.madeIn")}>
               {artifact.conversationId ? (
                 <Link to={`/c/${artifact.conversationId}`} className="file-chat-link">
-                  <ChatCircleIcon size={13} />
+                  <ChatIcon size={13} />
                   {artifact.conversationTitle || t("chat.untitled")}
                 </Link>
               ) : (
@@ -354,7 +354,7 @@ function UploadPage({ id }: { id: string }) {
             <DetailRow label={t("files.page.madeIn")}>
               {file.conversation ? (
                 <Link to={`/c/${file.conversation.id}`} className="file-chat-link">
-                  <ChatCircleIcon size={13} />
+                  <ChatIcon size={13} />
                   {file.conversation.title || t("chat.untitled")}
                 </Link>
               ) : (

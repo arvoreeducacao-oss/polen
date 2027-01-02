@@ -3,10 +3,10 @@ import { useLocation, useNavigate } from "react-router";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useI18n } from "../lib/i18n.tsx";
 import { appDrawsBar, useAppBar, type AppBar } from "./app-bar.ts";
-import { appIcon } from "./app-icons.ts";
+import { appIcon } from "../components/icon-paths.ts";
 import { GlassBar } from "./bar/glass-bar.tsx";
 import { barAt, phoneDestinations, type PhoneDestination } from "./destinations.ts";
-import { AgentIcon, ChatIcon, FolderIcon } from "./icons.tsx";
+import { AgentIcon, ChatIcon, FolderIcon } from "../components/icons.tsx";
 import { phoneScroller } from "./scroller.ts";
 import { feel } from "./touch.ts";
 

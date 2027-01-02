@@ -1,4 +1,5 @@
-import { BinocularsIcon, PlugsConnectedIcon } from "@phosphor-icons/react";
+import { PlugsConnectedIcon } from "@phosphor-icons/react";
+import { ResearchIcon } from "../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -94,7 +95,7 @@ export function ResearchScreen() {
         <div className="col">
           <div className="research-start-title">
             <span className="research-start-icon">
-              <BinocularsIcon size={20} />
+              <ResearchIcon size={20} />
             </span>
             <h1>{t("work.research.title")}</h1>
           </div>

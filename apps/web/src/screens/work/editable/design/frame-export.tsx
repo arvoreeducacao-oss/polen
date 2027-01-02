@@ -1,5 +1,6 @@
 import type { Design, DesignFrame } from "@polen/shared";
-import { CircleNotchIcon, ExportIcon, FileHtmlIcon, FilePdfIcon, ImageIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, ExportIcon, FileHtmlIcon, FilePdfIcon } from "@phosphor-icons/react";
+import { PictureIcon } from "../../../../components/icons.tsx";
 import { useState } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { imageLoaderFor, type LoadDeckImage } from "../../../slides/images.ts";
@@ -40,7 +41,7 @@ const options: {
 ];
 
 function OptionIcon({ kind }: { kind: FrameExport }) {
-  if (kind === "png") return <ImageIcon size={16} className="menu-icon" />;
+  if (kind === "png") return <PictureIcon size={16} className="menu-icon" />;
   if (kind === "pdf") return <FilePdfIcon size={16} className="menu-icon" />;
   return <FileHtmlIcon size={16} className="menu-icon" />;
 }

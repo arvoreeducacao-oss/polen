@@ -1,4 +1,5 @@
-import { CaretRightIcon, FolderPlusIcon, FolderSimpleIcon, HardDrivesIcon, UsersIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, FolderPlusIcon, HardDrivesIcon, UsersIcon } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
@@ -114,7 +115,7 @@ function FolderItems({ folder, canCreate, onCreate }: { folder: DriveItem; canCr
     return (
       <>
         {trash.notice}
-        <EmptyState icon={<FolderSimpleIcon size={26} />} title={t("drive.folderEmpty")}>
+        <EmptyState icon={<FolderIcon size={26} />} title={t("drive.folderEmpty")}>
           <p className="sub2">{t(canCreate ? "drive.folderEmptyHelp" : "drive.folderEmptyViewer")}</p>
           {canCreate ? (
             <button className="btn p" onClick={onCreate}>

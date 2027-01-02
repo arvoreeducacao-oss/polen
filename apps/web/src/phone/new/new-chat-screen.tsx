@@ -13,7 +13,7 @@ import { useNewChat } from "../../screens/home/use-new-chat.ts";
 import type { ChosenProject } from "../composer/add-pages.tsx";
 import { ComputerNote } from "../computer-notes.tsx";
 import { ConnectFirst } from "../connect-first.tsx";
-import { PictureIcon, ProjectsIcon, ResearchIcon, TemporaryIcon } from "../icons.tsx";
+import { PictureIcon, ProjectsIcon, ResearchIcon, TemporaryIcon } from "../../components/icons.tsx";
 import { MenuOpener } from "../menu/menu-opener.tsx";
 import { useNeedsYou } from "../needs-you.ts";
 import { PhoneRoom, RoomButton } from "../room.tsx";

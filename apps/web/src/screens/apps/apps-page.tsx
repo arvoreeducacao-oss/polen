@@ -1,4 +1,5 @@
-import { CheckIcon, MagnifyingGlassIcon, PlusIcon, PushPinIcon, SquaresFourIcon } from "@phosphor-icons/react";
+import { CheckIcon, PlusIcon, PushPinIcon } from "@phosphor-icons/react";
+import { AppsIcon, SearchIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import type { DriveOpened, DrivePin, DriveShortcutList } from "@polen/shared";
@@ -150,7 +151,7 @@ function AppsSearch({ value, onChange }: { value: string; onChange: (value: stri
   const { t } = useI18n();
   return (
     <label className="field apps-search">
-      <MagnifyingGlassIcon size={16} className="muted" aria-hidden="true" />
+      <SearchIcon size={16} className="muted" aria-hidden="true" />
       <input
         type="search"
         value={value}
@@ -185,7 +186,7 @@ function AppsBody({
 
   if (view.none) {
     return (
-      <EmptyState icon={<SquaresFourIcon size={22} weight="bold" />} title={t("apps.page.empty")}>
+      <EmptyState icon={<AppsIcon size={22} weight="bold" />} title={t("apps.page.empty")}>
         <p className="sub2">{t("apps.page.emptyHelp")}</p>
         <button type="button" className="btn p" onClick={onAsk}>
           <PlusIcon size={15} weight="bold" />

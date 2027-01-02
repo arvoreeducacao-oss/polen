@@ -1,4 +1,5 @@
-import { CircleNotchIcon, ImageIcon, PlugsConnectedIcon, SparkleIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, PlugsConnectedIcon, SparkleIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { PictureIcon } from "../../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -85,7 +86,7 @@ export function ImageScreen() {
   if (!connections.data?.length) {
     return (
       <PlainScreen title={t("work.image.title")}>
-        <EmptyState icon={<ImageIcon size={26} />} title={t("work.image.empty")}>
+        <EmptyState icon={<PictureIcon size={26} />} title={t("work.image.empty")}>
           <p className="sub2">{t("work.image.emptyHelp")}</p>
           <Link className="btn p" to="/connect">
             <PlugsConnectedIcon size={15} />
@@ -118,7 +119,7 @@ export function ImageScreen() {
         <div className="col">
           <div className="research-start-title">
             <span className="research-start-icon">
-              <ImageIcon size={20} />
+              <PictureIcon size={20} />
             </span>
             <h1>{t("work.image.title")}</h1>
           </div>

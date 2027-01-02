@@ -1,5 +1,5 @@
+import { SearchIcon } from "./icons.tsx";
 import "./emoji-picker.css";
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { useDeferredValue, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -92,7 +92,7 @@ export function EmojiPicker({
   return (
     <div className="emoji-picker" data-el="emoji-picker">
       <label className="emoji-search">
-        <MagnifyingGlassIcon size={16} weight="bold" aria-hidden="true" />
+        <SearchIcon size={16} weight="bold" aria-hidden="true" />
         <input
           type="search"
           value={query}

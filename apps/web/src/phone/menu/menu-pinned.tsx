@@ -6,7 +6,7 @@ import { shortcutHref, useDriveShortcuts, usePinToggle, type PinTarget } from ".
 import { EntryIcon } from "../../screens/files/entry-view.tsx";
 import { shortcutCategory } from "../../screens/files/recent.ts";
 import { useProjects } from "../../screens/work/projects/api.ts";
-import { ProjectsIcon } from "../icons.tsx";
+import { ProjectsIcon } from "../../components/icons.tsx";
 import { ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { showToast } from "../toast.tsx";
 import { feel } from "../touch.ts";

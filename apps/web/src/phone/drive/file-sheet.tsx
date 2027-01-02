@@ -21,7 +21,7 @@ import { entryTypeLabel } from "../../screens/files/entry-view.tsx";
 import { videoDownloads } from "../../screens/work/editable/video/downloads.ts";
 import { GiveRow } from "../file/give-list.tsx";
 import type { Giving } from "../file/use-giving.ts";
-import { ChatIcon, FolderIcon } from "../icons.tsx";
+import { ChatIcon, FolderIcon } from "../../components/icons.tsx";
 import { PageFailure } from "../page-parts.tsx";
 import { OpenRow } from "../rows.tsx";
 import { Sheet } from "../sheet.tsx";

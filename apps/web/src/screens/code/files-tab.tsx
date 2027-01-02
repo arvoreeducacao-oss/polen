@@ -1,11 +1,5 @@
-import {
-  ArrowsClockwiseIcon,
-  CaretDownIcon,
-  CaretRightIcon,
-  FileIcon,
-  FolderSimpleIcon,
-  TreeStructureIcon,
-} from "@phosphor-icons/react";
+import { ArrowsClockwiseIcon, CaretDownIcon, CaretRightIcon, FileIcon, TreeStructureIcon } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { FileEntry } from "@polen/shared";
@@ -92,7 +86,7 @@ function TreeNode({
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <CaretDownIcon size={12} /> : <CaretRightIcon size={12} />}
-          <FolderSimpleIcon size={15} className="muted" />
+          <FolderIcon size={15} className="muted" />
           <span className="code-ellipsis">{entry.name}</span>
         </button>
         {open ? (

@@ -1,4 +1,5 @@
-import { DotsThreeIcon, FolderSimpleIcon } from "@phosphor-icons/react";
+import { DotsThreeIcon } from "@phosphor-icons/react";
+import { ProjectsIcon } from "../../../components/icons.tsx";
 import { useState } from "react";
 import { Link, useMatch } from "react-router";
 import type { ProjectSummary } from "@polen/shared";
@@ -61,7 +62,7 @@ export function PinnedProjectRows({
                 aria-label={t("files.type.project")}
                 title={t("files.type.project")}
               >
-                <FolderSimpleIcon size={13} weight="fill" />
+                <ProjectsIcon size={13} weight="fill" />
               </span>
               <span className="rec-title">{project.name}</span>
             </Link>

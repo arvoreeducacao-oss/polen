@@ -1,4 +1,5 @@
-import { BinocularsIcon, CheckCircleIcon, CircleIcon, CircleNotchIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, CircleIcon, CircleNotchIcon } from "@phosphor-icons/react";
+import { ResearchIcon } from "../../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { Message, MessagePart, ResearchRun, ToolPart } from "@polen/shared";
@@ -112,7 +113,7 @@ export function ResearchCard({ message }: { message: Message }) {
     <>
       <section className="card research-card" aria-label={t("work.research.card")} aria-busy={streaming}>
         <div className="row research-card-head">
-          <BinocularsIcon size={18} className="accent" />
+          <ResearchIcon size={18} className="accent" />
           <b>{t("work.research.card")}</b>
           <span className="faint research-card-meta">{meta}</span>
           <span className="sp" />

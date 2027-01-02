@@ -4,7 +4,6 @@ import {
   CloudIcon,
   FolderOpenIcon,
   FolderPlusIcon,
-  FolderSimpleIcon,
   GitBranchIcon,
   LaptopIcon,
   ListChecksIcon,
@@ -12,6 +11,7 @@ import {
   PaperclipIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { CodeEngine, CodeFolder, ModelSelection, PermissionMode } from "@polen/shared";
@@ -66,7 +66,7 @@ function FolderRow({ folder, onPick }: { folder: FolderChoice; onPick: () => voi
       ) : folder.isGit ? (
         <GitBranchIcon size={16} className="muted" />
       ) : (
-        <FolderSimpleIcon size={16} className="muted" />
+        <FolderIcon size={16} className="muted" />
       )}
       <span className="code-folder-row-text">
         <span className="code-ellipsis">{folder.name}</span>
@@ -133,7 +133,7 @@ export function FolderPanel({
       ) : cloudEmpty ? (
         <div className="code-folder-panel-empty">
           <span className="code-folder-panel-icon">
-            <FolderSimpleIcon size={20} />
+            <FolderIcon size={20} />
           </span>
           <div className="code-folder-panel-empty-title">{t("code.attach.emptyCloud")}</div>
           <div className="sub2 code-folder-panel-empty-help">{t("code.attach.emptyCloudHelp")}</div>
@@ -248,7 +248,7 @@ export function FolderPlusMenu({
         disabled={!available}
         onClick={() => setPanel((open) => !open)}
       >
-        <FolderSimpleIcon size={16} className={companyBlock ? undefined : "accent"} />
+        <FolderIcon size={16} className={companyBlock ? undefined : "accent"} />
         {t("code.attach.workInFolder")}
         <span className="sp" />
         {companyBlock ? <LockSimpleIcon size={13} className="faint" /> : <CaretRightIcon size={12} className="faint" />}
@@ -300,13 +300,7 @@ export function FolderPill({
       title={folder.device ? `${folder.device.name} · ${folder.path}` : folder.path}
       data-el="folder-pill"
     >
-      {folder.device ? (
-        <LaptopIcon size={15} />
-      ) : folder.isGit ? (
-        <GitBranchIcon size={15} />
-      ) : (
-        <FolderSimpleIcon size={15} />
-      )}
+      {folder.device ? <LaptopIcon size={15} /> : folder.isGit ? <GitBranchIcon size={15} /> : <FolderIcon size={15} />}
       <span className="code-ellipsis code-folder-pill-name">{folder.name}</span>
       {folder.isGit ? (
         <ChipMenu

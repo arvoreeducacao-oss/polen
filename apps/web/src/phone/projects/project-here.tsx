@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router";
 import { ApiError } from "../../lib/api.ts";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useProject } from "../../screens/work/projects/api.ts";
-import { ProjectsIcon } from "../icons.tsx";
+import { ProjectsIcon } from "../../components/icons.tsx";
 import { PhoneRoom } from "../room.tsx";
 import { PhoneBlank, PhoneListError, PhoneListSkeleton } from "../states.tsx";
 import { feel } from "../touch.ts";

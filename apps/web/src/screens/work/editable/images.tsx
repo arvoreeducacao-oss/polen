@@ -1,4 +1,4 @@
-import { ImageIcon } from "@phosphor-icons/react";
+import { PictureIcon } from "../../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { createContext, useContext } from "react";
 import { isEditableImageMime, maxEditableImageBytes } from "@polen/shared";
@@ -71,7 +71,7 @@ export function ImageFromFiles({ onPick }: { onPick: (image: EditableImage) => v
   const files = images.data ?? [];
   if (files.length === 0) {
     return (
-      <EmptyState icon={<ImageIcon size={22} />} title={t("work.editable.images.emptyTitle")}>
+      <EmptyState icon={<PictureIcon size={22} />} title={t("work.editable.images.emptyTitle")}>
         {t("work.editable.images.emptyText")}
       </EmptyState>
     );

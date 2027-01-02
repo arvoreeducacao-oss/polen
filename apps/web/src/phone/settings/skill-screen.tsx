@@ -6,7 +6,7 @@ import { useI18n } from "../../lib/i18n.tsx";
 import { personalizeApi, useSkill, useSkillChange } from "../../screens/personalize/api.ts";
 import { saveProblem, skillBody, sourceLabels } from "../../screens/personalize/skills/skill-words.ts";
 import { DeleteChoice } from "../chats/chat-actions.tsx";
-import { FolderIcon } from "../icons.tsx";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useLeave } from "../leave.ts";
 import { PhoneRoom } from "../room.tsx";
 import { GoRow, OpenRow, SwitchRow } from "../rows.tsx";

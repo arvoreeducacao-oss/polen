@@ -16,7 +16,9 @@ export type IconName =
   | "apps"
   | "research"
   | "image"
-  | "temporary";
+  | "temporary"
+  | "home"
+  | "homeOn";
 export type IconPath = { d: string; line?: number; solid?: boolean; holes?: boolean };
 
 const line = (d: string): IconPath => ({ d, line: 2 });
@@ -24,6 +26,19 @@ const solid = (d: string): IconPath => ({ d, solid: true });
 const magnifier = line("M10.9 4a6.9 6.9 0 1 0 0 13.8a6.9 6.9 0 0 0 0-13.8z");
 
 export const iconPaths: Record<IconName, IconPath[]> = {
+  home: [
+    line(
+      "M4 11.3c0-1.2.55-2.35 1.5-3.1l4.05-3.25a3.9 3.9 0 0 1 4.9 0L18.5 8.2A4 4 0 0 1 20 11.3V15.6a4.4 4.4 0 0 1-4.4 4.4H8.4A4.4 4.4 0 0 1 4 15.6z",
+    ),
+    line("M9.4 15.4h5.2"),
+  ],
+  homeOn: [
+    {
+      d: "M3 11.3c0-1.5.68-2.93 1.86-3.87L8.92 4.17a4.9 4.9 0 0 1 6.16 0l4.06 3.26A4.95 4.95 0 0 1 21 11.3v4.3a5.4 5.4 0 0 1-5.4 5.4H8.4A5.4 5.4 0 0 1 3 15.6zM9.4 14.4h5.2a1 1 0 0 1 0 2h-5.2a1 1 0 0 1 0-2z",
+      solid: true,
+      holes: true,
+    },
+  ],
   chats: [
     line(
       "M9.40 8.40A6.1 6.1 0 1 1 6.69 19.96L4.57 20.56A0.76 0.76 0 0 1 3.64 19.63L3.94 17.21A6.1 6.1 0 0 1 9.40 8.40z",

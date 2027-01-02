@@ -1,11 +1,5 @@
-import {
-  ArchiveIcon,
-  FolderSimpleIcon,
-  PencilSimpleIcon,
-  PushPinIcon,
-  PushPinSlashIcon,
-  TrashIcon,
-} from "@phosphor-icons/react";
+import { ArchiveIcon, PencilSimpleIcon, PushPinIcon, PushPinSlashIcon, TrashIcon } from "@phosphor-icons/react";
+import { ProjectsIcon } from "./icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router";
@@ -124,7 +118,7 @@ export function ConversationMenu({
           />
           {canMoveToProject(conversation) ? (
             <MenuRow
-              Icon={FolderSimpleIcon}
+              Icon={ProjectsIcon}
               label={t("chat.menu.moveToProject")}
               disabled={action.isPending}
               onClick={() => {

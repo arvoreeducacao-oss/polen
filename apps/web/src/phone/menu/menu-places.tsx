@@ -4,7 +4,7 @@ import { useAgentAccess } from "../../screens/agents/api.ts";
 import { usePersonalAgent } from "../../screens/agents/personal/api.ts";
 import { useTasks } from "../../screens/tasks/api.ts";
 import { taskList } from "../../screens/tasks/task-list-model.ts";
-import { AppsIcon, CompanyAgentsLineIcon, ProjectsIcon, TasksIcon } from "../icons.tsx";
+import { AppsIcon, CompanyAgentsLineIcon, ProjectsIcon, TasksIcon } from "../../components/icons.tsx";
 import { MenuGroup, MenuRow } from "./menu-parts.tsx";
 
 const placed = (PlaceIcon: Icon) => <PlaceIcon size={20} aria-hidden="true" />;

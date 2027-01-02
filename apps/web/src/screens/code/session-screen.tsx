@@ -7,7 +7,6 @@ import {
   BrowserIcon,
   TerminalWindowIcon as TerminalTabIcon,
   FolderSimpleDashedIcon,
-  FolderSimpleIcon,
   FolderSimplePlusIcon,
   GitBranchIcon,
   LaptopIcon,
@@ -19,6 +18,7 @@ import {
   TreeStructureIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
@@ -602,7 +602,7 @@ export function CodeSessionScreen({ sessionId: given }: { sessionId?: string } =
                         ) : data.scratch ? (
                           <FolderSimpleDashedIcon size={15} />
                         ) : (
-                          <FolderSimpleIcon size={15} />
+                          <FolderIcon size={15} />
                         )}
                         <span className="code-ellipsis code-folder-pill-name">{sessionFolderName(data, t)}</span>
                       </span>

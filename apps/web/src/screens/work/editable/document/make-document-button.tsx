@@ -1,4 +1,5 @@
-import { CircleNotchIcon, NotePencilIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { ComposeIcon } from "../../../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 import type { ArtifactSummary } from "@polen/shared";
@@ -42,7 +43,7 @@ export function MakeDocumentButton({ artifact, version }: { artifact: ArtifactSu
       ) : make.isError ? (
         <WarningCircleIcon size={15} />
       ) : (
-        <NotePencilIcon size={15} />
+        <ComposeIcon size={15} />
       )}
       <span className="label-wide">{t("work.document.make")}</span>
     </button>

@@ -6,12 +6,12 @@ import {
   FilmStripIcon,
   FlowArrowIcon,
   FrameCornersIcon,
-  ImageIcon,
   PenNibIcon,
   PresentationIcon,
   ShapesIcon,
   TableIcon,
 } from "@phosphor-icons/react";
+import { PictureIcon } from "../../../components/icons.tsx";
 import type { ArtifactKind } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 
@@ -69,7 +69,7 @@ export function KindIcon({
     case "mermaid":
       return <FlowArrowIcon size={size} className={className} weight={weight} />;
     case "image":
-      return <ImageIcon size={size} className={className} weight={weight} />;
+      return <PictureIcon size={size} className={className} weight={weight} />;
     default:
       return <CodeIcon size={size} className={className} weight={weight} />;
   }

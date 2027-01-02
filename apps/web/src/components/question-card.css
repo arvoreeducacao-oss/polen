@@ -204,7 +204,7 @@
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--line);
   color: var(--muted);
-  font: 500 11.5px var(--mono);
+  font: 600 12px var(--font);
 }
 
 .question-other {

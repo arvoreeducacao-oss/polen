@@ -1,11 +1,5 @@
-import {
-  CaretLeftIcon,
-  CaretRightIcon,
-  MonitorIcon,
-  PresentationIcon,
-  SquaresFourIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon, MonitorIcon, PresentationIcon, XIcon } from "@phosphor-icons/react";
+import { AppsIcon } from "../../components/icons.tsx";
 import { deckSlideTitle, type Deck } from "@polen/shared";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -261,7 +255,7 @@ export function DeckPresenter({
                   {t("slides.present.nextShort")}
                 </button>
                 <button className="deck-present-btn" onClick={() => setGrid(true)}>
-                  <SquaresFourIcon size={16} />
+                  <AppsIcon size={16} />
                   {t("slides.present.allSlides")}
                 </button>
               </div>
@@ -318,7 +312,7 @@ export function DeckPresenter({
               <kbd>P</kbd>
             </button>
             <button className="deck-present-btn" onClick={() => setGrid(true)}>
-              <SquaresFourIcon size={16} />
+              <AppsIcon size={16} />
               {t("slides.present.allSlides")}
               <kbd>G</kbd>
             </button>

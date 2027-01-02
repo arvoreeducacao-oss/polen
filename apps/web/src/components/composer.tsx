@@ -1,6 +1,5 @@
 import {
   ArrowUpIcon,
-  BinocularsIcon,
   CircleNotchIcon,
   GlobeHemisphereWestIcon,
   LightningIcon,
@@ -11,6 +10,7 @@ import {
   WaveformIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { ResearchIcon } from "./icons.tsx";
 import { useCallback, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { useI18n } from "../lib/i18n.tsx";
@@ -175,7 +175,7 @@ export function Composer({
         aria-checked={tools.research}
         onClick={() => setTools((current) => ({ ...current, research: !current.research }))}
       >
-        <BinocularsIcon size={16} />
+        <ResearchIcon size={16} />
         {t("composer.research")}
         <span className="sp" />
         <span className="tog" aria-checked={tools.research} role="presentation" />

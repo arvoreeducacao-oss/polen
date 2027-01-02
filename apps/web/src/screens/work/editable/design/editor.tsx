@@ -21,7 +21,6 @@ import {
   FlowArrowIcon,
   HandIcon,
   LinkSimpleIcon,
-  MagnifyingGlassIcon,
   MinusIcon,
   NoteIcon,
   PlayIcon,
@@ -31,6 +30,7 @@ import {
   SparkleIcon,
   TrashIcon,
 } from "@phosphor-icons/react";
+import { SearchIcon } from "../../../../components/icons.tsx";
 import {
   useCallback,
   useEffect,
@@ -1522,7 +1522,7 @@ export default function DesignEditor({
           {panelTab === "frames" ? (
             <>
               <button type="button" className="design-go-to-open" onClick={() => setGoToOpen(true)}>
-                <MagnifyingGlassIcon size={14} aria-hidden="true" />
+                <SearchIcon size={14} aria-hidden="true" />
                 {t("design.goTo")}
                 <kbd>{shortcutText("Mod+K")}</kbd>
               </button>

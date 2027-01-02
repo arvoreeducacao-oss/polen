@@ -4,11 +4,11 @@ import {
   CornersOutIcon,
   ExportIcon,
   FileArrowDownIcon,
-  MagnifyingGlassIcon,
   PrinterIcon,
   ProjectorScreenIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
+import { SearchIcon } from "../../../components/icons.tsx";
 import { Suspense, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { artifactFileName, type ArtifactActivity, type ArtifactSummary, type MessageSelection } from "@polen/shared";
@@ -77,7 +77,7 @@ export function EditableFindButton({
       title={`${label} (${shortcutText("Mod+F")})`}
       onClick={() => askDocument(shownId, "find")}
     >
-      <MagnifyingGlassIcon size={15} />
+      <SearchIcon size={15} />
     </button>
   );
 }

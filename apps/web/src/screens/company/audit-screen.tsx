@@ -1,18 +1,16 @@
 import {
   ArrowLeftIcon,
   CloudIcon,
-  DetectiveIcon,
   DownloadSimpleIcon,
-  FolderSimpleIcon,
   GearSixIcon,
   GitBranchIcon,
   LaptopIcon,
   ListMagnifyingGlassIcon,
   LockSimpleIcon,
-  MagnifyingGlassIcon,
   PaperclipIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { ProjectsIcon, SearchIcon, TemporaryIcon } from "../../components/icons.tsx";
 import { useDeferredValue, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import type { CompanyAuditEvent, CompanyChatEntry, CompanyModelSource, ProviderId } from "@polen/shared";
@@ -73,7 +71,7 @@ function ChatRow({ entry }: { entry: CompanyChatEntry }) {
         {entry.incognito ? (
           <>
             <span className="co-incognito-title">
-              <DetectiveIcon size={14} />
+              <TemporaryIcon size={14} />
               {t("company.audit.incognito")}
             </span>
             <span>
@@ -86,7 +84,7 @@ function ChatRow({ entry }: { entry: CompanyChatEntry }) {
             <span className="co-icon-text">
               {entry.place ? (
                 <>
-                  {entry.place.kind === "repo" ? <GitBranchIcon size={12} /> : <FolderSimpleIcon size={12} />}
+                  {entry.place.kind === "repo" ? <GitBranchIcon size={12} /> : <ProjectsIcon size={12} />}
                   <span className="co-ellipsis">{entry.place.name}</span>
                   {" · "}
                 </>
@@ -281,7 +279,7 @@ export function AuditScreen() {
             <DriveActionFilter value={action} onChange={(next) => go({ action: next })} />
           ) : (
             <label className="field co-search">
-              <MagnifyingGlassIcon size={15} className="faint" />
+              <SearchIcon size={15} className="faint" />
               <input
                 value={text}
                 onChange={(event) => setText(event.target.value)}
@@ -296,7 +294,7 @@ export function AuditScreen() {
               aria-pressed={incognito}
               onClick={() => go({ incognito: !incognito })}
             >
-              <DetectiveIcon size={14} />
+              <TemporaryIcon size={14} />
               {t("company.audit.includeIncognito")}
               {incognito ? <XIcon size={11} /> : null}
             </button>

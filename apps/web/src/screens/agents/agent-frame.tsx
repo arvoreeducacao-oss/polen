@@ -1,4 +1,5 @@
-import { ArrowLeftIcon, RobotIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon } from "@phosphor-icons/react";
+import { AgentIcon } from "../../components/icons.tsx";
 import { changesAgent } from "@polen/shared";
 import { Link, Outlet, useLocation, useOutletContext, useParams } from "react-router";
 import { EmptyState, ErrorState, Loading, SkeletonText } from "../../components/states.tsx";
@@ -122,7 +123,7 @@ export function AgentRoute() {
     return (
       <main className="main">
         <BackTop to="/agents/company" label={t("agents.back")} />
-        <EmptyState icon={<RobotIcon size={26} />} title={t("agents.notFound")}>
+        <EmptyState icon={<AgentIcon size={26} />} title={t("agents.notFound")}>
           <p className="sub2">{t("agents.notFoundHelp")}</p>
           <Link to="/agents/company" className="btn">
             {t("agents.back")}

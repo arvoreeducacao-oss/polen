@@ -1,4 +1,4 @@
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { SearchIcon } from "../../components/icons.tsx";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -36,7 +36,7 @@ export function SearchScreen() {
     <main className="main">
       <div className="col" style={{ paddingTop: 28, flex: 1, display: "flex", flexDirection: "column", minHeight: 0 }}>
         <div className="field" style={{ height: 44, fontSize: 15 }}>
-          <MagnifyingGlassIcon size={18} className="faint" />
+          <SearchIcon size={18} className="faint" />
           <input
             autoFocus
             placeholder={t(me ? "drive.search.placeholder" : "search.placeholder")}

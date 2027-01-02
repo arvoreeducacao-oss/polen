@@ -1,11 +1,5 @@
-import {
-  BuildingsIcon,
-  ChatCircleIcon,
-  DownloadSimpleIcon,
-  UserIcon,
-  UserPlusIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { BuildingsIcon, DownloadSimpleIcon, UserIcon, UserPlusIcon, XIcon } from "@phosphor-icons/react";
+import { ChatIcon } from "../../components/icons.tsx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { canDo } from "@polen/shared";
@@ -129,7 +123,7 @@ export function DetailsPanel({ entry, onClose }: { entry: FileEntry; onClose: ()
           <dd>
             {entry.chat ? (
               <Link to={`/c/${entry.chat.id}`} className="files-from">
-                <ChatCircleIcon size={14} aria-hidden="true" />
+                <ChatIcon size={14} aria-hidden="true" />
                 <span>{entry.chat.title || t("chat.untitled")}</span>
               </Link>
             ) : (

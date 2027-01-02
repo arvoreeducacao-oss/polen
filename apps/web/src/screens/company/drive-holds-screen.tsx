@@ -1,6 +1,5 @@
 import {
   CircleNotchIcon,
-  FolderSimpleIcon,
   ListMagnifyingGlassIcon,
   LockKeyIcon,
   PlusIcon,
@@ -8,6 +7,7 @@ import {
   WarningCircleIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDeferredValue, useState } from "react";
 import { EmptyState } from "../../components/states.tsx";
@@ -54,7 +54,7 @@ function HoldRow({ hold, onRelease }: { hold: DriveHold; onRelease: () => void }
           />
         ) : (
           <span className="co-logo" aria-hidden="true">
-            <FolderSimpleIcon size={15} />
+            <FolderIcon size={15} />
           </span>
         )}
         <span className="co-two">
@@ -166,7 +166,7 @@ function Picked({ target, onClear }: { target: Target; onClear: () => void }) {
         </>
       ) : (
         <>
-          <FolderSimpleIcon size={16} className="muted" />
+          <FolderIcon size={16} className="muted" />
           <span className="co-grow">{folderPath(target.folder)}</span>
         </>
       )}
@@ -246,7 +246,7 @@ function NewHoldDialog({ onClose }: { onClose: () => void }) {
                   setText("");
                 }}
               >
-                {option === "person" ? <UserIcon size={14} /> : <FolderSimpleIcon size={14} />}
+                {option === "person" ? <UserIcon size={14} /> : <FolderIcon size={14} />}
                 {t(option === "person" ? "company.holds.targetPerson" : "company.holds.targetFolder")}
               </button>
             ))}

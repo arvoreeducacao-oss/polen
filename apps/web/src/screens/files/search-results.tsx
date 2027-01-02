@@ -1,4 +1,5 @@
-import { FolderIcon, FolderSimpleUserIcon, LaptopIcon, UsersIcon } from "@phosphor-icons/react";
+import { FolderSimpleUserIcon, LaptopIcon, UsersIcon } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { DriveMe, DriveSearchResult } from "@polen/shared";

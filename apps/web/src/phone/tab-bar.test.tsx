@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { translate } from "@polen/shared/i18n";
 import { I18nProvider } from "../lib/i18n.tsx";
-import { appIcon } from "./app-icons.ts";
+import { appIcon } from "../components/icon-paths.ts";
 import { agentDestination, phoneDestinations } from "./destinations.ts";
 import {
   AgentIcon,
@@ -14,6 +14,7 @@ import {
   CompanyAgentsLineIcon,
   ComposeIcon,
   FolderIcon,
+  HomeIcon,
   MenuIcon,
   PictureIcon,
   ProjectsIcon,
@@ -22,7 +23,7 @@ import {
   SettingsIcon,
   TasksIcon,
   TemporaryIcon,
-} from "./icons.tsx";
+} from "../components/icons.tsx";
 import { barForApp, PhoneTabBarView } from "./tab-bar.tsx";
 
 const places = phoneDestinations.length;
@@ -97,6 +98,8 @@ describe("the bar at the foot of the phone", () => {
     { name: "research", drawn: <ResearchIcon /> },
     { name: "image", drawn: <PictureIcon /> },
     { name: "temporary", drawn: <TemporaryIcon /> },
+    { name: "home", drawn: <HomeIcon /> },
+    { name: "homeOn", drawn: <HomeIcon weight="fill" /> },
   ] as const)("draws $name in the app as the page draws it, and only with shapes", ({ name, drawn }) => {
     const icon = appIcon(name);
     expect(paths(icon).length).toBeGreaterThan(0);

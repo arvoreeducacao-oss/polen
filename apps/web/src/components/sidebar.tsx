@@ -1,18 +1,14 @@
+import { DotsThreeIcon, FolderSimpleDashedIcon, PushPinIcon, SidebarSimpleIcon } from "@phosphor-icons/react";
 import {
-  ChatsCircleIcon,
-  DotsThreeIcon,
-  FilesIcon,
-  FolderSimpleIcon,
-  FolderSimpleDashedIcon,
-  FoldersIcon,
-  GearSixIcon,
-  HouseIcon,
-  MagnifyingGlassIcon,
-  PlusIcon,
-  PushPinIcon,
-  SidebarSimpleIcon,
-  SquaresFourIcon,
-} from "@phosphor-icons/react";
+  AppsIcon,
+  ChatIcon,
+  ComposeIcon,
+  FolderIcon,
+  HomeIcon,
+  ProjectsIcon,
+  SearchIcon,
+  SettingsIcon,
+} from "./icons.tsx";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { sidebarWidthLimits, type Conversation, type SidebarSize } from "@polen/shared";
 import { readSidebarHint, rememberSidebarHint } from "../lib/sidebar-hint.ts";
@@ -50,7 +46,7 @@ function RecentText({ title, folder }: { title: string; folder: ConversationFold
         className={`rec-folder${folder.missing ? " missing" : ""}`}
         title={folder.missing ? t("nav.folderMissing", { folder: folder.name }) : folder.name}
       >
-        {folder.missing ? <FolderSimpleDashedIcon size={11} /> : <FolderSimpleIcon size={11} />}
+        {folder.missing ? <FolderSimpleDashedIcon size={11} /> : <FolderIcon size={11} />}
         <span>{folder.name}</span>
       </span>
     </span>
@@ -138,7 +134,7 @@ export function Sidebar({ overlay = false }: { overlay?: boolean }) {
           <span>{companyName || plural("nav.aisConnected", ready)}</span>
         </div>
       )}
-      <GearSixIcon size={18} weight="bold" className="side-label acct-gear" />
+      <SettingsIcon size={20} className="side-label acct-gear" />
     </Link>
   );
 
@@ -176,7 +172,7 @@ export function Sidebar({ overlay = false }: { overlay?: boolean }) {
             tabIndex={collapsed ? -1 : undefined}
             onClick={() => navigate("/search")}
           >
-            <MagnifyingGlassIcon size={18} weight="bold" />
+            <SearchIcon size={20} />
           </button>
           {overlay ? null : (
             <button
@@ -198,18 +194,18 @@ export function Sidebar({ overlay = false }: { overlay?: boolean }) {
           }}
         >
           <span className="plus">
-            <PlusIcon size={14} weight="bold" />
+            <ComposeIcon size={16} />
           </span>
           <span className="side-label">{t("nav.newChat")}</span>
           <span className="kbd side-label">{shortcutText(newChatKeys())}</span>
         </button>
         <nav className="nav">
           <NavLink className={({ isActive }) => `ni${isActive ? " on" : ""}`} to="/" end aria-label={t("nav.home")}>
-            <HouseIcon size={19} weight="bold" />
+            <HomeIcon size={21} />
             <span className="side-label">{t("nav.home")}</span>
           </NavLink>
           <NavLink className={`ni${inChats || conversationId ? " on" : ""}`} to={chatsPath} aria-label={t("nav.chats")}>
-            <ChatsCircleIcon size={19} weight="bold" />
+            <ChatIcon size={21} />
             <span className="side-label">{t("nav.chats")}</span>
           </NavLink>
           <NavLink
@@ -217,7 +213,7 @@ export function Sidebar({ overlay = false }: { overlay?: boolean }) {
             to="/projects"
             aria-label={t("nav.projects")}
           >
-            <FoldersIcon size={19} weight="bold" />
+            <ProjectsIcon size={21} />
             <span className="side-label">{t("nav.projects")}</span>
           </NavLink>
           <NavLink
@@ -225,11 +221,11 @@ export function Sidebar({ overlay = false }: { overlay?: boolean }) {
             to="/files"
             aria-label={t("nav.files")}
           >
-            <FilesIcon size={19} weight="bold" />
+            <FolderIcon size={21} />
             <span className="side-label">{t("nav.files")}</span>
           </NavLink>
           <NavLink className={({ isActive }) => `ni${isActive ? " on" : ""}`} to="/apps" end aria-label={t("nav.apps")}>
-            <SquaresFourIcon size={19} weight="bold" />
+            <AppsIcon size={21} />
             <span className="side-label">{t("nav.apps")}</span>
           </NavLink>
           <TasksNavLink />

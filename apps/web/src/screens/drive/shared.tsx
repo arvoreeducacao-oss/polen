@@ -1,4 +1,4 @@
-import { FolderOpenIcon } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import type { DriveMe } from "@polen/shared";
@@ -28,7 +28,7 @@ function SharedEmpty() {
       <p className="files-empty-text">{t("drive.shared.emptyHelp")}</p>
       <div className="files-empty-actions">
         <Link to={driveHomePath} className="btn">
-          <FolderOpenIcon size={17} weight="bold" />
+          <FolderIcon size={17} weight="bold" />
           {t("files.goMine")}
         </Link>
       </div>

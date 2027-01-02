@@ -1,4 +1,4 @@
-import { SquaresFourIcon } from "@phosphor-icons/react";
+import { AppsIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Navigate, useLocation, useParams } from "react-router";
 import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
@@ -41,7 +41,7 @@ export function OldScreensAddress() {
         {() => {
           if (missing) {
             return (
-              <EmptyState icon={<SquaresFourIcon size={22} />} title={t("drive.screens.oldAddress.missing")}>
+              <EmptyState icon={<AppsIcon size={22} />} title={t("drive.screens.oldAddress.missing")}>
                 <p>{t("drive.screens.oldAddress.missingHelp")}</p>
                 <Link to={driveHomePath} className="btn sm g">
                   {t("drive.backToMine")}

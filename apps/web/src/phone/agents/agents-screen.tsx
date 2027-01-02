@@ -16,7 +16,7 @@ import {
 import { NewAgentDialog } from "../../screens/agents/new-agent-dialog.tsx";
 import { AgentTile } from "../../screens/agents/parts.tsx";
 import { useCompanyMe } from "../../screens/company/queries.ts";
-import { CompanyAgentsIcon } from "../icons.tsx";
+import { CompanyAgentsIcon } from "../../components/icons.tsx";
 import { PhoneRoom, RoomButton } from "../room.tsx";
 import { Segments } from "../segments.tsx";
 import { PhoneBlank } from "../states.tsx";

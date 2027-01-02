@@ -2,9 +2,7 @@ import {
   BrowsersIcon,
   BuildingsIcon,
   CaretDownIcon,
-  ChatCircleIcon,
   FlagIcon,
-  FolderSimpleIcon,
   FolderSimpleUserIcon,
   ShapesIcon,
   TrashIcon,
@@ -12,6 +10,7 @@ import {
   XIcon,
   IconContext,
 } from "@phosphor-icons/react";
+import { ChatIcon, FolderIcon, ProjectsIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Fragment,
@@ -80,8 +79,8 @@ export function entryFilterLabel(category: EntryCategory): MessageKey {
 
 export function EntryIcon({ category, size = 16 }: { category: EntryCategory; size?: number }) {
   let icon: ReactNode;
-  if (category === "conversation") icon = <ChatCircleIcon size={size} />;
-  else if (category === "project") icon = <FolderSimpleIcon size={size} />;
+  if (category === "conversation") icon = <ChatIcon size={size} />;
+  else if (category === "project") icon = <ProjectsIcon size={size} />;
   else if (category === "page") icon = <BrowsersIcon size={size} />;
   else icon = <CategoryIcon category={category} size={size} />;
   return (
@@ -308,11 +307,11 @@ function EntryMenu({
   return <span />;
 }
 
-function FolderIcon({ folder, size }: { folder: DriveItem; size: number }) {
+function FolderGlyph({ folder, size }: { folder: DriveItem; size: number }) {
   return folder.teamFolder ? (
     <FolderSimpleUserIcon size={size} weight="fill" />
   ) : (
-    <FolderSimpleIcon size={size} weight="fill" />
+    <FolderIcon size={size} weight="fill" />
   );
 }
 
@@ -800,7 +799,7 @@ export function EntryTable({
                 </span>
                 <span role="cell" className="files-name">
                   <span className="files-folder-icon" aria-hidden="true">
-                    <FolderIcon folder={folder} size={18} />
+                    <FolderGlyph folder={folder} size={18} />
                   </span>
                   <Link to={`/drive/f/${folder.id}`} className="files-title" title={folder.title} draggable={false}>
                     {folder.title}

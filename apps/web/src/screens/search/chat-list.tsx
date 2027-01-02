@@ -1,4 +1,4 @@
-import { ChatsCircleIcon } from "@phosphor-icons/react";
+import { ChatIcon } from "../../components/icons.tsx";
 import type { Conversation } from "@polen/shared";
 import { EmptyState, ErrorState, Loading } from "../../components/states.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -11,7 +11,7 @@ export function ChatRows({ conversations }: { conversations: readonly Conversati
   const { t } = useI18n();
   if (conversations.length === 0) {
     return (
-      <EmptyState icon={<ChatsCircleIcon size={22} />} title={t("search.chats.emptyTitle")}>
+      <EmptyState icon={<ChatIcon size={22} />} title={t("search.chats.emptyTitle")}>
         <p className="sub2">{t("search.chats.emptyBody", { newChat: t("nav.newChat") })}</p>
       </EmptyState>
     );

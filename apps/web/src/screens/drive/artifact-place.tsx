@@ -1,4 +1,5 @@
-import { BuildingsIcon, FolderSimpleIcon, FoldersIcon, LockSimpleIcon, UsersIcon } from "@phosphor-icons/react";
+import { BuildingsIcon, LockSimpleIcon, UsersIcon } from "@phosphor-icons/react";
+import { FolderIcon } from "../../components/icons.tsx";
 import { Link } from "react-router";
 import { useI18n } from "../../lib/i18n.tsx";
 import { driveHomePath } from "../files/places.ts";
@@ -24,7 +25,7 @@ export function ArtifactPlace({ artifactId }: { artifactId: string }) {
         className="artifact-place-where"
         title={t("files.openPlace")}
       >
-        {inFolder ? <FolderSimpleIcon size={12} aria-hidden="true" /> : <FoldersIcon size={12} aria-hidden="true" />}
+        {inFolder ? <FolderIcon size={12} aria-hidden="true" /> : <FolderIcon size={12} aria-hidden="true" />}
         <span>{inFolder ? (parent.data?.title ?? t("drive.kind.folder")) : t("files.title")}</span>
       </Link>
       <span className="artifact-place-who">

@@ -6,7 +6,7 @@ import { useI18n } from "../../lib/i18n.tsx";
 import { useProjectFolderChange } from "../../screens/code/project-folder.tsx";
 import { AddFolderDialog } from "../add-folder-dialog.tsx";
 import { FolderPage } from "../composer/add-pages.tsx";
-import { FolderIcon } from "../icons.tsx";
+import { FolderIcon } from "../../components/icons.tsx";
 import { PageFailure } from "../page-parts.tsx";
 import { OpenRow, SwitchRow } from "../rows.tsx";
 import { Sheet } from "../sheet.tsx";

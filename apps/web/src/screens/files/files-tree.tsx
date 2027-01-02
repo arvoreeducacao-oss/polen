@@ -1,14 +1,12 @@
 import {
   BuildingsIcon,
   ClockCounterClockwiseIcon,
-  FolderOpenIcon,
-  FolderSimpleIcon,
   FolderSimpleUserIcon,
-  MagnifyingGlassIcon,
   PlusIcon,
   TrashIcon,
   UsersIcon,
 } from "@phosphor-icons/react";
+import { FolderIcon, SearchIcon } from "../../components/icons.tsx";
 import type { ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import type { DriveItem } from "@polen/shared";
@@ -67,7 +65,7 @@ function TreeSearch({ place }: { place: TreePlace }) {
   };
   return (
     <label className="files-tree-search">
-      <MagnifyingGlassIcon size={17} weight="bold" aria-hidden="true" />
+      <SearchIcon size={17} weight="bold" aria-hidden="true" />
       <input
         type="search"
         value={field.text}
@@ -121,7 +119,7 @@ export function FilesTree({ place }: { place: TreePlace }) {
       <TreeRow
         to={placePath("all")}
         on={place === "mine"}
-        icon={<FolderOpenIcon size={18} weight="fill" className="files-tree-mine" />}
+        icon={<FolderIcon size={20} weight="fill" className="files-tree-mine" />}
         label={t("files.place.mine")}
         onClick={() => savePlace("all")}
       />
@@ -131,7 +129,7 @@ export function FilesTree({ place }: { place: TreePlace }) {
           to={`/drive/f/${folder.id}`}
           on={isFolder(place, folder.id)}
           sub
-          icon={<FolderSimpleIcon size={18} weight="bold" />}
+          icon={<FolderIcon size={20} />}
           label={folder.title}
           count={folder.childCount}
         />

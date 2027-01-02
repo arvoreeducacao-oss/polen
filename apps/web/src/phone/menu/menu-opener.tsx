@@ -1,5 +1,5 @@
 import { useI18n } from "../../lib/i18n.tsx";
-import { MenuIcon } from "../icons.tsx";
+import { MenuIcon } from "../../components/icons.tsx";
 import { useNeedsYou } from "../needs-you.ts";
 import { feel } from "../touch.ts";
 import { setMenuOpen, useMenuOpen } from "./menu-open.ts";
