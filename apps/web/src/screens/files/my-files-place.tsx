@@ -1,13 +1,14 @@
+import { CircleNotchIcon, PlusIcon } from "@phosphor-icons/react";
 import {
-  CircleNotchIcon,
+  AppsIcon,
+  ChatIcon,
   CloudSlashIcon,
+  FolderIcon,
   FolderPlusIcon,
-  FolderSimpleUserIcon,
-  PlusIcon,
+  FolderUserIcon,
   UploadSimpleIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { AppsIcon, ChatIcon, FolderIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { Floating } from "../../components/floating.tsx";
@@ -99,7 +100,7 @@ export function NewMenu({
                 onTeamFolder();
               }}
             >
-              <FolderSimpleUserIcon size={15} className="menu-icon" />
+              <FolderUserIcon size={15} className="menu-icon" />
               {t("drive.team.new")}
             </button>
           ) : null}

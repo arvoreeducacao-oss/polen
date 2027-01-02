@@ -1,4 +1,4 @@
-import { SidebarSimpleIcon, StackIcon } from "@phosphor-icons/react";
+import { SidebarSimpleIcon, StackIcon } from "../../../components/icons.tsx";
 import { useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import type { PersonalAgentState } from "@polen/shared";

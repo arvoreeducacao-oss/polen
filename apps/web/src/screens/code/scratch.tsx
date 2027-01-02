@@ -1,15 +1,13 @@
+import { CheckIcon, CircleNotchIcon, XIcon } from "@phosphor-icons/react";
 import {
-  CheckIcon,
-  CircleNotchIcon,
   DownloadSimpleIcon,
   FileIcon,
   FilmStripIcon,
-  FolderSimpleDashedIcon,
-  FolderSimplePlusIcon,
+  FolderDashedIcon,
+  FolderPlusIcon,
   TableIcon,
   TrayArrowDownIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Fragment, useId, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
@@ -31,7 +29,7 @@ export function ScratchChip({ incognito }: { incognito: boolean }) {
   const { t } = useI18n();
   return (
     <span className="chip s code-chip-scratch" data-el="scratch-chip">
-      <FolderSimpleDashedIcon size={16} />
+      <FolderDashedIcon size={16} />
       <span className="code-ellipsis">{t("code.scratch.chip")}</span>
       {incognito ? <span className="code-chip-scratch-note">{t("code.scratch.chipIncognito")}</span> : null}
     </span>
@@ -268,7 +266,7 @@ export function MoveToProjectDialog({
       >
         <div className="row" style={{ marginBottom: 6 }}>
           <span className="code-output-icon code-move-icon">
-            <FolderSimplePlusIcon size={16} />
+            <FolderPlusIcon size={16} />
           </span>
           <span className="h2" id={`${formId}-title`}>
             {t("code.scratch.moveTitle")}

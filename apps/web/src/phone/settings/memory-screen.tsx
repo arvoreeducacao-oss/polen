@@ -1,12 +1,5 @@
-import {
-  BrainIcon,
-  CaretRightIcon,
-  DownloadSimpleIcon,
-  MagnifyingGlassIcon,
-  PlusIcon,
-  TrashIcon,
-  TrayArrowDownIcon,
-} from "@phosphor-icons/react";
+import { CaretRightIcon, PlusIcon } from "@phosphor-icons/react";
+import { BrainIcon, DownloadSimpleIcon, SearchIcon, TrashIcon, TrayArrowDownIcon } from "../../components/icons.tsx";
 import { useCallback, useId, useState, type FormEvent } from "react";
 import type { Memory, MemoryPreferences, MemoryScope } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -250,7 +243,7 @@ export function PhoneMemoryScreen() {
               setQuery("");
             }}
           >
-            <MagnifyingGlassIcon size={22} weight="bold" aria-hidden="true" />
+            <SearchIcon size={22} weight="bold" aria-hidden="true" />
           </button>
           <button
             type="button"

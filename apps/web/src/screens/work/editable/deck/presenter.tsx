@@ -1,5 +1,5 @@
-import { CaretLeftIcon, CaretRightIcon, MonitorIcon, PresentationIcon, StackIcon, XIcon } from "@phosphor-icons/react";
-import { AppsIcon } from "../../../../components/icons.tsx";
+import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react";
+import { AppsIcon, DesktopIcon, PresentationIcon, StackIcon } from "../../../../components/icons.tsx";
 import { htmlDeckSlideTitle, type HtmlDeck, type HtmlDeckFrameEvent } from "@polen/shared";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
@@ -269,7 +269,7 @@ export default function HtmlDeckPresenter({ content, startTarget, onExit }: Edit
             ) : null}
             <span className="sp" />
             <button className="deck-present-btn" onClick={() => setPresenter(false)}>
-              <MonitorIcon size={16} />
+              <DesktopIcon size={16} />
               {t("slides.present.audienceView")}
             </button>
             <button className="deck-present-btn" onClick={() => onExit()}>

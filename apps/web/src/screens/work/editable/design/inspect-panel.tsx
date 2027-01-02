@@ -1,5 +1,6 @@
 import type { DesignComponent, DesignFrame, HtmlDeckFrameLayer } from "@polen/shared";
-import { CaretRightIcon, CheckIcon, CopyIcon, CubeIcon, XIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
+import { CopyIcon, CubeIcon } from "../../../../components/icons.tsx";
 import { useState } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { useCopy } from "../../shared/hooks.ts";

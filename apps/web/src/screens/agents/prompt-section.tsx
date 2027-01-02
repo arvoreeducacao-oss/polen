@@ -1,4 +1,4 @@
-import { CheckCircleIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, PencilSimpleIcon } from "../../components/icons.tsx";
 import { Link } from "react-router";
 import { maxAgentInstructionsChars } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";

@@ -1,4 +1,5 @@
-import { ArrowLineDownIcon, ArrowsMergeIcon, ColumnsIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowLineDownIcon, ArrowsMergeIcon, XIcon } from "@phosphor-icons/react";
+import { ColumnsIcon } from "../../components/icons.tsx";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Deck,

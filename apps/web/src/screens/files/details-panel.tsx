@@ -1,5 +1,5 @@
-import { BuildingsIcon, DownloadSimpleIcon, UserIcon, UserPlusIcon, XIcon } from "@phosphor-icons/react";
-import { ChatIcon } from "../../components/icons.tsx";
+import { XIcon } from "@phosphor-icons/react";
+import { BuildingsIcon, ChatIcon, DownloadSimpleIcon, UserIcon, UserPlusIcon } from "../../components/icons.tsx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { canDo } from "@polen/shared";

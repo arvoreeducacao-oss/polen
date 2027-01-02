@@ -1,4 +1,4 @@
-import { SparkleIcon } from "@phosphor-icons/react";
+import { SparkleIcon } from "./icons.tsx";
 import { useEffect, useId, useRef, useState } from "react";
 import type { AutoDecision, ModelOption } from "@polen/shared";
 import { explainAuto } from "../lib/auto-choice.ts";

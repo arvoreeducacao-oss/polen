@@ -1,4 +1,4 @@
-import { QuestionIcon } from "@phosphor-icons/react";
+import { QuestionIcon } from "./icons.tsx";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { placeHelp } from "./help-place.ts";
 

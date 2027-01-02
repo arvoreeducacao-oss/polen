@@ -1,4 +1,4 @@
-import { ArrowClockwiseIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, WarningCircleIcon } from "../../../components/icons.tsx";
 import { Component, lazy, Suspense, useState, type ReactNode } from "react";
 import { ArtifactSkeleton } from "../motion/artifact-skeleton.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";

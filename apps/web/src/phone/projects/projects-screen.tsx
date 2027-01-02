@@ -1,4 +1,4 @@
-import { CaretRightIcon, MagnifyingGlassIcon, PlusIcon, PushPinIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, PlusIcon } from "@phosphor-icons/react";
 import { useCallback, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import type { ProjectSummary } from "@polen/shared";
@@ -9,7 +9,7 @@ import { useRefreshProjects } from "../../screens/work/projects/project-changes.
 import { projectNameLimit } from "../../screens/work/projects/project-menu.tsx";
 import { useBackCloses } from "../back-guard.tsx";
 import { FindLine } from "../find-line.tsx";
-import { ProjectsIcon } from "../../components/icons.tsx";
+import { ProjectsIcon, PushPinIcon, SearchIcon } from "../../components/icons.tsx";
 import { heldRowOf, ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { PhoneRoom } from "../room.tsx";
 import { useRowTouch } from "../row-touch.ts";
@@ -213,7 +213,7 @@ export function PhoneProjectsScreen() {
               setFinding(true);
             }}
           >
-            <MagnifyingGlassIcon size={22} weight="bold" aria-hidden="true" />
+            <SearchIcon size={22} weight="bold" aria-hidden="true" />
           </button>
           <button type="button" aria-label={t("work.projects.new")} aria-haspopup="dialog" onClick={create}>
             <PlusIcon size={22} weight="bold" aria-hidden="true" />

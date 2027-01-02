@@ -1,4 +1,5 @@
-import { CircleNotchIcon, EyeSlashIcon, KeyIcon, LinkIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { EyeSlashIcon, KeyIcon, LinkIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import {

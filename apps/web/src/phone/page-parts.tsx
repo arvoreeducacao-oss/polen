@@ -1,4 +1,4 @@
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { SearchIcon } from "../components/icons.tsx";
 import { useI18n } from "../lib/i18n.tsx";
 
 export function PageSearch({
@@ -12,7 +12,7 @@ export function PageSearch({
 }) {
   return (
     <label className="ph-find ph-page-find">
-      <MagnifyingGlassIcon size={20} weight="bold" aria-hidden="true" />
+      <SearchIcon size={20} weight="bold" aria-hidden="true" />
       <input
         type="search"
         enterKeyHint="search"

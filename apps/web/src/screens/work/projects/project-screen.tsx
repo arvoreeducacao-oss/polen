@@ -1,14 +1,12 @@
+import { CircleNotchIcon, DotsThreeIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 import {
-  CircleNotchIcon,
-  DotsThreeIcon,
-  FolderSimpleDashedIcon,
-  PlusIcon,
+  FolderDashedIcon,
+  FolderIcon,
+  ProjectsIcon,
   PushPinIcon,
   UsersIcon,
   WarningCircleIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { FolderIcon, ProjectsIcon } from "../../../components/icons.tsx";
+} from "../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { createElement, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -578,7 +576,7 @@ export function ProjectScreen() {
                           </div>
                           {folder ? (
                             <span className={`code-chat-folder${folder.missing ? " missing" : ""}`}>
-                              {folder.missing ? <FolderSimpleDashedIcon size={12} /> : <FolderIcon size={12} />}
+                              {folder.missing ? <FolderDashedIcon size={12} /> : <FolderIcon size={12} />}
                               <span className="code-ellipsis">{folder.name}</span>
                             </span>
                           ) : null}

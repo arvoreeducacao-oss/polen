@@ -1,3 +1,4 @@
+import { type Icon } from "@phosphor-icons/react";
 import {
   AppWindowIcon,
   BrainIcon,
@@ -10,9 +11,8 @@ import {
   LightningIcon,
   LockKeyIcon,
   PenNibIcon,
-  PlugsIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+  PlugIcon,
+} from "../../components/icons.tsx";
 import { thisComputerBrowserPage, thisComputerLinkHost, type SettingsPageId } from "@polen/shared";
 import { brand } from "@polen/shared/brand";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -26,7 +26,7 @@ export type SettingsLink = {
 };
 
 export const customizeLinks: SettingsLink[] = [
-  { page: "connectors", to: "/settings/connectors", label: "settings.connectors", icon: PlugsIcon },
+  { page: "connectors", to: "/settings/connectors", label: "settings.connectors", icon: PlugIcon },
   { page: "secrets", to: "/settings/secrets", label: "settings.vault", icon: LockKeyIcon },
   { page: "skills", to: "/settings/skills", label: "settings.skills", icon: LightningIcon },
   { page: "memory", to: "/settings/memory", label: "settings.memory", icon: BrainIcon },

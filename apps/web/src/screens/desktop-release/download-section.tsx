@@ -1,10 +1,5 @@
-import {
-  AppleLogoIcon,
-  ArrowSquareOutIcon,
-  DownloadSimpleIcon,
-  LinuxLogoIcon,
-  WindowsLogoIcon,
-} from "@phosphor-icons/react";
+import { AppleLogoIcon, LinuxLogoIcon, WindowsLogoIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, DownloadSimpleIcon } from "../../components/icons.tsx";
 import { useId, useState, type ReactNode } from "react";
 import { DesktopPlatform, desktopGatewayDownloadPath, desktopReleasesPage, type DesktopInstaller } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

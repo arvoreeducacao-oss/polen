@@ -1,4 +1,4 @@
-import { ChatCircleIcon, CornersInIcon, CornersOutIcon, FilmSlateIcon } from "@phosphor-icons/react";
+import { ChatCircleIcon, CornersInIcon, CornersOutIcon, FilmStripIcon } from "../../../../components/icons.tsx";
 import { videoMarkLimits, type DriveFilmAnchor, type VideoMarkStroke } from "@polen/shared";
 import {
   useEffect,
@@ -241,7 +241,7 @@ export function Film({ url, name, comments }: { url: string; name: string; comme
     if (press(event.key, event.metaKey || event.ctrlKey)) event.preventDefault();
   };
 
-  if (broken) return <EmptyState icon={<FilmSlateIcon size={24} />} title={t("video.cannotPlay")} />;
+  if (broken) return <EmptyState icon={<FilmStripIcon size={24} />} title={t("video.cannotPlay")} />;
 
   const screenLabel = t(screen.full ? "video.closeFullScreen" : "video.fullScreen");
   const rateLabel = t("video.speed", { rate: number(rate) });

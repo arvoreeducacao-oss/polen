@@ -1,13 +1,16 @@
-import { DotsThreeIcon, FolderSimpleDashedIcon, PushPinIcon, SidebarSimpleIcon } from "@phosphor-icons/react";
+import { DotsThreeIcon } from "@phosphor-icons/react";
 import {
   AppsIcon,
   ChatIcon,
   ComposeIcon,
+  FolderDashedIcon,
   FolderIcon,
   HomeIcon,
   ProjectsIcon,
+  PushPinIcon,
   SearchIcon,
   SettingsIcon,
+  SidebarSimpleIcon,
 } from "./icons.tsx";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { sidebarWidthLimits, type Conversation, type SidebarSize } from "@polen/shared";
@@ -46,7 +49,7 @@ function RecentText({ title, folder }: { title: string; folder: ConversationFold
         className={`rec-folder${folder.missing ? " missing" : ""}`}
         title={folder.missing ? t("nav.folderMissing", { folder: folder.name }) : folder.name}
       >
-        {folder.missing ? <FolderSimpleDashedIcon size={11} /> : <FolderIcon size={11} />}
+        {folder.missing ? <FolderDashedIcon size={11} /> : <FolderIcon size={11} />}
         <span>{folder.name}</span>
       </span>
     </span>

@@ -1,5 +1,5 @@
-import { PlusIcon, SlackLogoIcon, UsersThreeIcon, WhatsappLogoIcon, KeyIcon } from "@phosphor-icons/react";
-import { AgentIcon } from "../../components/icons.tsx";
+import { PlusIcon, SlackLogoIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
+import { AgentIcon, KeyIcon, UsersThreeIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { MessageKey } from "@polen/shared/i18n";

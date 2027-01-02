@@ -1,11 +1,11 @@
-import { DotsThreeIcon, FolderSimpleUserIcon, PushPinIcon } from "@phosphor-icons/react";
+import { DotsThreeIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { DriveItem, DriveMe, DriveOpened, DriveSearchResult } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { ConversationMenu, ConversationRename } from "../../components/conversation-menu.tsx";
 import { ConversationProjectDialog } from "../../components/conversation-project-dialog.tsx";
-import { ChatIcon, FolderIcon, ProjectsIcon } from "../../components/icons.tsx";
+import { ChatIcon, FolderIcon, FolderUserIcon, ProjectsIcon, PushPinIcon } from "../../components/icons.tsx";
 import { menuPointOf, type MenuPoint } from "../../components/pointer-menu.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { kindLabel, ownerLabel } from "../drive/drive-list.tsx";
@@ -108,7 +108,7 @@ function ItemIcon({ item }: { item: DriveItem }) {
   if (item.kind === "folder") {
     return (
       <PlainIcon>
-        {item.teamFolder ? <FolderSimpleUserIcon size={18} weight="bold" /> : <FolderIcon size={18} weight="bold" />}
+        {item.teamFolder ? <FolderUserIcon size={18} weight="bold" /> : <FolderIcon size={18} weight="bold" />}
       </PlainIcon>
     );
   }

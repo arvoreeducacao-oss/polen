@@ -1,4 +1,5 @@
-import { ArrowUpRightIcon, EnvelopeSimpleIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { EnvelopeSimpleIcon, PaperPlaneTiltIcon } from "../../../components/icons.tsx";
 import type { AgentMailExchange } from "@polen/shared";
 import { formatMessageTime, useI18n } from "../../../lib/i18n.tsx";
 import { initials } from "./model.ts";

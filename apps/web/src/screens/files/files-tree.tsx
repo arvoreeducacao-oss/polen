@@ -1,12 +1,13 @@
+import { PlusIcon } from "@phosphor-icons/react";
 import {
   BuildingsIcon,
   ClockCounterClockwiseIcon,
-  FolderSimpleUserIcon,
-  PlusIcon,
+  FolderIcon,
+  FolderUserIcon,
+  SearchIcon,
   TrashIcon,
   UsersIcon,
-} from "@phosphor-icons/react";
-import { FolderIcon, SearchIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import type { ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import type { DriveItem } from "@polen/shared";
@@ -157,7 +158,7 @@ export function FilesTree({ place }: { place: TreePlace }) {
               to={`/drive/f/${folder.id}`}
               on={isFolder(place, folder.id)}
               sub
-              icon={<FolderSimpleUserIcon size={18} weight="bold" />}
+              icon={<FolderUserIcon size={18} weight="bold" />}
               label={folder.teamName ? `${folder.title} · ${folder.teamName}` : folder.title}
             />
           ))}

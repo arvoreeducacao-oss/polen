@@ -1,4 +1,5 @@
-import { CaretLeftIcon, ChatCenteredTextIcon, DotsThreeIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, DotsThreeIcon } from "@phosphor-icons/react";
+import { ChatCircleTextIcon } from "../../components/icons.tsx";
 import { drivePageContextTab, type DrivePageTab } from "@polen/shared";
 import type { ReactNode } from "react";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -92,7 +93,7 @@ function CommentsButton({ parts }: { parts: ItemParts }) {
         else onSide("comments");
       }}
     >
-      <ChatCenteredTextIcon size={22} weight="bold" aria-hidden="true" />
+      <ChatCircleTextIcon size={22} weight="bold" aria-hidden="true" />
       {count > 0 ? (
         <span className={waiting > 0 ? "ph-count" : "ph-count quiet"} aria-hidden="true">
           {number(count)}

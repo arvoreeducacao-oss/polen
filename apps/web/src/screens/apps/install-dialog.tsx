@@ -1,5 +1,12 @@
-import { AppWindowIcon, BrowserIcon, DownloadSimpleIcon, InfoIcon, PlugIcon, XIcon } from "@phosphor-icons/react";
-import { AppsIcon } from "../../components/icons.tsx";
+import { XIcon } from "@phosphor-icons/react";
+import {
+  AppWindowIcon,
+  AppsIcon,
+  BrowserIcon,
+  DownloadSimpleIcon,
+  InfoIcon,
+  PlugIcon,
+} from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 import {

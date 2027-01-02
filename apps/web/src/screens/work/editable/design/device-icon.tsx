@@ -1,5 +1,5 @@
 import type { DesignDevice } from "@polen/shared";
-import { DesktopIcon, DeviceMobileIcon, DeviceTabletIcon, FrameCornersIcon } from "@phosphor-icons/react";
+import { DesktopIcon, DeviceMobileIcon, DeviceTabletIcon, FrameCornersIcon } from "../../../../components/icons.tsx";
 
 export function DeviceIcon({ device, size }: { device: DesignDevice; size: number }) {
   if (device === "phone") return <DeviceMobileIcon size={size} />;

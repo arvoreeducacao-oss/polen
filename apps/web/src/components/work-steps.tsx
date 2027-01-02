@@ -1,20 +1,20 @@
+import { CaretRightIcon } from "@phosphor-icons/react";
 import {
   AlarmIcon,
   ArrowClockwiseIcon,
   BookOpenIcon,
   BrainIcon,
   BrowserIcon,
-  CaretRightIcon,
   ChartBarIcon,
   DatabaseIcon,
   FilmStripIcon,
   GlobeIcon,
   LockSimpleIcon,
+  SearchIcon,
   TerminalWindowIcon,
   WrenchIcon,
   XCircleIcon,
-} from "@phosphor-icons/react";
-import { SearchIcon } from "./icons.tsx";
+} from "./icons.tsx";
 import { useId, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router";
 import {

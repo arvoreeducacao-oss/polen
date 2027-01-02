@@ -1,25 +1,4 @@
-import {
-  ClockCounterClockwiseIcon,
-  CodeIcon,
-  CursorTextIcon,
-  DownloadSimpleIcon,
-  EyeIcon,
-  FlagIcon,
-  GifIcon,
-  GitDiffIcon,
-  InfoIcon,
-  LinkIcon,
-  ListDashesIcon,
-  LockSimpleIcon,
-  MagnifyingGlassIcon,
-  PencilSimpleIcon,
-  PushPinIcon,
-  PushPinSlashIcon,
-  SparkleIcon,
-  TrashIcon,
-  UsersIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+import { GifIcon, ListDashesIcon, type Icon } from "@phosphor-icons/react";
 import { useMemo, type ReactNode } from "react";
 import { canDo, drivePageContextTab, type VideoRenderFormat } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
@@ -35,7 +14,26 @@ import { useAppliedThemeName } from "../../screens/work/shared/hooks.ts";
 import type { DriveActions } from "../drive/drive-actions.tsx";
 import { FileTile } from "../drive/tiles.tsx";
 import { GiveList, GiveRow } from "../file/give-list.tsx";
-import { FolderIcon } from "../../components/icons.tsx";
+import {
+  ClockCounterClockwiseIcon,
+  CodeIcon,
+  CursorTextIcon,
+  DownloadSimpleIcon,
+  EyeIcon,
+  FlagIcon,
+  FolderIcon,
+  GitDiffIcon,
+  InfoIcon,
+  LinkIcon,
+  LockSimpleIcon,
+  PencilSimpleIcon,
+  PushPinIcon,
+  PushPinSlashIcon,
+  SearchIcon,
+  SparkleIcon,
+  TrashIcon,
+  UsersIcon,
+} from "../../components/icons.tsx";
 import { OpenRow, SwitchRow } from "../rows.tsx";
 import { useSheetPages } from "../sheet-pages.tsx";
 import { Sheet } from "../sheet.tsx";
@@ -124,7 +122,7 @@ export function ItemMore({
             ? act(PencilSimpleIcon, t("drive.edit.button"), parts.editing.start)
             : null}
           {parts.outline ? act(ListDashesIcon, t("work.document.outline"), parts.outline) : null}
-          {parts.find ? act(MagnifyingGlassIcon, t("work.document.find.open"), parts.find) : null}
+          {parts.find ? act(SearchIcon, t("work.document.find.open"), parts.find) : null}
           {shell.status ? (
             <OpenRow
               icon={FlagIcon}

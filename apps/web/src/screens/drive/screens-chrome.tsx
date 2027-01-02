@@ -1,4 +1,5 @@
-import { CaretDownIcon, ChatCircleIcon, CodeIcon, CursorIcon } from "@phosphor-icons/react";
+import { CaretDownIcon } from "@phosphor-icons/react";
+import { ChatCircleIcon, CodeIcon, CursorIcon } from "../../components/icons.tsx";
 import { RastroSeal } from "../../components/rastro.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useLayout } from "../../lib/layout.tsx";

@@ -1,4 +1,5 @@
-import { DotsSixVerticalIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { DotsSixVerticalIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../../components/icons.tsx";
 import { useState, type KeyboardEvent } from "react";
 import type { Connection } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

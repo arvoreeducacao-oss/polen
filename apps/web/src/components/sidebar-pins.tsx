@@ -1,4 +1,4 @@
-import { PushPinSlashIcon } from "@phosphor-icons/react";
+import { PushPinSlashIcon } from "./icons.tsx";
 import { Link, useLocation } from "react-router";
 import { useI18n } from "../lib/i18n.tsx";
 import { usePinActions } from "../screens/drive/pin-parts.tsx";

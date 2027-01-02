@@ -1,11 +1,5 @@
-import {
-  CaretRightIcon,
-  CheckCircleIcon,
-  CheckIcon,
-  CircleNotchIcon,
-  HandIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react";
+import { CaretRightIcon, CheckIcon, CircleNotchIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, HandIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useId, useState } from "react";
 import type { Message } from "@polen/shared";
 import { Collapse } from "../../components/motion.tsx";

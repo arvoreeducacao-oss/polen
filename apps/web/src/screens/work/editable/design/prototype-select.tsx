@@ -1,4 +1,5 @@
-import { BrowserIcon, CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
+import { BrowserIcon } from "../../../../components/icons.tsx";
 import { useEffect, useRef } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { usePopover } from "../../shared/hooks.ts";

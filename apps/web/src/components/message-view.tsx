@@ -1,24 +1,22 @@
+import { ArrowBendUpLeftIcon, CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
 import {
-  ArrowBendUpLeftIcon,
   ArrowsClockwiseIcon,
-  CaretDownIcon,
-  CheckIcon,
+  ArrowsInSimpleIcon,
+  ChatIcon,
   CoinsIcon,
-  PaletteIcon,
   CopyIcon,
   CursorTextIcon,
   GitBranchIcon,
+  HourglassMediumIcon,
+  PaletteIcon,
+  PauseCircleIcon,
+  PencilSimpleIcon,
+  ProhibitIcon,
   SpeakerHighIcon,
   ThumbsDownIcon,
   ThumbsUpIcon,
-  HourglassMediumIcon,
-  PauseCircleIcon,
-  ArrowsInSimpleIcon,
-  PencilSimpleIcon,
-  ProhibitIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
-import { ChatIcon } from "./icons.tsx";
+} from "./icons.tsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Message, MessagePart, MessageVersions, ModelOption } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

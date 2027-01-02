@@ -1,4 +1,3 @@
-import { CloudIcon, FolderPlusIcon, GitBranchIcon, LaptopIcon, SparkleIcon } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
@@ -25,7 +24,14 @@ import { codeApi, codeKeys } from "../../screens/code/api.ts";
 import { useMacFolders, type FolderChoice } from "../../screens/code/folder-attach.tsx";
 import { useProjects } from "../../screens/work/projects/api.ts";
 import { connectionName } from "../connection-name.ts";
-import { FolderIcon } from "../../components/icons.tsx";
+import {
+  CloudIcon,
+  FolderIcon,
+  FolderPlusIcon,
+  GitBranchIcon,
+  LaptopIcon,
+  SparkleIcon,
+} from "../../components/icons.tsx";
 import { PageFailure, PageSearch } from "../page-parts.tsx";
 import { ChoiceRow, OpenRow } from "../rows.tsx";
 import { PhoneListSkeleton } from "../states.tsx";

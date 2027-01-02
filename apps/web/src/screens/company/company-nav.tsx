@@ -1,3 +1,4 @@
+import { SlackLogoIcon, type Icon } from "@phosphor-icons/react";
 import {
   BuildingsIcon,
   ChartBarIcon,
@@ -7,11 +8,9 @@ import {
   ListMagnifyingGlassIcon,
   PuzzlePieceIcon,
   ShieldCheckIcon,
-  SlackLogoIcon,
   SlidersHorizontalIcon,
   UsersThreeIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { NavLink } from "react-router";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useI18n } from "../../lib/i18n.tsx";

@@ -1,16 +1,5 @@
-import {
-  ArrowArcLeftIcon,
-  ArrowArcRightIcon,
-  MinusIcon,
-  PlayIcon,
-  PlusIcon,
-  SparkleIcon,
-  TableIcon,
-  ChartBarIcon,
-  WarningCircleIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { PictureIcon } from "../../components/icons.tsx";
+import { ArrowArcLeftIcon, ArrowArcRightIcon, MinusIcon, PlayIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { ChartBarIcon, PictureIcon, SparkleIcon, TableIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import {
   DeckError,
   alignDeckFrames,

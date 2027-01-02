@@ -1,4 +1,4 @@
-import { DownloadSimpleIcon, FileArrowDownIcon, PaperPlaneTiltIcon, PrinterIcon } from "@phosphor-icons/react";
+import { DownloadSimpleIcon, FileArrowDownIcon, PaperPlaneTiltIcon, PrinterIcon } from "../../components/icons.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { OpenRow } from "../rows.tsx";
 import type { FileExport } from "./file-exports.ts";

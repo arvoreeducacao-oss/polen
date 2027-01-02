@@ -1,5 +1,5 @@
+import { ArrowLeftIcon, XIcon } from "@phosphor-icons/react";
 import {
-  ArrowLeftIcon,
   CloudIcon,
   DownloadSimpleIcon,
   GearSixIcon,
@@ -8,9 +8,10 @@ import {
   ListMagnifyingGlassIcon,
   LockSimpleIcon,
   PaperclipIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { ProjectsIcon, SearchIcon, TemporaryIcon } from "../../components/icons.tsx";
+  ProjectsIcon,
+  SearchIcon,
+  TemporaryIcon,
+} from "../../components/icons.tsx";
 import { useDeferredValue, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import type { CompanyAuditEvent, CompanyChatEntry, CompanyModelSource, ProviderId } from "@polen/shared";

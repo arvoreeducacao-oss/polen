@@ -1,17 +1,17 @@
-import {
-  CaretLeftIcon,
-  CheckCircleIcon,
-  CodeIcon,
-  HandIcon,
-  PencilSimpleIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react";
+import { CaretLeftIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { flushSync } from "react-dom";
 import type { Approval, ApprovalDecision } from "@polen/shared";
 import { alwaysChoice, approvalHeading, useDecision } from "../../components/approval-card.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
-import { ChatIcon } from "../../components/icons.tsx";
+import {
+  ChatIcon,
+  CheckCircleIcon,
+  CodeIcon,
+  HandIcon,
+  PencilSimpleIcon,
+  WarningCircleIcon,
+} from "../../components/icons.tsx";
 import { OpenRow } from "../rows.tsx";
 import { Sheet } from "../sheet.tsx";
 import { feel } from "../touch.ts";

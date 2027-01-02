@@ -1,12 +1,12 @@
+import { CheckIcon } from "@phosphor-icons/react";
 import {
   CalendarBlankIcon,
-  CheckIcon,
+  ChatIcon,
   EnvelopeSimpleIcon,
   HandIcon,
-  LinkSimpleIcon,
+  LinkIcon,
   PaperPlaneTiltIcon,
-} from "@phosphor-icons/react";
-import { ChatIcon } from "../../../components/icons.tsx";
+} from "../../../components/icons.tsx";
 import { useId, useState } from "react";
 import { isOutsideReads, type AgentSource, type Approval } from "@polen/shared";
 import { ApprovalCard, approvalHeading } from "../../../components/approval-card.tsx";
@@ -109,7 +109,7 @@ export function AgentApprovalCard({
         ) : null}
         {from ? (
           <div className="pa-card-source" data-el="approval-source">
-            <LinkSimpleIcon size={13} weight="bold" aria-hidden="true" />
+            <LinkIcon size={13} weight="bold" aria-hidden="true" />
             <span>{t("personalAgent.card.from", { source: from })}</span>
           </div>
         ) : null}

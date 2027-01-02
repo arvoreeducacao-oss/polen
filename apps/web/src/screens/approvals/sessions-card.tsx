@@ -1,4 +1,5 @@
-import { BellIcon, DesktopIcon, DeviceMobileIcon, SignOutIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { BellIcon, DesktopIcon, DeviceMobileIcon, SignOutIcon } from "../../components/icons.tsx";
 import { useEffect, useId, useRef, useState } from "react";
 import type { WebSession } from "@polen/shared";
 import { useDismiss, usePresence } from "../../components/presence.ts";

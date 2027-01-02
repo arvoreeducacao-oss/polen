@@ -1,24 +1,22 @@
+import { ArrowDownIcon, DotsThreeIcon, XIcon } from "@phosphor-icons/react";
 import {
-  ArrowDownIcon,
+  BrowserIcon,
   CheckCircleIcon,
-  DotsThreeIcon,
+  FolderDashedIcon,
+  FolderIcon,
+  FolderPlusIcon,
+  GitBranchIcon,
   GitDiffIcon,
   GitPullRequestIcon,
-  BrowserIcon,
-  TerminalWindowIcon as TerminalTabIcon,
-  FolderSimpleDashedIcon,
-  FolderSimplePlusIcon,
-  GitBranchIcon,
   LaptopIcon,
   LockSimpleIcon,
   ShieldCheckIcon,
   SidebarSimpleIcon,
   TerminalWindowIcon,
+  TerminalWindowIcon as TerminalTabIcon,
   TrashIcon,
   TreeStructureIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
@@ -600,7 +598,7 @@ export function CodeSessionScreen({ sessionId: given }: { sessionId?: string } =
                         {data.isGit ? (
                           <GitBranchIcon size={15} />
                         ) : data.scratch ? (
-                          <FolderSimpleDashedIcon size={15} />
+                          <FolderDashedIcon size={15} />
                         ) : (
                           <FolderIcon size={15} />
                         )}
@@ -680,7 +678,7 @@ export function CodeSessionScreen({ sessionId: given }: { sessionId?: string } =
                 {scratch ? (
                   incognito ? null : (
                     <button type="button" className="btn sm" data-el="move-to-project" onClick={() => setMoving(true)}>
-                      <FolderSimplePlusIcon size={16} />
+                      <FolderPlusIcon size={16} />
                       {t("code.scratch.moveToProject")}
                     </button>
                   )

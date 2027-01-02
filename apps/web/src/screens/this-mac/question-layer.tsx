@@ -1,13 +1,11 @@
+import { ArrowRightIcon, CheckIcon, CircleNotchIcon } from "@phosphor-icons/react";
 import {
-  ArrowRightIcon,
   ArrowSquareOutIcon,
   BrowserIcon,
   CheckCircleIcon,
-  CheckIcon,
-  CircleNotchIcon,
   HandIcon,
   PuzzlePieceIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type {
   ExecutorAnswer,

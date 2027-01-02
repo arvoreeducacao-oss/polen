@@ -1,4 +1,4 @@
-import { WarningCircleIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../../components/icons.tsx";
 import { aiJobs, type AiJob, type AiJobs, type Connection, type ModelOption } from "@polen/shared";
 import { ProviderLogo } from "../../../components/brand.tsx";
 import { HelpTip } from "../../../components/help-tip.tsx";

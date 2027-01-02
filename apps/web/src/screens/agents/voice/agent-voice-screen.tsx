@@ -1,14 +1,12 @@
+import { CircleNotchIcon, EarIcon, XIcon } from "@phosphor-icons/react";
 import {
-  CircleNotchIcon,
-  EarIcon,
   MicrophoneIcon,
   MicrophoneSlashIcon,
-  PlugsConnectedIcon,
+  PlugIcon,
   PowerIcon,
   WarningCircleIcon,
   WaveformIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+} from "../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -171,7 +169,7 @@ export function AgentVoiceScreen() {
         <EmptyState icon={<WaveformIcon size={26} />} title={t("personalAgent.voice.noKey")}>
           <p className="sub2">{t("personalAgent.voice.noKeyHelp")}</p>
           <Link className="btn p" to="/connect">
-            <PlugsConnectedIcon size={15} />
+            <PlugIcon size={15} />
             {t("personalAgent.voice.connect")}
           </Link>
         </EmptyState>

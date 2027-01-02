@@ -1,4 +1,5 @@
-import { CircleNotchIcon, UserPlusIcon, UsersThreeIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { UserPlusIcon, UsersThreeIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useId, useState } from "react";
 import type { CompanyAgentRole, CompanyPersonRow } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

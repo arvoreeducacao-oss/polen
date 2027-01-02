@@ -1,5 +1,5 @@
-import { ArrowsClockwiseIcon, CaretDownIcon, CaretRightIcon, FileIcon, TreeStructureIcon } from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+import { CaretDownIcon, CaretRightIcon } from "@phosphor-icons/react";
+import { ArrowsClockwiseIcon, FileIcon, FolderIcon, TreeStructureIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { FileEntry } from "@polen/shared";

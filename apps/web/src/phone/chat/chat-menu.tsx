@@ -1,17 +1,4 @@
-import {
-  ArchiveIcon,
-  ArrowCounterClockwiseIcon,
-  CubeIcon,
-  DownloadSimpleIcon,
-  ExportIcon,
-  FilesIcon,
-  FrameCornersIcon,
-  PencilSimpleIcon,
-  PushPinIcon,
-  PushPinSlashIcon,
-  TrashIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+import { type Icon } from "@phosphor-icons/react";
 import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useLocation, useNavigate } from "react-router";
@@ -37,7 +24,21 @@ import { DeleteChoice, RenameForm, useChatActions } from "../chats/chat-actions.
 import { ProjectChoice } from "../chats/project-choice.tsx";
 import { ModelPage } from "../composer/add-pages.tsx";
 import { chosenModel } from "../composer/pick-model.ts";
-import { ComposeIcon, ProjectsIcon } from "../../components/icons.tsx";
+import {
+  ArchiveIcon,
+  ArrowCounterClockwiseIcon,
+  ComposeIcon,
+  CubeIcon,
+  DownloadSimpleIcon,
+  ExportIcon,
+  FilesIcon,
+  FrameCornersIcon,
+  PencilSimpleIcon,
+  ProjectsIcon,
+  PushPinIcon,
+  PushPinSlashIcon,
+  TrashIcon,
+} from "../../components/icons.tsx";
 import { useLeave } from "../leave.ts";
 import { OpenRow } from "../rows.tsx";
 import { ShareTarget } from "../share/share-target.tsx";

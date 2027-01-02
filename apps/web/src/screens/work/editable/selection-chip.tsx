@@ -1,4 +1,5 @@
-import { CursorTextIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { CursorTextIcon } from "../../../components/icons.tsx";
 import type { MessageSelection } from "@polen/shared";
 import { useI18n } from "../../../lib/i18n.tsx";
 

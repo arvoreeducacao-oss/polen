@@ -1,17 +1,10 @@
-import {
-  BuildingsIcon,
-  CheckIcon,
-  FolderSimpleUserIcon,
-  LockSimpleIcon,
-  PushPinIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+import { CheckIcon, type Icon } from "@phosphor-icons/react";
 import type { DriveItem } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useI18n } from "../../lib/i18n.tsx";
 import { EntryIcon } from "../../screens/files/entry-view.tsx";
 import { imageSource } from "../../screens/files/library-item.tsx";
-import { FolderIcon } from "../../components/icons.tsx";
+import { BuildingsIcon, FolderIcon, FolderUserIcon, LockSimpleIcon, PushPinIcon } from "../../components/icons.tsx";
 import type { PhoneFile } from "./files.ts";
 
 export function FileTile({ file }: { file: Pick<PhoneFile, "category" | "local"> }) {
@@ -29,7 +22,7 @@ export function FileTile({ file }: { file: Pick<PhoneFile, "category" | "local">
 
 function folderShape(folder: Pick<DriveItem, "teamFolder" | "readers">): Icon {
   if (folder.readers?.company) return BuildingsIcon;
-  return folder.teamFolder ? FolderSimpleUserIcon : FolderIcon;
+  return folder.teamFolder ? FolderUserIcon : FolderIcon;
 }
 
 export function FolderTile({ folder }: { folder: Pick<DriveItem, "teamFolder" | "readers"> }) {

@@ -7,11 +7,11 @@ import {
   FlowArrowIcon,
   FrameCornersIcon,
   PenNibIcon,
+  PictureIcon,
   PresentationIcon,
   ShapesIcon,
   TableIcon,
-} from "@phosphor-icons/react";
-import { PictureIcon } from "../../../components/icons.tsx";
+} from "../../../components/icons.tsx";
 import type { ArtifactKind } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 

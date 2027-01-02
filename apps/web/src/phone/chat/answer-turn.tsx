@@ -1,12 +1,5 @@
-import {
-  CheckIcon,
-  CopyIcon,
-  DotsThreeIcon,
-  SpeakerHighIcon,
-  ThumbsDownIcon,
-  ThumbsUpIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+import { CheckIcon, DotsThreeIcon, type Icon } from "@phosphor-icons/react";
+import { CopyIcon, SpeakerHighIcon, ThumbsDownIcon, ThumbsUpIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import type { Approval, Message } from "@polen/shared";
 import { answerText, useCopied, useReadAloud } from "../../components/answer.ts";

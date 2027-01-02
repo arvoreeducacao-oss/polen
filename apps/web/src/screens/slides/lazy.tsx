@@ -1,4 +1,4 @@
-import { WarningCircleIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../components/icons.tsx";
 import { lazy, Suspense } from "react";
 import { useI18n } from "../../lib/i18n.tsx";
 import type { DeckEditorProps } from "./deck-editor.tsx";

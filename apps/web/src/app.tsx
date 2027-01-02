@@ -1,4 +1,4 @@
-import { CompassIcon, LockKeyIcon } from "@phosphor-icons/react";
+import { CompassIcon, LockKeyIcon } from "./components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, Outlet, createBrowserRouter, matchPath, useLocation, useNavigate } from "react-router";

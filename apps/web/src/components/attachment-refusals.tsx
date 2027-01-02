@@ -1,4 +1,5 @@
-import { WarningCircleIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "./icons.tsx";
 import {
   attachmentKind,
   attachmentSniffBytes,

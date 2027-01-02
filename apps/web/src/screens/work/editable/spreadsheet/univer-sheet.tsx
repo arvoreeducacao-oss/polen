@@ -25,7 +25,7 @@ import { UniverSheetsNumfmtPlugin } from "@univerjs/sheets-numfmt";
 import { UniverSheetsNumfmtUIPlugin } from "@univerjs/sheets-numfmt-ui";
 import { UniverSheetsUIPlugin } from "@univerjs/sheets-ui";
 import { UniverUIPlugin } from "@univerjs/ui";
-import { WarningCircleIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../../../components/icons.tsx";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { maxDriveCellLabelChars, maxEditableArtifactBytes } from "@polen/shared";
 import type * as Y from "yjs";

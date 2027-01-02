@@ -1,11 +1,5 @@
-import {
-  PauseIcon,
-  PlayIcon,
-  SkipBackIcon,
-  SkipForwardIcon,
-  SpeakerHighIcon,
-  SpeakerSlashIcon,
-} from "@phosphor-icons/react";
+import { PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from "@phosphor-icons/react";
+import { SpeakerHighIcon, SpeakerSlashIcon } from "../../../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { useI18n } from "../../../../lib/i18n.tsx";
 import { useFrames, type Player, type PlayerClock } from "./playback.ts";

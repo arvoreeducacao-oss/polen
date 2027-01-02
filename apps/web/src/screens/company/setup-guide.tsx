@@ -1,4 +1,5 @@
-import { ArrowRightIcon, CheckIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";
+import { WarningCircleIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router";
 import type { CompanyModelRule } from "@polen/shared";

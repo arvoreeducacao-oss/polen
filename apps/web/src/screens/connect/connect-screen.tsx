@@ -1,19 +1,17 @@
+import { ArrowRightIcon, CheckIcon, CircleNotchIcon } from "@phosphor-icons/react";
 import {
-  ArrowRightIcon,
   BuildingsIcon,
   CheckCircleIcon,
-  CheckIcon,
-  CircleNotchIcon,
   ExportIcon,
   EyeSlashIcon,
   HardDrivesIcon,
   LaptopIcon,
-  LinkSimpleIcon,
+  LinkIcon,
   LockSimpleIcon,
   TrashIcon,
   UserCircleIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -170,7 +168,7 @@ function KeyForm({ initial }: { initial: ProviderId }) {
         />
         {info.needsBaseUrl ? (
           <div className="field mono" style={{ flex: 1, minWidth: 200 }}>
-            <LinkSimpleIcon size={14} className="faint" />
+            <LinkIcon size={14} className="faint" />
             <input
               placeholder="https://…/v1"
               value={baseUrl}
@@ -230,7 +228,7 @@ function KeyForm({ initial }: { initial: ProviderId }) {
               setResult(null);
             }}
           >
-            {id === "custom" ? <LinkSimpleIcon size={14} /> : <ProviderLogo provider={id} size={16} />}
+            {id === "custom" ? <LinkIcon size={14} /> : <ProviderLogo provider={id} size={16} />}
             {id === "custom" ? t("connect.anyCompatible") : providers[id].name}
           </button>
         ))}
@@ -296,7 +294,7 @@ function CompanyConnections({ company }: { company: MyCompany }) {
         {company.connections.map((connection) => (
           <div key={connection.id} className="li">
             {connection.provider === "custom" ? (
-              <LinkSimpleIcon size={18} />
+              <LinkIcon size={18} />
             ) : (
               <ProviderLogo provider={connection.provider} />
             )}

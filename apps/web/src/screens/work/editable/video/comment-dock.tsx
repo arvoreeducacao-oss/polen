@@ -1,4 +1,5 @@
-import { ArrowUUpLeftIcon, EraserIcon, SparkleIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowUUpLeftIcon, XIcon } from "@phosphor-icons/react";
+import { EraserIcon, SparkleIcon } from "../../../../components/icons.tsx";
 import type { DriveFilmAnchor, DriveVideoAnchor } from "@polen/shared";
 import { brand } from "@polen/shared/brand";
 import { useState, type KeyboardEvent } from "react";

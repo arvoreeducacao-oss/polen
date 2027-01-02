@@ -1,16 +1,4 @@
-import {
-  ArrowSquareOutIcon,
-  DownloadSimpleIcon,
-  FolderSimpleDashedIcon,
-  HardDrivesIcon,
-  LinkIcon,
-  PencilSimpleIcon,
-  PushPinIcon,
-  PushPinSlashIcon,
-  TrashIcon,
-  UsersIcon,
-  type Icon,
-} from "@phosphor-icons/react";
+import { type Icon } from "@phosphor-icons/react";
 import { flushSync } from "react-dom";
 import { useNavigate } from "react-router";
 import type { DriveItem } from "@polen/shared";
@@ -21,7 +9,20 @@ import { entryTypeLabel } from "../../screens/files/entry-view.tsx";
 import { videoDownloads } from "../../screens/work/editable/video/downloads.ts";
 import { GiveRow } from "../file/give-list.tsx";
 import type { Giving } from "../file/use-giving.ts";
-import { ChatIcon, FolderIcon } from "../../components/icons.tsx";
+import {
+  ArrowSquareOutIcon,
+  ChatIcon,
+  DownloadSimpleIcon,
+  FolderDashedIcon,
+  FolderIcon,
+  HardDrivesIcon,
+  LinkIcon,
+  PencilSimpleIcon,
+  PushPinIcon,
+  PushPinSlashIcon,
+  TrashIcon,
+  UsersIcon,
+} from "../../components/icons.tsx";
 import { PageFailure } from "../page-parts.tsx";
 import { OpenRow } from "../rows.tsx";
 import { Sheet } from "../sheet.tsx";
@@ -123,7 +124,7 @@ export function FileSheet({
                   />
                 ) : null}
                 <OpenRow
-                  icon={FolderSimpleDashedIcon}
+                  icon={FolderDashedIcon}
                   label={t("phoneScreens.drive.toProject")}
                   onOpen={() => onStep({ kind: "project", local })}
                 />

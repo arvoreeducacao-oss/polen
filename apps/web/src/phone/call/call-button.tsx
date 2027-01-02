@@ -1,4 +1,4 @@
-import { PhoneIcon } from "@phosphor-icons/react";
+import { PhoneIcon } from "../../components/icons.tsx";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useCallNow, useCanCall, useOpenCall } from "./use-call.ts";
 

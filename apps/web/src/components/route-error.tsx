@@ -1,4 +1,5 @@
-import { ArrowClockwiseIcon, CircleNotchIcon, SparkleIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, SparkleIcon, WarningCircleIcon } from "./icons.tsx";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useRouteError } from "react-router";
 import { thisComputerSettingsPath } from "@polen/shared";

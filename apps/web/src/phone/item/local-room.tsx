@@ -1,4 +1,5 @@
-import { CaretLeftIcon, DotsThreeIcon, FileDashedIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, DotsThreeIcon } from "@phosphor-icons/react";
+import { FileDashedIcon } from "../../components/icons.tsx";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { ArtifactKind } from "@polen/shared";

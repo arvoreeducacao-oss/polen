@@ -1,4 +1,4 @@
-import { DotsThreeIcon, FilesIcon, PenNibIcon, SlidersHorizontalIcon, WifiSlashIcon } from "@phosphor-icons/react";
+import { DotsThreeIcon } from "@phosphor-icons/react";
 import { useCallback, useState } from "react";
 import type { ProjectChat } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -12,7 +12,7 @@ import type { ProjectDetail } from "../../screens/work/projects/api.ts";
 import { useChatActions, type ActedChat } from "../chats/chat-actions.tsx";
 import { ChatRow, ChatRowText } from "../chats/chat-row.tsx";
 import { ConnectFirst } from "../connect-first.tsx";
-import { FolderIcon } from "../../components/icons.tsx";
+import { FilesIcon, FolderIcon, PenNibIcon, SlidersHorizontalIcon, WifiSlashIcon } from "../../components/icons.tsx";
 import { heldRowOf, ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { useLeave } from "../leave.ts";
 import { NewChatDock } from "../new/new-chat-dock.tsx";

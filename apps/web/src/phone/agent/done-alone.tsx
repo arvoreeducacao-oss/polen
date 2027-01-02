@@ -1,4 +1,5 @@
-import { CheckCircleIcon, ClockIcon, ProhibitIcon, type Icon } from "@phosphor-icons/react";
+import { type Icon } from "@phosphor-icons/react";
+import { CheckCircleIcon, ClockIcon, ProhibitIcon } from "../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import type { AgentCardReaction, AgentDone } from "@polen/shared";
 import { formatMessageTime, useI18n } from "../../lib/i18n.tsx";

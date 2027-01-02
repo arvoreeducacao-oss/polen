@@ -1,4 +1,4 @@
-import { MicrophoneIcon, MicrophoneSlashIcon, PhoneDisconnectIcon } from "@phosphor-icons/react";
+import { MicrophoneIcon, MicrophoneSlashIcon, PhoneDisconnectIcon } from "../../components/icons.tsx";
 import { useLayoutEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { agentVoicePath } from "@polen/shared";

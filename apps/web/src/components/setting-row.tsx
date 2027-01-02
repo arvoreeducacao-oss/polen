@@ -1,4 +1,5 @@
-import { CheckIcon, LockSimpleIcon, PlusIcon } from "@phosphor-icons/react";
+import { CheckIcon, PlusIcon } from "@phosphor-icons/react";
+import { LockSimpleIcon } from "./icons.tsx";
 import { useId, type ReactNode } from "react";
 import { useI18n } from "../lib/i18n.tsx";
 import { HelpTip } from "./help-tip.tsx";

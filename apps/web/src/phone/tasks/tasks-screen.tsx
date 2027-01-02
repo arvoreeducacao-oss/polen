@@ -1,4 +1,5 @@
-import { AlarmIcon, ListChecksIcon, MagnifyingGlassIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
+import { AlarmIcon, ListChecksIcon, SearchIcon } from "../../components/icons.tsx";
 import { useCallback, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { AgentTheme, PersonalAgentState } from "@polen/shared";
@@ -288,7 +289,7 @@ export function PhoneTasksScreen() {
               setFinding(true);
             }}
           >
-            <MagnifyingGlassIcon size={22} weight="bold" aria-hidden="true" />
+            <SearchIcon size={22} weight="bold" aria-hidden="true" />
           </button>
           <Link to={newTaskPath} aria-label={t("tasks.new")} onClick={() => feel("tap")}>
             <PlusIcon size={22} weight="bold" aria-hidden="true" />

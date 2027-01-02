@@ -1,4 +1,4 @@
-import { CheckCircleIcon, DotsThreeIcon, MagnifyingGlassIcon, SortAscendingIcon } from "@phosphor-icons/react";
+import { DotsThreeIcon, SortAscendingIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { canDo, type DriveItem } from "@polen/shared";
@@ -10,7 +10,7 @@ import { useDriveGate } from "../../screens/drive/drive-gate.tsx";
 import type { Words } from "../../screens/files/folder-line.ts";
 import { useLibraryItems } from "../../screens/files/library-data.tsx";
 import { folderEntries } from "../../screens/files/my-files.ts";
-import { FolderIcon } from "../../components/icons.tsx";
+import { CheckCircleIcon, FolderIcon, SearchIcon } from "../../components/icons.tsx";
 import type { ItemMenuEntry } from "../item-menu.tsx";
 import { MenuButton } from "../menu-button.tsx";
 import { useKeptScroll } from "../scroller.ts";
@@ -69,7 +69,7 @@ function FindLink({ folderId }: { folderId?: string }) {
   const { t } = useI18n();
   return (
     <Link to={findPath(folderId)} aria-label={t("phoneScreens.drive.search")} onClick={() => feel("tap")}>
-      <MagnifyingGlassIcon size={22} weight="bold" aria-hidden="true" />
+      <SearchIcon size={22} weight="bold" aria-hidden="true" />
     </Link>
   );
 }

@@ -1,4 +1,5 @@
-import { ArrowBendUpRightIcon, ChatCircleTextIcon } from "@phosphor-icons/react";
+import { ArrowBendUpRightIcon } from "@phosphor-icons/react";
+import { ChatCircleTextIcon } from "../../components/icons.tsx";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { canDo } from "@polen/shared";

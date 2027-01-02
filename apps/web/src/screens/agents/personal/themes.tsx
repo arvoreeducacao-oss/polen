@@ -1,4 +1,5 @@
-import { CheckIcon, DotsThreeIcon, PencilSimpleIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
+import { CheckIcon, DotsThreeIcon, PlusIcon } from "@phosphor-icons/react";
+import { PencilSimpleIcon, TrashIcon } from "../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";

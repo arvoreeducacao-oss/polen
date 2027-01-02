@@ -16,33 +16,37 @@ import {
 import {
   ArrowLineLeftIcon,
   ArrowLineRightIcon,
-  ArrowsClockwiseIcon,
-  ArrowsInIcon,
-  CalendarBlankIcon,
-  CaretCircleDownIcon,
   CaretLeftIcon,
   CaretRightIcon,
   CheckIcon,
-  CheckSquareIcon,
   DotsSixVerticalIcon,
   DotsThreeIcon,
-  EyeIcon,
   HashIcon,
-  IdentificationBadgeIcon,
-  LinkSimpleIcon,
   MinusIcon,
-  PencilSimpleIcon,
   PlusIcon,
   TextAaIcon,
+  XIcon,
+  type Icon,
+} from "@phosphor-icons/react";
+import {
+  ArrowsClockwiseIcon,
+  ArrowsInSimpleIcon,
+  CalendarBlankIcon,
+  CaretCircleDownIcon,
+  CheckSquareIcon,
+  EyeIcon,
+  FolderIcon,
+  IdentificationBadgeIcon,
+  LinkIcon,
+  PencilSimpleIcon,
+  PictureIcon,
+  SearchIcon,
   TrashIcon,
   UploadSimpleIcon,
   UserIcon,
   UserMinusIcon,
   WarningCircleIcon,
-  XIcon,
-  type Icon,
-} from "@phosphor-icons/react";
-import { FolderIcon, PictureIcon, SearchIcon } from "../../../../components/icons.tsx";
+} from "../../../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useCallback,
@@ -332,7 +336,7 @@ const typeIcons: Record<DocumentColumnType, Icon> = {
   date: CalendarBlankIcon,
   checkbox: CheckSquareIcon,
   number: HashIcon,
-  link: LinkSimpleIcon,
+  link: LinkIcon,
   image: PictureIcon,
   id: IdentificationBadgeIcon,
 };
@@ -1490,7 +1494,7 @@ function ImageViewer({
             <PlusIcon size={15} weight="bold" />
           </button>
           <button type="button" className="fit" onClick={() => setZoom(null)}>
-            <ArrowsInIcon size={15} weight="bold" />
+            <ArrowsInSimpleIcon size={15} weight="bold" />
             {t("work.document.cellImage.fit")}
           </button>
         </span>

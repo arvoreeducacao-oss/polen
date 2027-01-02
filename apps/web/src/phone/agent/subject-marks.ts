@@ -1,4 +1,5 @@
-import { ArrowCounterClockwiseIcon, CheckIcon, type Icon } from "@phosphor-icons/react";
+import { CheckIcon, type Icon } from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import type { AgentSubject, PersonalAgentState } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

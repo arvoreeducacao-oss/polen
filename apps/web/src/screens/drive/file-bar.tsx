@@ -1,4 +1,5 @@
-import { BuildingsIcon, DotsThreeIcon, LockSimpleIcon, UsersIcon, type IconProps } from "@phosphor-icons/react";
+import { DotsThreeIcon, type IconProps } from "@phosphor-icons/react";
+import { BuildingsIcon, LockSimpleIcon, UsersIcon } from "../../components/icons.tsx";
 import { useState, type ComponentType } from "react";
 import type { DriveItem } from "@polen/shared";
 import { MenuRow, PointerMenu, type MenuPoint } from "../../components/pointer-menu.tsx";

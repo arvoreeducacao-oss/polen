@@ -1,4 +1,4 @@
-import { DownloadSimpleIcon } from "@phosphor-icons/react";
+import { DownloadSimpleIcon } from "../../../components/icons.tsx";
 import { Link } from "react-router";
 import { ProviderLogo } from "../../../components/brand.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";

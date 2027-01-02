@@ -1,5 +1,4 @@
-import { ArchiveIcon, PencilSimpleIcon, PushPinIcon, PushPinSlashIcon, TrashIcon } from "@phosphor-icons/react";
-import { ProjectsIcon } from "./icons.tsx";
+import { ArchiveIcon, PencilSimpleIcon, ProjectsIcon, PushPinIcon, PushPinSlashIcon, TrashIcon } from "./icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router";

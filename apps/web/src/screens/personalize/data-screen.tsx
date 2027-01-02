@@ -1,4 +1,4 @@
-import { DownloadSimpleIcon } from "@phosphor-icons/react";
+import { DownloadSimpleIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import type { DataSummary } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

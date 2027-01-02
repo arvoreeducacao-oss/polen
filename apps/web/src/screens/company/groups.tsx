@@ -1,4 +1,5 @@
-import { CircleNotchIcon, PlusIcon, UsersThreeIcon, XIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { UsersThreeIcon } from "../../components/icons.tsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDeferredValue, useEffect, useRef, useState } from "react";
 import { maxCompanyNameLength, type CompanyGroup } from "@polen/shared";

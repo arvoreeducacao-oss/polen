@@ -1,4 +1,5 @@
-import { CheckIcon, ShieldCheckIcon } from "@phosphor-icons/react";
+import { CheckIcon } from "@phosphor-icons/react";
+import { ShieldCheckIcon } from "../../components/icons.tsx";
 import type { PermissionMode } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useI18n } from "../../lib/i18n.tsx";

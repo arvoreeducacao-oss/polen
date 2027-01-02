@@ -1,4 +1,5 @@
-import { AlarmIcon, CaretRightIcon, DotsThreeIcon, PencilSimpleIcon, PlayIcon, TrashIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, DotsThreeIcon, PlayIcon } from "@phosphor-icons/react";
+import { AlarmIcon, PencilSimpleIcon, TrashIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";

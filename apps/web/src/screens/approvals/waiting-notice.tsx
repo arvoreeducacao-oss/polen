@@ -1,4 +1,5 @@
-import { CircleNotchIcon, HandIcon, XIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, XIcon } from "@phosphor-icons/react";
+import { HandIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router";

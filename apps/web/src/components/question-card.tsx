@@ -1,4 +1,5 @@
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, EyeIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";
+import { EyeIcon, PencilSimpleIcon } from "./icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { AnswerQuestionsBody, Approval, ApprovalDecision, Question, QuestionAnswer } from "@polen/shared";

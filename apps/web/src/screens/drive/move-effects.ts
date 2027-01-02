@@ -1,5 +1,5 @@
-import { BuildingsIcon, LockSimpleIcon, UsersIcon, UsersThreeIcon, type Icon } from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+import { type Icon } from "@phosphor-icons/react";
+import { BuildingsIcon, FolderIcon, LockSimpleIcon, UsersIcon, UsersThreeIcon } from "../../components/icons.tsx";
 import type { Words } from "../files/folder-line.ts";
 import type { FolderDestination } from "./folder-picker.tsx";
 

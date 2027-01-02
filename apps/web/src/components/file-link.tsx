@@ -1,4 +1,5 @@
-import { DownloadSimpleIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react";
+import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
+import { DownloadSimpleIcon } from "./icons.tsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useI18n } from "../lib/i18n.tsx";
 import { videoTime } from "../screens/work/editable/video/time.ts";

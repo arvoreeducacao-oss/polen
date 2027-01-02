@@ -1,4 +1,4 @@
-import { BuildingsIcon, SignOutIcon } from "@phosphor-icons/react";
+import { BuildingsIcon, SignOutIcon } from "../../components/icons.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import type { SettingsPageId, WebSession } from "@polen/shared";

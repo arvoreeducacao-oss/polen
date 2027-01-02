@@ -1,4 +1,4 @@
-import { MagnifyingGlassIcon, XCircleIcon } from "@phosphor-icons/react";
+import { SearchIcon, XCircleIcon } from "../components/icons.tsx";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useI18n } from "../lib/i18n.tsx";
 
@@ -37,7 +37,7 @@ export function FindField({
   return (
     <div className="ph-find-line">
       <div className="ph-find">
-        <MagnifyingGlassIcon size={20} weight="bold" aria-hidden="true" />
+        <SearchIcon size={20} weight="bold" aria-hidden="true" />
         <input
           ref={input}
           type="search"

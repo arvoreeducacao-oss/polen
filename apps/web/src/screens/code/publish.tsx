@@ -1,13 +1,12 @@
+import { CircleNotchIcon, GithubLogoIcon } from "@phosphor-icons/react";
 import {
   ArrowSquareOutIcon,
   CheckCircleIcon,
-  CircleNotchIcon,
   GitBranchIcon,
   GitCommitIcon,
   GitPullRequestIcon,
-  GithubLogoIcon,
   WarningCircleIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState } from "react";
 import type { Approval, CodeSession, GitJob } from "@polen/shared";

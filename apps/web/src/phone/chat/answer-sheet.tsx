@@ -3,7 +3,7 @@ import {
   ArrowsClockwiseIcon,
   ClockCounterClockwiseIcon,
   GitBranchIcon,
-} from "@phosphor-icons/react";
+} from "../../components/icons.tsx";
 import type { Message } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useAnswerFacts } from "../../components/answer.ts";

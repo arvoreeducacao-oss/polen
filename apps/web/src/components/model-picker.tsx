@@ -1,4 +1,5 @@
-import { CaretDownIcon, CheckIcon, SparkleIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
+import { SparkleIcon } from "./icons.tsx";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import {

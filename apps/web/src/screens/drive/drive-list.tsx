@@ -1,15 +1,17 @@
+import { ArrowBendUpRightIcon, DotsThreeIcon } from "@phosphor-icons/react";
 import {
   AppWindowIcon,
-  ArrowBendUpRightIcon,
+  AppsIcon,
   BrowsersIcon,
-  DotsThreeIcon,
+  ChatIcon,
   FileIcon,
-  FolderSimpleUserIcon,
+  FolderIcon,
+  FolderUserIcon,
   PencilSimpleIcon,
+  ProjectsIcon,
   TrashIcon,
   UsersIcon,
-} from "@phosphor-icons/react";
-import { AppsIcon, ChatIcon, FolderIcon, ProjectsIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import type { DriveItem, DriveItemKind, DriveMe } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -30,7 +32,7 @@ export const kindLabel: Record<DriveItemKind, MessageKey> = {
 
 export function KindIcon({ item }: { item: DriveItem }) {
   if (item.kind === "folder") {
-    return item.teamFolder ? <FolderSimpleUserIcon size={18} weight="fill" /> : <FolderIcon size={18} weight="fill" />;
+    return item.teamFolder ? <FolderUserIcon size={18} weight="fill" /> : <FolderIcon size={18} weight="fill" />;
   }
   if (item.kind === "conversation") return <ChatIcon size={16} />;
   if (item.kind === "artifact") return <AppWindowIcon size={16} />;

@@ -1,4 +1,5 @@
-import { ArrowSquareOutIcon, UserPlusIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, UserPlusIcon } from "../../../components/icons.tsx";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { ArtifactAuthor, ArtifactSummary, ArtifactVersionInfo, DriveItem } from "@polen/shared";

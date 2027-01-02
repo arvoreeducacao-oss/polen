@@ -1,4 +1,5 @@
-import { CircleNotchIcon, FolderOpenIcon, FolderSimpleMinusIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { FolderMinusIcon, FolderOpenIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import type { CodeSession } from "@polen/shared";
@@ -24,7 +25,7 @@ export function MissingFolderChip({ session, onOpen }: { session: CodeSession; o
       aria-label={t("code.missing.chip", { folder: session.folderName })}
       onClick={onOpen}
     >
-      <FolderSimpleMinusIcon size={16} />
+      <FolderMinusIcon size={16} />
       <span className="code-ellipsis">{session.folderName}</span>
     </button>
   );
@@ -70,7 +71,7 @@ export function FolderMissingPanel({ session }: { session: CodeSession }) {
     <div className="center-state" data-el="folder-missing">
       <div className="box empty-box code-missing">
         <span className="empty-icon code-missing-icon" aria-hidden="true">
-          <FolderSimpleMinusIcon />
+          <FolderMinusIcon />
         </span>
         <div className="empty-title">{t("code.missing.title", { folder: session.folderName })}</div>
         <p className="sub2 code-missing-help">

@@ -1,7 +1,7 @@
+import { CaretRightIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
 import {
-  CaretRightIcon,
-  CheckIcon,
   CloudIcon,
+  FolderIcon,
   FolderOpenIcon,
   FolderPlusIcon,
   GitBranchIcon,
@@ -9,9 +9,7 @@ import {
   ListChecksIcon,
   LockSimpleIcon,
   PaperclipIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+} from "../../components/icons.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { CodeEngine, CodeFolder, ModelSelection, PermissionMode } from "@polen/shared";

@@ -1,4 +1,3 @@
-import { PushPinSlashIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { ListedConversation } from "@polen/shared";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -6,7 +5,7 @@ import { shortcutHref, useDriveShortcuts, usePinToggle, type PinTarget } from ".
 import { EntryIcon } from "../../screens/files/entry-view.tsx";
 import { shortcutCategory } from "../../screens/files/recent.ts";
 import { useProjects } from "../../screens/work/projects/api.ts";
-import { ProjectsIcon } from "../../components/icons.tsx";
+import { ProjectsIcon, PushPinSlashIcon } from "../../components/icons.tsx";
 import { ItemMenu, type HeldRow } from "../item-menu.tsx";
 import { showToast } from "../toast.tsx";
 import { feel } from "../touch.ts";

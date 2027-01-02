@@ -1,4 +1,5 @@
-import { CaretDownIcon, CpuIcon, LockSimpleIcon } from "@phosphor-icons/react";
+import { CaretDownIcon } from "@phosphor-icons/react";
+import { CpuIcon, LockSimpleIcon } from "../../components/icons.tsx";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   codeEngineOrder,

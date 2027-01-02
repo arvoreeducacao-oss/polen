@@ -1,4 +1,5 @@
-import { CaretLeftIcon, CaretRightIcon, CornersOutIcon, ListIcon, XIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon, ListIcon, XIcon } from "@phosphor-icons/react";
+import { CornersOutIcon } from "../../components/icons.tsx";
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode } from "react";
 import { useI18n } from "../../lib/i18n.tsx";
 import { useScreenAwake } from "../../lib/screen-awake.ts";

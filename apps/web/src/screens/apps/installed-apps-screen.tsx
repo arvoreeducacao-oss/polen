@@ -1,5 +1,5 @@
-import { AppWindowIcon, CaretDownIcon, PlugIcon } from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+import { CaretDownIcon } from "@phosphor-icons/react";
+import { AppWindowIcon, FolderIcon, PlugIcon } from "../../components/icons.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";

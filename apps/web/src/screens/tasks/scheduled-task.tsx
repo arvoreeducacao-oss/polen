@@ -1,13 +1,5 @@
-import {
-  CaretDownIcon,
-  CaretRightIcon,
-  CircleNotchIcon,
-  HandIcon,
-  PencilSimpleIcon,
-  PlayIcon,
-  TrashIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react";
+import { CaretDownIcon, CaretRightIcon, CircleNotchIcon, PlayIcon } from "@phosphor-icons/react";
+import { HandIcon, PencilSimpleIcon, TrashIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { Link } from "react-router";
 import type { Task, TaskRun } from "@polen/shared";

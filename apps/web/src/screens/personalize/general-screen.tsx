@@ -1,4 +1,5 @@
-import { CheckCircleIcon, CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon, WarningCircleIcon } from "../../components/icons.tsx";
 import { useState } from "react";
 import { SettingRow, SettingSection } from "../../components/setting-row.tsx";
 import { ErrorState } from "../../components/states.tsx";

@@ -1,16 +1,12 @@
+import { ArrowUpIcon, CircleNotchIcon, PlusIcon, StopIcon, XIcon } from "@phosphor-icons/react";
 import {
-  ArrowUpIcon,
-  CircleNotchIcon,
-  GlobeHemisphereWestIcon,
+  GlobeIcon,
   LightningIcon,
   PaperclipIcon,
-  PlusIcon,
+  ResearchIcon,
   SlidersHorizontalIcon,
-  StopIcon,
   WaveformIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { ResearchIcon } from "./icons.tsx";
+} from "./icons.tsx";
 import { useCallback, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { useI18n } from "../lib/i18n.tsx";
@@ -163,7 +159,7 @@ export function Composer({
         aria-checked={tools.webSearch}
         onClick={() => setTools((current) => ({ ...current, webSearch: !current.webSearch }))}
       >
-        <GlobeHemisphereWestIcon size={16} />
+        <GlobeIcon size={16} />
         {t("composer.webSearch")}
         <span className="sp" />
         <span className="tog" aria-checked={tools.webSearch} role="presentation" />

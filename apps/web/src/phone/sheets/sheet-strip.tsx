@@ -1,4 +1,5 @@
-import { ArrowDownIcon, ArrowRightIcon, SlidersHorizontalIcon, XIcon, type Icon } from "@phosphor-icons/react";
+import { ArrowDownIcon, ArrowRightIcon, XIcon, type Icon } from "@phosphor-icons/react";
+import { SlidersHorizontalIcon } from "../../components/icons.tsx";
 import { useLayoutEffect, useState, type KeyboardEvent, type RefObject } from "react";
 import { useI18n } from "../../lib/i18n.tsx";
 import { feel } from "../touch.ts";

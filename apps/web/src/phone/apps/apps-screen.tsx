@@ -1,4 +1,5 @@
-import { MagnifyingGlassIcon, PlusIcon, SquaresFourIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
+import { AppsIcon, SearchIcon } from "../../components/icons.tsx";
 import { useCallback, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useI18n } from "../../lib/i18n.tsx";
@@ -204,7 +205,7 @@ export function PhoneAppsScreen() {
               setFinding(true);
             }}
           >
-            <MagnifyingGlassIcon size={22} weight="bold" aria-hidden="true" />
+            <SearchIcon size={22} weight="bold" aria-hidden="true" />
           </button>
           <Link to="/" aria-label={t("apps.page.ask")} onClick={() => feel("tap")}>
             <PlusIcon size={22} weight="bold" aria-hidden="true" />
@@ -226,7 +227,7 @@ export function PhoneAppsScreen() {
         />
       ) : view.none ? (
         <PhoneBlank
-          icon={<SquaresFourIcon size={30} weight="bold" />}
+          icon={<AppsIcon size={30} weight="bold" />}
           title={t("apps.page.empty")}
           text={t("apps.page.emptyHelp")}
         >

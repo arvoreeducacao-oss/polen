@@ -1,13 +1,5 @@
-import {
-  BrainIcon,
-  CheckIcon,
-  CircleNotchIcon,
-  PencilSimpleIcon,
-  PlusIcon,
-  TrashIcon,
-  XIcon,
-} from "@phosphor-icons/react";
-import { SearchIcon } from "../../../components/icons.tsx";
+import { CheckIcon, CircleNotchIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { BrainIcon, PencilSimpleIcon, SearchIcon, TrashIcon } from "../../../components/icons.tsx";
 import { useState } from "react";
 import type { Memory, MemoryPreferences, MemoryScope } from "@polen/shared";
 import type { MessageKey } from "@polen/shared/i18n";

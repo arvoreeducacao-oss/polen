@@ -1,5 +1,4 @@
-import { TrashIcon } from "@phosphor-icons/react";
-import { FolderIcon } from "../../components/icons.tsx";
+import { FolderIcon, TrashIcon } from "../../components/icons.tsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { executorOps, type ExecutorLogEntry, type ExecutorStatus } from "@polen/shared";

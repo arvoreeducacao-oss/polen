@@ -1,4 +1,4 @@
-import { ArrowSquareOutIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon } from "../../../components/icons.tsx";
 import type { ResearchRun } from "@polen/shared";
 import { useI18n } from "../../../lib/i18n.tsx";
 

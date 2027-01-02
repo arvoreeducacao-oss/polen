@@ -1,4 +1,5 @@
-import { CaretDownIcon, CaretUpIcon, CheckIcon, GearSixIcon, MicrophoneIcon, WarningIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, CaretUpIcon, CheckIcon } from "@phosphor-icons/react";
+import { GearSixIcon, MicrophoneIcon, WarningIcon } from "./icons.tsx";
 import { Link } from "react-router";
 import { useI18n } from "../lib/i18n.tsx";
 import { useMicrophones, type MicrophoneState } from "../lib/use-microphones.ts";

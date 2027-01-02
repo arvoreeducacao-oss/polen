@@ -1,4 +1,5 @@
-import { CursorClickIcon, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
+import { CursorClickIcon } from "../../../components/icons.tsx";
 import { useI18n } from "../../../lib/i18n.tsx";
 
 export function LiveViewStateChip({ label, onClear }: { label: string; onClear: () => void }) {
